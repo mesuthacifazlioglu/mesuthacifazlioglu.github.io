@@ -61,6 +61,8 @@
   .t-sigorta{background:#0b5a48;color:#a6efd2}
   .t-mobilite{background:#3c3489;color:#d6d1fa}
   .t-tedarik{background:#7a4a0d;color:#fcd9a0}
+  .t-liderlik{background:#7a2340;color:#f7c6d6}
+  .t-pazarlama{background:#1f5a8a;color:#c8e2fb}
   .post h3{font-size:19px;line-height:1.35;letter-spacing:-.2px}
   .post.featured h3{font-size:26px}
   .post p{color:var(--muted);font-size:15px}
@@ -184,29 +186,50 @@
    ========================================================= */
 const yazilar = [
   {
-    baslik: "Sigortada prim üretimi 10 ayda %27,8 büyüdü",
-    ozet: "TSB'nin Ocak–Ekim 2026 verilerine göre toplam prim üretimi 1,22 trilyon TL'ye ulaştı. Hayat dışı branşlar %25,2 büyüyerek 1,02 trilyon TL oldu.",
-    kategori: "Sigorta",
-    tarih: "Kasım 2026",
-    link: "https://www.linkedin.com/in/mesuthacifazlioglu/"
+    baslik: "Warren Buffett'tan kalan ders: kendinden sonrasını planlamak",
+    ozet: "Buffett, zor durumdaki bir tekstil şirketini altmış yılda 1 trilyon dolarlık bir holdinge dönüştürdü. Ama bence en az konuşulan başarısı, halefini yıllar önce açıklayıp geçişi sürprizsiz yönetmesi. Uzun vadeli düşünce yatırım kadar liderlikte de bir disiplin.",
+    kategori: "Liderlik",
+    tarih: "4 Aralık 2026",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/"
   },
   {
-    baslik: "Örnek yazı: Elektrikli araçlar onarım maliyetlerini nasıl değiştiriyor?",
-    ozet: "Bu bir örnek karttır. Kendi içeriğinle değiştir ya da sil.",
-    kategori: "Mobilite",
-    tarih: "Aralık 2026",
-    link: ""
-  },
-  {
-    baslik: "Örnek yazı: Tedarikçi performansını ölçmede KPI seçimi",
-    ozet: "Bu bir örnek karttır. Kendi içeriğinle değiştir ya da sil.",
+    baslik: "Neyle kıyasladığınız, hikâyeyi değiştiriyor",
+    ozet: "Kasımda otomobil pazarı yıllık %29,3 daraldı ama 10 yıllık kasım ortalamasının üzerinde kaldı. Aylık enflasyon gerilerken yıllık enflasyon yükseldi. Tedarikçi karnesi kurarken de tek bir kıyas noktasına yaslanmak aynı yanılgıya yol açar.",
     kategori: "Tedarik",
-    tarih: "Aralık 2026",
-    link: ""
+    tarih: "3 Aralık 2026",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/"
+  },
+  {
+    baslik: "İşgücü maliyeti, tedarikçi masasına birkaç ay gecikmeyle geliyor",
+    ozet: "Randstad HR Trends 2026'ya göre şirketlerin %69'u işgücü maliyetini en büyük tehdit olarak görüyor. Hizmet tedarikçilerinde bu baskı er geç fiyat revizyonu talebine dönüşüyor. Artışı baştan endekse ve performans hedeflerine bağlayan sözleşmeler bu döngüyü kırabilir.",
+    kategori: "Tedarik",
+    tarih: "3 Aralık 2026",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/"
+  },
+  {
+    baslik: "Ambalaj boşaldığında marka evden çıkmamalı",
+    ozet: "Sarelle'nin kesme cam bardakları bir dönem evlerde 6'lı takımlara dönüşüyordu. Yeni ayıcık kavanoz için ikinci hayat fikirleri: gece lambası, kumbara kapağı ve koleksiyon serisi. İyi ambalaj rafta, çok iyi ambalaj ürün bittikten sonra da evde kalır.",
+    kategori: "Pazarlama",
+    tarih: "1 Aralık 2026",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/"
+  },
+  {
+    baslik: "Araç satışları düşerken hasar faturası büyüyor",
+    ozet: "Ocak–Ekim'de otomobil ve hafif ticari pazarı %15,3 daralırken trafik ve kaskoda ödenen tazminat ilk 6 ayda %43,8 arttı. Büyüyen şey dosya sayısı değil, dosya başına maliyet. Servis ağı yönetimi artık bir operasyon değil, strateji konusu.",
+    kategori: "Sigorta",
+    tarih: "30 Kasım 2026",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7533048110655201280/"
+  },
+  {
+    baslik: "Bugün Togg sipariş etsen, hangi vergiyle teslim alırsın?",
+    ozet: "Elektrikli araçta ithalat kısıtlı, uzun vadeli kredi avantajı fiilen tek markada ve talep arzı aşıyor. En düşük ÖTV dilimi sabit bir fiyat sınırına bağlıyken teslimatın yılbaşına denk gelmesi nihai maliyeti belirsiz kılıyor.",
+    kategori: "Mobilite",
+    tarih: "30 Kasım 2026",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/"
   }
 ];
 
-const etiket = {Sigorta:"t-sigorta", Mobilite:"t-mobilite", Tedarik:"t-tedarik"};
+const etiket = {Sigorta:"t-sigorta", Mobilite:"t-mobilite", Tedarik:"t-tedarik", Liderlik:"t-liderlik", Pazarlama:"t-pazarlama"};
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
 let secili = "Tümü";
@@ -217,19 +240,19 @@ function ciz(){
   liste.forEach((y, i) => {
     const el = document.createElement(y.link ? "a" : "article");
     if (y.link){ el.href = y.link; el.target = "_blank"; el.rel = "noopener"; }
-    el.className = "post" + (i === 0 && secili === "Tümü" ? " featured" : "");
+    el.className = "post" + (i === 0 && secili === "Tümü" && liste.length % 3 !== 0 ? " featured" : "");
     const tag = document.createElement("span");
     tag.className = "tag " + (etiket[y.kategori] || "t-sigorta");
     tag.textContent = y.kategori;
     const h = document.createElement("h3"); h.textContent = y.baslik;
     const p = document.createElement("p"); p.textContent = y.ozet;
-    const m = document.createElement("div"); m.className = "meta"; m.textContent = y.tarih + (y.link ? " · Devamını oku →" : "");
+    const m = document.createElement("div"); m.className = "meta"; m.textContent = y.tarih + (y.link ? " · LinkedIn'de oku →" : "");
     el.append(tag, h, p, m);
     grid.appendChild(el);
   });
 }
 
-["Tümü","Sigorta","Mobilite","Tedarik"].forEach(k => {
+["Tümü", ...new Set(yazilar.map(y => y.kategori))].forEach(k => {
   const b = document.createElement("button");
   b.textContent = k; if (k === secili) b.className = "on";
   b.onclick = () => { secili = k; [...filters.children].forEach(x => x.className = x === b ? "on" : ""); ciz(); };
