@@ -131,3 +131,4 @@
 .t-ekonomi{background:#5a5a12;color:#f0efb0}
 .t-teknoloji{background:#14535a;color:#b6eef3}
 .post.featured .cover{aspect-ratio:21/9}
+img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)}
