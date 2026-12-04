@@ -5,107 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesut Hacıfazlıoğlu — Sigorta, tedarik ve mobilite üzerine analizler</title>
 <meta name="description" content="Sigorta sektörü, tedarikçi yönetimi ve mobilite üzerine veri odaklı analizler ve notlar.">
+<link rel="canonical" href="https://mesuthacifazlioglu.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mesut Hacıfazlıoğlu">
+<meta property="og:title" content="Mesut Hacıfazlıoğlu — Sigorta, tedarik ve mobilite üzerine analizler">
+<meta property="og:description" content="Sigorta sektörü, tedarikçi yönetimi ve mobilite üzerine veri odaklı analizler ve notlar.">
+<meta property="og:url" content="https://mesuthacifazlioglu.github.io/">
+<meta property="og:image" content="https://mesuthacifazlioglu.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#06223f; --bg2:#0a3260; --card:#0d3a6e; --line:#1a4d86;
-    --text:#e8f1fb; --muted:#9cbde3; --accent:#3fd0a0; --accent2:#a99ff0;
-    --radius:14px; --max:1140px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-
-  /* Header */
-  header{position:sticky;top:0;z-index:20;background:rgba(6,34,63,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:700;font-size:20px;letter-spacing:-.3px}
-  .logo span{color:var(--accent)}
-  .menu{display:flex;gap:28px;font-size:15px;color:var(--muted)}
-  .menu a:hover,.menu a.active{color:var(--text)}
-  .burger{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:6px}
-  .burger svg{width:26px;height:26px}
-
-  /* Hero */
-  .hero{padding-top:56px;padding-bottom:36px}
-  .eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
-  .hero h1{font-size:44px;line-height:1.15;letter-spacing:-1px;margin:10px 0 14px;max-width:760px}
-  .hero p.lead{color:var(--muted);font-size:18px;max-width:640px}
-
-  /* Stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0 8px}
-  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-  .stat .k{font-size:13px;color:var(--muted)}
-  .stat .v{font-size:32px;font-weight:700;color:var(--accent);letter-spacing:-.5px;margin-top:4px}
-  .stat .s{font-size:12px;color:var(--muted);margin-top:2px}
-  .src{font-size:12px;color:var(--muted);margin-top:6px}
-
-  /* Section */
-  section{padding:40px 0}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-  .sec-head h2{font-size:28px;letter-spacing:-.5px}
-  .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
-  .filters button.on{background:var(--accent);border-color:var(--accent);color:#04342c;font-weight:600}
-
-  /* Posts */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s}
-  .post:hover{transform:translateY(-3px);border-color:var(--accent)}
-  .post.featured{grid-column:span 2}
-  .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:6px}
-  .t-sigorta{background:#0b5a48;color:#a6efd2}
-  .t-mobilite{background:#3c3489;color:#d6d1fa}
-  .t-tedarik{background:#7a4a0d;color:#fcd9a0}
-  .t-liderlik{background:#7a2340;color:#f7c6d6}
-  .t-pazarlama{background:#1f5a8a;color:#c8e2fb}
-  .post h3{font-size:19px;line-height:1.35;letter-spacing:-.2px}
-  .post.featured h3{font-size:26px}
-  .post p{color:var(--muted);font-size:15px}
-  .meta{font-size:13px;color:var(--muted);margin-top:auto;padding-top:6px}
-
-  /* About */
-  .about{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-  .avatar{width:120px;height:120px;border-radius:50%;background:var(--accent);color:#04342c;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700}
-  .about h2{font-size:26px;margin-bottom:4px}
-  .about .role{color:var(--accent);font-weight:500;margin-bottom:12px}
-  .about p{color:var(--muted);margin-bottom:10px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chips span{font-size:13px;border:1px solid var(--line);padding:5px 12px;border-radius:999px;color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--accent);color:#04342c;font-weight:600;padding:10px 18px;border-radius:10px}
-
-  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a:hover{color:var(--text)}
-
-  /* Tablet */
-  @media (max-width:900px){
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .grid{grid-template-columns:repeat(2,1fr)}
-    .hero h1{font-size:36px}
-  }
-  /* Telefon */
-  @media (max-width:640px){
-    .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
-    .menu.open{display:flex}
-    .menu a{padding:14px 20px;border-top:1px solid var(--line)}
-    .burger{display:block}
-    .hero{padding-top:32px;padding-bottom:20px}
-    .hero h1{font-size:28px}
-    .hero p.lead{font-size:16px}
-    .stat .v{font-size:26px}
-    .grid{grid-template-columns:1fr}
-    .post.featured{grid-column:auto}
-    .post.featured h3{font-size:21px}
-    .about{grid-template-columns:1fr;padding:22px;text-align:left}
-    .avatar{width:72px;height:72px;font-size:26px}
-    section{padding:28px 0}
-  }
-</style>
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 
@@ -113,7 +24,7 @@
   <div class="wrap nav">
     <a href="#" class="logo">Mesut Hacıfazlıoğlu</a>
     <nav class="menu" id="menu">
-      <a href="#yazilar" class="active">Gündem</a>
+      <a href="#yazilar" class="active">Yazılar</a>
       <a href="#yazilar" data-jump="Sigorta">Sigorta</a>
       <a href="#yazilar" data-jump="Mobilite">Mobilite</a>
       <a href="#yazilar" data-jump="Tedarik">Tedarik</a>
@@ -178,76 +89,91 @@
 </footer>
 
 <script>
-/* =========================================================
-   YENİ YAZI EKLEMEK İÇİN: aşağıdaki listenin EN ÜSTÜNE
-   bir blok kopyala ve doldur. En üstteki yazı büyük görünür.
-   kategori: "Sigorta", "Mobilite" veya "Tedarik"
-   link: haberin/LinkedIn gönderisinin adresi (yoksa "" bırak)
-   ========================================================= */
+/* Yazı listesi build.py tarafından otomatik üretilir.
+   Yeni yazı için icerik/ klasörüne .md dosyası ekleyip  python3 build.py  çalıştır. */
+// YAZILAR-BASLA
 const yazilar = [
   {
-    baslik: "Warren Buffett'tan kalan ders: kendinden sonrasını planlamak",
-    ozet: "Buffett, zor durumdaki bir tekstil şirketini altmış yılda 1 trilyon dolarlık bir holdinge dönüştürdü. Ama bence en az konuşulan başarısı, halefini yıllar önce açıklayıp geçişi sürprizsiz yönetmesi. Uzun vadeli düşünce yatırım kadar liderlikte de bir disiplin.",
-    kategori: "Liderlik",
-    tarih: "4 Aralık 2026",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/"
+    "baslik": "Warren Buffett'tan kalan ders: kendinden sonrasını planlamak",
+    "ozet": "Buffett, zor durumdaki bir tekstil şirketini altmış yılda 1 trilyon dolarlık bir holdinge dönüştürdü. Ama bence en az konuşulan başarısı, halefini yıllar önce açıklayıp geçişi sürprizsiz yönetmesi.",
+    "kategori": "Liderlik",
+    "tarih": "4 Aralık 2026",
+    "url": "/yazilar/warren-buffett-halef-planlamasi/",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/"
   },
   {
-    baslik: "Neyle kıyasladığınız, hikâyeyi değiştiriyor",
-    ozet: "Kasımda otomobil pazarı yıllık %29,3 daraldı ama 10 yıllık kasım ortalamasının üzerinde kaldı. Aylık enflasyon gerilerken yıllık enflasyon yükseldi. Tedarikçi karnesi kurarken de tek bir kıyas noktasına yaslanmak aynı yanılgıya yol açar.",
-    kategori: "Tedarik",
-    tarih: "3 Aralık 2026",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/"
+    "baslik": "Neyle kıyasladığınız, hikâyeyi değiştiriyor",
+    "ozet": "Kasımda otomobil pazarı yıllık %29,3 daraldı ama 10 yıllık kasım ortalamasının üzerinde kaldı. Tedarikçi karnesi kurarken de tek bir kıyas noktasına yaslanmak aynı yanılgıya yol açar.",
+    "kategori": "Tedarik",
+    "tarih": "3 Aralık 2026",
+    "url": "/yazilar/kiyas-noktasi-hikayeyi-degistirir/",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/"
   },
   {
-    baslik: "İşgücü maliyeti, tedarikçi masasına birkaç ay gecikmeyle geliyor",
-    ozet: "Randstad HR Trends 2026'ya göre şirketlerin %69'u işgücü maliyetini en büyük tehdit olarak görüyor. Hizmet tedarikçilerinde bu baskı er geç fiyat revizyonu talebine dönüşüyor. Artışı baştan endekse ve performans hedeflerine bağlayan sözleşmeler bu döngüyü kırabilir.",
-    kategori: "Tedarik",
-    tarih: "3 Aralık 2026",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/"
+    "baslik": "İşgücü maliyeti, tedarikçi masasına birkaç ay gecikmeyle geliyor",
+    "ozet": "Randstad HR Trends 2026'ya göre şirketlerin %69'u işgücü maliyetini en büyük tehdit olarak görüyor. Hizmet tedarikçilerinde bu baskı er geç fiyat revizyonu talebine dönüşüyor.",
+    "kategori": "Tedarik",
+    "tarih": "3 Aralık 2026",
+    "url": "/yazilar/isgucu-maliyeti-tedarikci-masasi/",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/"
   },
   {
-    baslik: "Ambalaj boşaldığında marka evden çıkmamalı",
-    ozet: "Sarelle'nin kesme cam bardakları bir dönem evlerde 6'lı takımlara dönüşüyordu. Yeni ayıcık kavanoz için ikinci hayat fikirleri: gece lambası, kumbara kapağı ve koleksiyon serisi. İyi ambalaj rafta, çok iyi ambalaj ürün bittikten sonra da evde kalır.",
-    kategori: "Pazarlama",
-    tarih: "1 Aralık 2026",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/"
+    "baslik": "Ambalaj boşaldığında marka evden çıkmamalı",
+    "ozet": "Sarelle'nin kesme cam bardakları bir dönem evlerde 6'lı takımlara dönüşüyordu. Yeni ayıcık kavanoz için ikinci hayat fikirleri: gece lambası, kumbara kapağı ve koleksiyon serisi.",
+    "kategori": "Pazarlama",
+    "tarih": "1 Aralık 2026",
+    "url": "/yazilar/ambalaj-bosaldiginda/",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/"
   },
   {
-    baslik: "Araç satışları düşerken hasar faturası büyüyor",
-    ozet: "Ocak–Ekim'de otomobil ve hafif ticari pazarı %15,3 daralırken trafik ve kaskoda ödenen tazminat ilk 6 ayda %43,8 arttı. Büyüyen şey dosya sayısı değil, dosya başına maliyet. Servis ağı yönetimi artık bir operasyon değil, strateji konusu.",
-    kategori: "Sigorta",
-    tarih: "30 Kasım 2026",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7533048110655201280/"
+    "baslik": "Araç satışları düşerken hasar faturası büyüyor",
+    "ozet": "Ocak–Ekim'de otomobil ve hafif ticari pazarı %15,3 daralırken trafik ve kaskoda ödenen tazminat ilk 6 ayda %43,8 arttı. Büyüyen şey dosya sayısı değil, dosya başına maliyet.",
+    "kategori": "Sigorta",
+    "tarih": "30 Kasım 2026",
+    "url": "/yazilar/hasar-faturasi-buyuyor/",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533048110655201280/"
   },
   {
-    baslik: "Bugün Togg sipariş etsen, hangi vergiyle teslim alırsın?",
-    ozet: "Elektrikli araçta ithalat kısıtlı, uzun vadeli kredi avantajı fiilen tek markada ve talep arzı aşıyor. En düşük ÖTV dilimi sabit bir fiyat sınırına bağlıyken teslimatın yılbaşına denk gelmesi nihai maliyeti belirsiz kılıyor.",
-    kategori: "Mobilite",
-    tarih: "30 Kasım 2026",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/"
+    "baslik": "Bugün Togg sipariş etsen, hangi vergiyle teslim alırsın?",
+    "ozet": "Elektrikli araçta ithalat kısıtlı, uzun vadeli kredi avantajı fiilen tek markada ve talep arzı aşıyor. Teslimatın yılbaşına denk gelmesi nihai maliyeti belirsiz kılıyor.",
+    "kategori": "Mobilite",
+    "tarih": "30 Kasım 2026",
+    "url": "/yazilar/togg-otv-belirsizligi/",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/"
   }
 ];
+// YAZILAR-BITIS
 
 const etiket = {Sigorta:"t-sigorta", Mobilite:"t-mobilite", Tedarik:"t-tedarik", Liderlik:"t-liderlik", Pazarlama:"t-pazarlama"};
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
 let secili = "Tümü";
 
+const LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
 function ciz(){
   grid.innerHTML = "";
   const liste = yazilar.filter(y => secili === "Tümü" || y.kategori === secili);
   liste.forEach((y, i) => {
-    const el = document.createElement(y.link ? "a" : "article");
-    if (y.link){ el.href = y.link; el.target = "_blank"; el.rel = "noopener"; }
+    const el = document.createElement("article");
     el.className = "post" + (i === 0 && secili === "Tümü" && liste.length % 3 !== 0 ? " featured" : "");
+    el.style.cursor = "pointer";
+    el.addEventListener("click", e => { if (!e.target.closest("a")) location.href = y.url; });
     const tag = document.createElement("span");
     tag.className = "tag " + (etiket[y.kategori] || "t-sigorta");
     tag.textContent = y.kategori;
-    const h = document.createElement("h3"); h.textContent = y.baslik;
+    const h = document.createElement("h3");
+    const ha = document.createElement("a"); ha.href = y.url; ha.textContent = y.baslik; h.appendChild(ha);
     const p = document.createElement("p"); p.textContent = y.ozet;
-    const m = document.createElement("div"); m.className = "meta"; m.textContent = y.tarih + (y.link ? " · LinkedIn'de oku →" : "");
-    el.append(tag, h, p, m);
+    const act = document.createElement("div"); act.className = "actions";
+    const left = document.createElement("span"); left.textContent = y.tarih + " · ";
+    const more = document.createElement("a"); more.className = "more"; more.href = y.url; more.textContent = "Devamını oku →";
+    left.appendChild(more); act.appendChild(left);
+    if (y.linkedin) {
+      const li = document.createElement("a"); li.className = "li"; li.href = y.linkedin; li.target = "_blank"; li.rel = "noopener";
+      li.innerHTML = LI + "LinkedIn"; li.setAttribute("aria-label", "LinkedIn'de gör");
+      act.appendChild(li);
+    }
+    el.append(tag, h, p, act);
     grid.appendChild(el);
   });
 }
