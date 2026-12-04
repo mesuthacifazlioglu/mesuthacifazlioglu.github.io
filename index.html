@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesut Hacıfazlıoğlu — Sigorta, tedarik ve mobilite üzerine analizler</title>
+<meta name="description" content="Sigorta sektörü, tedarikçi yönetimi ve mobilite üzerine veri odaklı analizler ve notlar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#06223f; --bg2:#0a3260; --card:#0d3a6e; --line:#1a4d86;
+    --text:#e8f1fb; --muted:#9cbde3; --accent:#3fd0a0; --accent2:#a99ff0;
+    --radius:14px; --max:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(6,34,63,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;font-size:20px;letter-spacing:-.3px}
+  .logo span{color:var(--accent)}
+  .menu{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+  .menu a:hover,.menu a.active{color:var(--text)}
+  .burger{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:6px}
+  .burger svg{width:26px;height:26px}
+
+  /* Hero */
+  .hero{padding-top:56px;padding-bottom:36px}
+  .eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+  .hero h1{font-size:44px;line-height:1.15;letter-spacing:-1px;margin:10px 0 14px;max-width:760px}
+  .hero p.lead{color:var(--muted);font-size:18px;max-width:640px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0 8px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .stat .k{font-size:13px;color:var(--muted)}
+  .stat .v{font-size:32px;font-weight:700;color:var(--accent);letter-spacing:-.5px;margin-top:4px}
+  .stat .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .src{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* Section */
+  section{padding:40px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .sec-head h2{font-size:28px;letter-spacing:-.5px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#04342c;font-weight:600}
+
+  /* Posts */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s}
+  .post:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .post.featured{grid-column:span 2}
+  .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:6px}
+  .t-sigorta{background:#0b5a48;color:#a6efd2}
+  .t-mobilite{background:#3c3489;color:#d6d1fa}
+  .t-tedarik{background:#7a4a0d;color:#fcd9a0}
+  .post h3{font-size:19px;line-height:1.35;letter-spacing:-.2px}
+  .post.featured h3{font-size:26px}
+  .post p{color:var(--muted);font-size:15px}
+  .meta{font-size:13px;color:var(--muted);margin-top:auto;padding-top:6px}
+
+  /* About */
+  .about{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .avatar{width:120px;height:120px;border-radius:50%;background:var(--accent);color:#04342c;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700}
+  .about h2{font-size:26px;margin-bottom:4px}
+  .about .role{color:var(--accent);font-weight:500;margin-bottom:12px}
+  .about p{color:var(--muted);margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chips span{font-size:13px;border:1px solid var(--line);padding:5px 12px;border-radius:999px;color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--accent);color:#04342c;font-weight:600;padding:10px 18px;border-radius:10px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a:hover{color:var(--text)}
+
+  /* Tablet */
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:36px}
+  }
+  /* Telefon */
+  @media (max-width:640px){
+    .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+    .menu.open{display:flex}
+    .menu a{padding:14px 20px;border-top:1px solid var(--line)}
+    .burger{display:block}
+    .hero{padding-top:32px;padding-bottom:20px}
+    .hero h1{font-size:28px}
+    .hero p.lead{font-size:16px}
+    .stat .v{font-size:26px}
+    .grid{grid-template-columns:1fr}
+    .post.featured{grid-column:auto}
+    .post.featured h3{font-size:21px}
+    .about{grid-template-columns:1fr;padding:22px;text-align:left}
+    .avatar{width:72px;height:72px;font-size:26px}
+    section{padding:28px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">mesut<span>.</span>insights</a>
+    <nav class="menu" id="menu">
+      <a href="#yazilar" class="active">Gündem</a>
+      <a href="#yazilar" data-jump="Sigorta">Sigorta</a>
+      <a href="#yazilar" data-jump="Mobilite">Mobilite</a>
+      <a href="#yazilar" data-jump="Tedarik">Tedarik</a>
+      <a href="#hakkimda">Hakkımda</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menüyü aç">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">Sigorta · Tedarik · Mobilite</div>
+    <h1>Sektörü verilerle okuyan kısa analizler</h1>
+    <p class="lead">Sigorta operasyonları, tedarikçi yönetimi ve mobilitedeki gelişmeleri kamuya açık verilerle yorumluyorum.</p>
+
+    <!-- RAKAM KARTLARI: değerleri buradan güncelleyebilirsin -->
+    <div class="stats">
+      <div class="stat"><div class="k">Toplam prim üretimi</div><div class="v">+27,83%</div><div class="s">Ocak–Ekim 2026, yıllık</div></div>
+      <div class="stat"><div class="k">Toplam üretim</div><div class="v">1,22 trn ₺</div><div class="s">Ocak–Ekim 2026</div></div>
+      <div class="stat"><div class="k">Hayat dışı branşlar</div><div class="v">+25,18%</div><div class="s">Ocak–Ekim 2026, yıllık</div></div>
+      <div class="stat"><div class="k">Hayat dışı üretim</div><div class="v">1,02 trn ₺</div><div class="s">Ocak–Ekim 2026</div></div>
+    </div>
+    <div class="src">Kaynak: Türkiye Sigorta Birliği (TSB)</div>
+  </div>
+
+  <section id="yazilar">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Son analizler</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="hakkimda">
+    <div class="wrap">
+      <div class="about">
+        <div class="avatar">MH</div>
+        <div>
+          <h2>Mesut Hacıfazlıoğlu</h2>
+          <div class="role">Senior Business Manager · Vendor &amp; Provider Management</div>
+          <p>Sigorta sektöründe 9 yılı aşkın deneyimle tedarikçi ve hizmet sağlayıcı ağlarının yönetimi, performans yönetişimi ve operasyonel dönüşüm üzerine çalışıyorum.</p>
+          <p>Bu sayfada sektör verilerini, mobilite trendlerini ve tedarik yönetimine dair gözlemlerimi paylaşıyorum. Buradaki görüşler kişiseldir.</p>
+          <div class="chips">
+            <span>Vendor Management</span><span>Procurement Governance</span><span>KPI &amp; Performans</span><span>Insurance Operations</span><span>Network Optimization</span>
+          </div>
+          <a class="btn" href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn'de bağlantı kur →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yil"></span> Mesut Hacıfazlıoğlu</div>
+    <div><a href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   YENİ YAZI EKLEMEK İÇİN: aşağıdaki listenin EN ÜSTÜNE
+   bir blok kopyala ve doldur. En üstteki yazı büyük görünür.
+   kategori: "Sigorta", "Mobilite" veya "Tedarik"
+   link: haberin/LinkedIn gönderisinin adresi (yoksa "" bırak)
+   ========================================================= */
+const yazilar = [
+  {
+    baslik: "Sigortada prim üretimi 10 ayda %27,8 büyüdü",
+    ozet: "TSB'nin Ocak–Ekim 2026 verilerine göre toplam prim üretimi 1,22 trilyon TL'ye ulaştı. Hayat dışı branşlar %25,2 büyüyerek 1,02 trilyon TL oldu.",
+    kategori: "Sigorta",
+    tarih: "Kasım 2026",
+    link: "https://www.linkedin.com/in/mesuthacifazlioglu/"
+  },
+  {
+    baslik: "Örnek yazı: Elektrikli araçlar onarım maliyetlerini nasıl değiştiriyor?",
+    ozet: "Bu bir örnek karttır. Kendi içeriğinle değiştir ya da sil.",
+    kategori: "Mobilite",
+    tarih: "Aralık 2026",
+    link: ""
+  },
+  {
+    baslik: "Örnek yazı: Tedarikçi performansını ölçmede KPI seçimi",
+    ozet: "Bu bir örnek karttır. Kendi içeriğinle değiştir ya da sil.",
+    kategori: "Tedarik",
+    tarih: "Aralık 2026",
+    link: ""
+  }
+];
+
+const etiket = {Sigorta:"t-sigorta", Mobilite:"t-mobilite", Tedarik:"t-tedarik"};
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+let secili = "Tümü";
+
+function ciz(){
+  grid.innerHTML = "";
+  const liste = yazilar.filter(y => secili === "Tümü" || y.kategori === secili);
+  liste.forEach((y, i) => {
+    const el = document.createElement(y.link ? "a" : "article");
+    if (y.link){ el.href = y.link; el.target = "_blank"; el.rel = "noopener"; }
+    el.className = "post" + (i === 0 && secili === "Tümü" ? " featured" : "");
+    const tag = document.createElement("span");
+    tag.className = "tag " + (etiket[y.kategori] || "t-sigorta");
+    tag.textContent = y.kategori;
+    const h = document.createElement("h3"); h.textContent = y.baslik;
+    const p = document.createElement("p"); p.textContent = y.ozet;
+    const m = document.createElement("div"); m.className = "meta"; m.textContent = y.tarih + (y.link ? " · Devamını oku →" : "");
+    el.append(tag, h, p, m);
+    grid.appendChild(el);
+  });
+}
+
+["Tümü","Sigorta","Mobilite","Tedarik"].forEach(k => {
+  const b = document.createElement("button");
+  b.textContent = k; if (k === secili) b.className = "on";
+  b.onclick = () => { secili = k; [...filters.children].forEach(x => x.className = x === b ? "on" : ""); ciz(); };
+  filters.appendChild(b);
+});
+
+document.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", () => {
+  const b = [...filters.children].find(x => x.textContent === a.dataset.jump); if (b) b.click();
+}));
+
+const menu = document.getElementById("menu");
+document.getElementById("burger").onclick = () => menu.classList.toggle("open");
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+document.getElementById("yil").textContent = new Date().getFullYear();
+ciz();
+</script>
+</body>
+</html>
