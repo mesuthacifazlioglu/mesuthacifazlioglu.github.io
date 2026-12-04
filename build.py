@@ -26,7 +26,7 @@ RESİMLER
   resimler/ klasörüne konur. Derleme sırasında 1600 pikselden geniş veya 400 KB'tan büyük
   resimler otomatik küçültülür.
 """
-import html, json, os, re, shutil, unicodedata
+import hashlib, html, json, os, re, shutil, unicodedata
 
 import markdown
 import yaml
@@ -126,6 +126,13 @@ def resimleri_kucult():
         print(f"Küçültüldü: {ad} -> {os.path.getsize(yol) // 1024} KB")
 
 
+def css_surumu():
+    return hashlib.md5(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]
+
+
+CSS_V = ""
+
+
 def sayfa(y):
     e = lambda x: html.escape(x, quote=True)
     url = f"{SITE}/yazilar/{y['slug']}/"
@@ -156,7 +163,7 @@ def sayfa(y):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 </head>
 <body>
 <header>
@@ -222,6 +229,8 @@ def rakamlari_yaz(s):
 
 
 def main():
+    global CSS_V
+    CSS_V = css_surumu()
     resimleri_kucult()
     klasor = os.path.join(ROOT, "icerik")
     yazilar = sorted((oku(os.path.join(klasor, f)) for f in os.listdir(klasor) if f.endswith(".md")),
@@ -245,6 +254,7 @@ def main():
     if n != 1:
         raise SystemExit("index.html içinde YAZILAR-BASLA / YAZILAR-BITIS işaretleri bulunamadı")
     s = rakamlari_yaz(s)
+    s = re.sub(r'href="/assets/style\.css(\?v=\w+)?"', f'href="/assets/style.css?v={CSS_V}"', s)
     open(idx, "w", encoding="utf-8").write(s)
     print(f"{len(yazilar)} yazı derlendi.")
 
