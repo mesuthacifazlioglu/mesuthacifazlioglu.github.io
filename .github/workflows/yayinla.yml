@@ -44,8 +44,8 @@ jobs:
       - name: Yayin klasorunu hazirla
         run: |
           mkdir -p _site
-          cp index.html .nojekyll _site/
-          cp -r assets yazilar resimler _site/
+          cp index.html .nojekyll sitemap.xml robots.txt feed.xml _site/
+          cp -r assets yazilar resimler ozgecmis en _site/
           if [ -f CNAME ]; then cp CNAME _site/; fi
 
       - uses: actions/upload-pages-artifact@v3

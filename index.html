@@ -13,23 +13,22 @@
 <meta property="og:url" content="https://mesuthacifazlioglu.github.io/">
 <meta property="og:image" content="https://mesuthacifazlioglu.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=fda89406">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<link rel="alternate" hreflang="tr" href="https://mesuthacifazlioglu.github.io/">
+<link rel="alternate" hreflang="en" href="https://mesuthacifazlioglu.github.io/en/">
+<link rel="alternate" type="application/rss+xml" title="Mesut Hacıfazlıoğlu" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/fonts.css?v=174e22c7">
+<link rel="stylesheet" href="/assets/style.css?v=174e22c7">
+<script data-goatcounter="https://mesuthacifazlioglu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a href="#" class="logo">Mesut Hacıfazlıoğlu</a>
-    <nav class="menu" id="menu">
-      <a href="#yazilar" class="active">Yazılar</a>
-      <a href="#yazilar" data-jump="Sigorta">Sigorta</a>
-      <a href="#yazilar" data-jump="Mobilite">Mobilite</a>
-      <a href="#yazilar" data-jump="Tedarik">Tedarik</a>
-      <a href="#hakkimda">Hakkımda</a>
-    </nav>
+    <a href="/" class="logo">Mesut Hacıfazlıoğlu</a>
+    <nav class="menu" id="menu"><a href="#yazilar">Yazılar</a><a href="/ozgecmis/">Özgeçmiş</a><a href="#hakkimda">Hakkımda</a><a class="dil" href="/en/" hreflang="en">EN</a></nav>
     <button class="burger" id="burger" aria-label="Menüyü aç">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -76,7 +75,7 @@
           <div class="chips">
             <span>Tedarikçi Yönetimi</span><span>Satın Alma Yönetişimi</span><span>KPI ve Performans Yönetimi</span><span>Sigorta Operasyonları</span><span>Hizmet Ağı Optimizasyonu</span>
           </div>
-          <a class="btn" href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn'de bağlantı kur →</a>
+          <div class="cv-butonlar"><a class="btn" href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn'de bağlantı kur →</a><a class="btn-ikincil" href="/ozgecmis/">Özgeçmişimi gör</a></div>
         </div>
       </div>
     </div>
@@ -86,7 +85,7 @@
 <footer>
   <div class="wrap">
     <div>© <span id="yil"></span> Mesut Hacıfazlıoğlu</div>
-    <div><a href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="footer-links"><a href="/feed.xml">RSS ile takip et</a><a href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </footer>
 
@@ -101,6 +100,7 @@ const yazilar = [
     "kategori": "Liderlik",
     "tarih": "4 Aralık 2026",
     "url": "/yazilar/warren-buffett-halef-planlamasi/",
+    "dakika": 1,
     "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/",
     "kapak": ""
   },
@@ -110,6 +110,7 @@ const yazilar = [
     "kategori": "Tedarik",
     "tarih": "3 Aralık 2026",
     "url": "/yazilar/kiyas-noktasi-hikayeyi-degistirir/",
+    "dakika": 1,
     "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/",
     "kapak": ""
   },
@@ -119,6 +120,7 @@ const yazilar = [
     "kategori": "Tedarik",
     "tarih": "3 Aralık 2026",
     "url": "/yazilar/isgucu-maliyeti-tedarikci-masasi/",
+    "dakika": 2,
     "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/",
     "kapak": ""
   },
@@ -128,6 +130,7 @@ const yazilar = [
     "kategori": "Pazarlama",
     "tarih": "1 Aralık 2026",
     "url": "/yazilar/ambalaj-bosaldiginda/",
+    "dakika": 2,
     "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/",
     "kapak": ""
   },
@@ -137,6 +140,7 @@ const yazilar = [
     "kategori": "Sigorta",
     "tarih": "30 Kasım 2026",
     "url": "/yazilar/hasar-faturasi-buyuyor/",
+    "dakika": 2,
     "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533048110655201280/",
     "kapak": ""
   },
@@ -146,6 +150,7 @@ const yazilar = [
     "kategori": "Mobilite",
     "tarih": "30 Kasım 2026",
     "url": "/yazilar/togg-otv-belirsizligi/",
+    "dakika": 2,
     "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/",
     "kapak": ""
   }
@@ -172,10 +177,11 @@ function ciz(){
     const h = document.createElement("h3");
     const ha = document.createElement("a"); ha.href = y.url; ha.textContent = y.baslik; h.appendChild(ha);
     const p = document.createElement("p"); p.textContent = y.ozet;
+    const meta = document.createElement("div"); meta.className = "kart-meta";
+    meta.textContent = y.tarih + (y.dakika ? " · " + y.dakika + " dk okuma" : "");
     const act = document.createElement("div"); act.className = "actions";
-    const left = document.createElement("span"); left.textContent = y.tarih + " · ";
     const more = document.createElement("a"); more.className = "more"; more.href = y.url; more.textContent = "Devamını oku →";
-    left.appendChild(more); act.appendChild(left);
+    act.appendChild(more);
     if (y.linkedin) {
       const li = document.createElement("a"); li.className = "li"; li.href = y.linkedin; li.target = "_blank"; li.rel = "noopener";
       li.innerHTML = LI + "LinkedIn"; li.setAttribute("aria-label", "LinkedIn'de gör");
@@ -185,7 +191,7 @@ function ciz(){
       const img = document.createElement("img"); img.className = "cover"; img.src = y.kapak; img.alt = ""; img.loading = "lazy";
       el.appendChild(img);
     }
-    el.append(tag, h, p, act);
+    el.append(tag, h, p, meta, act);
     grid.appendChild(el);
   });
 }

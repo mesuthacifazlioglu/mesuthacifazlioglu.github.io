@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mesuthacifazlioglu.github.io/sitemap.xml

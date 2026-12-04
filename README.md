@@ -15,10 +15,20 @@ Ana sayfadaki rakam kartları panelde **Rakam kartları** bölümünden güncell
 - Resimler `resimler/` klasörüne yüklenir; büyük resimler otomatik küçültülür.
 - Videolar için YouTube linkini yazıda tek başına bir satıra yapıştır, oynatıcı olarak görünür.
 
+## Özgeçmiş
+
+`veri/ozgecmis.yml` dosyasından iki sayfa üretilir: `/ozgecmis/` (Türkçe) ve `/en/` (İngilizce).
+İndirilebilir PDF'ler (`assets/Mesut-Hacifazlioglu-Ozgecmis.pdf`, `assets/Mesut-Hacifazlioglu-CV.pdf`)
+özgeçmiş değiştiğinde yeniden üretilmelidir (sayfayı tarayıcıda açıp "PDF olarak yazdır" da yeterli).
+
+## İstatistik
+
+Ziyaretçi sayıları GoatCounter ile tutulur: https://mesuthacifazlioglu.goatcounter.com
+
 ## Teknik
 
 - `icerik/*.md`: yazılar (YAML ön bilgi + Markdown gövde)
 - `veri/rakamlar.yml`: ana sayfadaki rakam kartları
-- `build.py`: yazı sayfalarını ve ana sayfa listesini üretir (`pip install markdown pyyaml pillow`)
+- `build.py`: yazı sayfalarını, otomatik kapak görsellerini, özgeçmiş sayfalarını, site haritasını ve RSS'i üretir (`pip install markdown pyyaml pillow`)
 - `.github/workflows/yayinla.yml`: her gönderimde derleyip GitHub Pages'e yayımlar
 - `.pages.yml`: Pages CMS panel yapılandırması

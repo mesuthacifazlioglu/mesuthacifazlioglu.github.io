@@ -15,6 +15,17 @@ Son verileri yan yana koyunca dikkat çekici bir tablo çıkıyor:
 - TSB: İlk 9 ayda toplam prim üretimi nominal %28 büyüdü ama reel olarak %1,3 geriledi. Hayat dışında reel daralma %3,3.
 - SEİK: Yeni eksper atama sisteminde 1 Ağustos-9 Ekim arasında 195 bini aşkın atama yapıldı. Bunların %92'si trafik kısmi hasar dosyası.
 
+```grafik
+tip: bar
+baslik: Yıllık değişim (%)
+birim: "%"
+kaynak: ODMD, TSB
+etiketler: ["Araç pazarı (Oca–Eki)", "Ödenen tazminat (6 ay)", "Mağdur sayısı (6 ay)", "Reel prim (9 ay)"]
+seriler:
+  - ad: Yıllık değişim
+    degerler: [-15.3, 43.8, 7, -1.3]
+```
+
 Bu tablodan görünen şu: **büyüyen şey dosya sayısı değil, dosya başına maliyet.** Yedek parça, işçilik ve onarım süresi hasar maliyetinin ana belirleyicisi haline geldi. Yeni araç satışları düştükçe araç parkı da yaşlanıyor. Bu da araç değeriyle birlikte nispeten düşük kalan primlere karşılık, eski model parçaların stok ve tedarik maliyetiyle şişen onarım faturaları demek.
 
 Fiyatlamayla kapatılabilecek alan daralırken fark hasar tarafında yaratılacak. Bir dosyanın hangi servise gittiği, parçanın nereden ve kaça tedarik edildiği, aracın kaç günde teslim edildiği artık doğrudan kârlılığı belirliyor.

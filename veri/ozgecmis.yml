@@ -1,0 +1,106 @@
+ad: Mesut Hacıfazlıoğlu
+linkedin: https://www.linkedin.com/in/mesuthacifazlioglu/
+konum_tr: Türkiye
+konum_en: Türkiye
+
+unvan_tr: Hizmet ağı, tedarik ve performans yönetimi profesyoneli
+unvan_en: Vendor & Provider Management | Procurement Governance | Insurance Operations
+
+ozet_tr: >-
+  Sigorta sektöründe 9 yılı aşkın, toplamda 10 yılı aşkın profesyonel deneyime sahibim.
+  Tedarikçi ve hizmet sağlayıcı ağlarının yönetimi, performansa dayalı sözleşme modelleri,
+  satın alma yönetişimi ve operasyonel dönüşüm üzerine çalışıyorum. Uluslararası ekiplerle
+  küresel projelerde aktif olarak yer alıyorum.
+ozet_en: >-
+  Insurance professional with 10+ years of experience, 9+ of them in insurance. I lead
+  vendor and service-provider networks, design performance-based contract models and
+  strengthen procurement governance to deliver measurable cost and quality outcomes.
+  Active contributor to global initiatives with international teams.
+
+deneyim:
+  - sirket: Allianz Türkiye
+    rol_tr: Vendor Management Senior Business Manager
+    rol_en: Vendor Management Senior Business Manager
+    tarih_tr: Ocak 2025 – Halen
+    tarih_en: Jan 2025 – Present
+    maddeler_tr:
+      - Birden fazla hizmet sağlayıcıyı kapsayan tedarikçi yönetimi stratejisi ve yönetişim çerçevesi
+      - KPI, karne ve dönemsel iş değerlendirmeleriyle performans yönetimi
+      - Ürün, hasar, operasyon ve satın alma ekipleriyle fonksiyonlar arası çalışma
+      - Sözleşme uyumu ve tedarikçi risk yönetimi, ihale stratejisi
+    maddeler_en:
+      - Vendor management strategy and governance across multiple service providers
+      - Performance management through KPIs, scorecards and business reviews
+      - Cross-functional work with product, claims, operations and procurement teams
+      - Contract compliance, supplier risk management and tender strategy
+  - sirket: Allianz Türkiye
+    rol_tr: Vendor Management Business Manager
+    rol_en: Vendor Management Business Manager
+    tarih_tr: Ocak 2023 – Ocak 2025
+    tarih_en: Jan 2023 – Jan 2025
+    maddeler_tr:
+      - Stratejik iş ortağı haritalaması ve yönetişim çerçeveleriyle servis ağı yönlendirme oranını artırarak pazar liderliğine katkı
+      - Tedarikçi primlerini geçmiş KPI'ların aşılmasına bağlayan performansa dayalı sözleşme modelini tasarlama
+      - Aynı hizmet kalitesini koruyarak birim maliyeti önemli ölçüde düşüren ihale ve iş ortaklığı
+    maddeler_en:
+      - Increased repair network steering through strategic partner mapping and governance frameworks, contributing to market leadership
+      - Designed a performance-linked contract model tying supplier bonuses to outperforming historical KPIs
+      - Delivered a tender and partnership that significantly reduced unit costs while maintaining service quality
+  - sirket: Allianz Türkiye
+    rol_tr: Vendor Management Senior Specialist
+    rol_en: Vendor Management Senior Specialist
+    tarih_tr: Şubat 2021 – Ocak 2023
+    tarih_en: Feb 2021 – Jan 2023
+    maddeler_tr:
+      - Anlaşmalı kurum ağının yönetimi, performans takibi ve süreç iyileştirme
+    maddeler_en:
+      - Managed the contracted provider network, performance tracking and process improvement
+  - sirket: Allianz Türkiye
+    rol_tr: Claims Recovery Specialist
+    rol_en: Claims Recovery Specialist
+    tarih_tr: Mart 2020 – Şubat 2021
+    tarih_en: Mar 2020 – Feb 2021
+    maddeler_tr:
+      - Hasar rücu süreçleri ve tahsilat performansı
+    maddeler_en:
+      - Claims recovery processes and collection performance
+  - sirket: Allianz Türkiye
+    rol_tr: Recovery Officer
+    rol_en: Recovery Officer
+    tarih_tr: Kasım 2017 – Mart 2020
+    tarih_en: Nov 2017 – Mar 2020
+    maddeler_tr:
+      - Rücu dosyalarının yönetimi ve tahsilat süreçleri
+    maddeler_en:
+      - Recovery case management and collection processes
+
+egitim:
+  - okul_tr: Sabancı Üniversitesi
+    okul_en: Sabancı University
+    bolum_tr: Yönetici Geliştirme Programı (Allianz Yetenek Programı)
+    bolum_en: Executive Development Program (Allianz Talent Program)
+    yil: "2026"
+  - okul_tr: Anadolu Üniversitesi
+    okul_en: Anadolu University
+    bolum_tr: İşletme (Lisans)
+    bolum_en: B.Sc. Business Administration
+    yil: 2021 – 2026
+  - okul_tr: Koç Üniversitesi
+    okul_en: Koç University
+    bolum_tr: Yönetici Eğitimi Programı (Allianz Yetenek Programı)
+    bolum_en: Executive Education Program (Allianz Talent Program)
+    yil: "2021"
+  - okul_tr: Karadeniz Teknik Üniversitesi
+    okul_en: Karadeniz Technical University
+    bolum_tr: Deniz Bilimleri ve Teknolojisi Mühendisliği (Lisans); Erasmus, Warmia ve Mazury Üniversitesi, Polonya (2011–2012)
+    bolum_en: B.Sc. Marine Science and Technology Engineering; Erasmus exchange, University of Warmia and Mazury, Poland (2011–2012)
+    yil: 2009 – 2014
+
+yetkinlikler_tr: [Tedarikçi Yönetimi, Satın Alma Yönetişimi, İhale ve Hizmet Yönetimi, Sigorta Operasyonları ve Hasar, Hizmet Ağı Optimizasyonu, Operasyonel Mükemmellik ve Maliyet Azaltma, Tedarikçi İlişkileri Yönetimi, Çevik ve Veriye Dayalı Karar Verme]
+yetkinlikler_en: [Vendor Management, Procurement Governance, Service & Tender Management, Insurance Operations & Claims, Network Optimization, Operational Excellence & Cost Reduction, Supplier Relationship Management, Agile & Data-Driven Decision Making]
+
+sertifikalar_tr: [Google Analytics Fundamentals]
+sertifikalar_en: [Google Analytics Fundamentals]
+
+diller_tr: [Türkçe (ana dil), İngilizce (B2)]
+diller_en: [Turkish (native), English (B2, professional working proficiency)]
