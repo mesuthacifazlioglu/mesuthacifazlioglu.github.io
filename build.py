@@ -5,18 +5,26 @@ Siteyi derler:  python3 build.py   (gerekli paketler: pip install markdown pyyam
 Normalde bunu çalıştırmana gerek yok: depoya her gönderimde GitHub Actions
 (.github/workflows/yayinla.yml) bu betiği çalıştırıp siteyi yayımlar.
 
+SİTE İKİ DİLLİDİR
+  Türkçe : /            yazılar /yazilar/<slug>/     özgeçmiş /ozgecmis/
+  English: /en/         posts   /en/posts/<slug>/    CV       /en/cv/
+  Diğer diller için menüdeki dil seçici sayfayı Google Çeviri ile açar.
+
 YAZI EKLEMENİN İKİ YOLU
-  1) Panel: https://app.pagescms.org  ->  "Yazılar" -> yeni yazı. Kaydedince site güncellenir.
+  1) Panel: https://app.pagescms.org  ->  "Yazılar" (Türkçe) veya "Posts (English)".
   2) Elle: icerik/ klasörüne  YYYY-AA-GG-kisa-baslik.md  dosyası ekle:
 
     ---
     baslik: Yazının başlığı
-    kategori: Sigorta
+    kategori: Sigorta               (Sigorta, Mobilite, Tedarik, Liderlik, Pazarlama, Ekonomi, Teknoloji)
     ozet: Ana sayfadaki kartta görünecek 1-2 cümle.
     linkedin: https://www.linkedin.com/feed/update/urn:li:activity:.../   (boş bırakılabilir)
     kapak: /resimler/gorsel.jpg     (isteğe bağlı; boşsa otomatik kapak görseli üretilir)
     sira: 1                         (isteğe bağlı: aynı gün birden fazla yazı varsa büyük sayı üstte)
     ---
+
+    İngilizce çevirisi icerik/en/ klasörüne AYNI DOSYA ADIYLA konur (kategori Türkçe anahtar olarak
+    kalır, sitede İngilizce gösterilir). Çevirisi olmayan yazılar yalnızca Türkçe sitede görünür.
 
     Gövde Markdown ile yazılır: boş satırla paragraf, "- " ile madde, **kalın**, ## ara başlık,
     [metin](https://...) link, ![açıklama](/resimler/dosya.jpg) resim.
@@ -38,8 +46,8 @@ RESİMLER
   resimler/ klasörüne konur. 1600 pikselden geniş veya 400 KB'tan büyük resimler otomatik küçültülür.
 
 DİĞER VERİLER
-  veri/rakamlar.yml  : ana sayfadaki rakam kartları
-  veri/ozgecmis.yml  : özgeçmiş (TR: /ozgecmis/, EN: /en/)
+  veri/rakamlar.yml  : ana sayfadaki rakam kartları (Türkçe ve _en alanları)
+  veri/ozgecmis.yml  : özgeçmiş (Türkçe ve İngilizce)
 """
 import hashlib, html, json, math, os, re, shutil, unicodedata
 import urllib.parse as up
@@ -51,31 +59,86 @@ import yaml
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 SITE = "https://mesuthacifazlioglu.github.io"
+CEVIRI_HOST = "https://mesuthacifazlioglu-github-io.translate.goog"
 YAZAR = "Mesut Hacıfazlıoğlu"
+LINKEDIN = "https://www.linkedin.com/in/mesuthacifazlioglu/"
 GOATCOUNTER = "https://mesuthacifazlioglu.goatcounter.com/count"
-AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
-         "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CSS_V = ""
+
 ETIKET = {"Sigorta": "t-sigorta", "Mobilite": "t-mobilite", "Tedarik": "t-tedarik",
           "Liderlik": "t-liderlik", "Pazarlama": "t-pazarlama", "Ekonomi": "t-ekonomi",
           "Teknoloji": "t-teknoloji"}
 RENK = {"Sigorta": "#3fd0a0", "Mobilite": "#a99ff0", "Tedarik": "#f5b85c", "Liderlik": "#f08aa8",
         "Pazarlama": "#7cc0f5", "Ekonomi": "#e3dd6a", "Teknoloji": "#62d6e3"}
-ROOT = os.path.dirname(os.path.abspath(__file__))
-CSS_V = ""
+KATEGORI_EN = {"Sigorta": "Insurance", "Mobilite": "Mobility", "Tedarik": "Supply Management",
+               "Liderlik": "Leadership", "Pazarlama": "Marketing", "Ekonomi": "Economy",
+               "Teknoloji": "Technology"}
+DIGER_DILLER = [("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("it", "Italiano"),
+                ("nl", "Nederlands"), ("ar", "العربية"), ("ru", "Русский"), ("zh-CN", "中文")]
+
+L = {
+    "tr": {
+        "aylar": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+        "ana": "/", "yazi_kok": "/yazilar/", "cv": "/ozgecmis/", "feed": "/feed.xml",
+        "menu_yazilar": "Yazılar", "menu_cv": "Özgeçmiş", "menu_hakkimda": "Hakkımda", "dil_menu": "Dil",
+        "diger_diller": "Diğer diller (Google Çeviri)",
+        "eyebrow": "Sigorta · Tedarik · Mobilite", "h1": "Sektörü verilerle okuyan kısa analizler",
+        "lead": "Sigorta operasyonları, tedarikçi yönetimi ve mobilitedeki gelişmeleri kamuya açık verilerle yorumluyorum.",
+        "son": "Son analizler", "tumu": "Tümü", "devam": "Devamını oku →", "dk": "dk okuma", "dk_kisa": "dk",
+        "kaynak": "Kaynak", "tum_yazilar": "← Tüm yazılar", "paylas": "Paylaş:", "kopyala": "Linki kopyala",
+        "kopyalandi": "Kopyalandı", "diger": "Diğer yazılar",
+        "li_kutu": "Bu yazının kısa hali LinkedIn'de. Yorumlarını orada paylaşabilirsin.", "li_gor": "LinkedIn'de gör",
+        "rol": "Hizmet ağı, tedarik ve performans yönetimi profesyoneli",
+        "hakkinda1": "Sigorta sektöründe 9 yılı aşkın deneyimle tedarikçi ve hizmet sağlayıcı ağlarının yönetimi, performans yönetişimi ve operasyonel dönüşüm üzerine çalışıyorum.",
+        "hakkinda2": "Bu sayfada sektör verilerini, mobilite trendlerini ve tedarik yönetimine dair gözlemlerimi paylaşıyorum. Buradaki görüşler kişiseldir.",
+        "chips": ["Tedarikçi Yönetimi", "Satın Alma Yönetişimi", "KPI ve Performans Yönetimi", "Sigorta Operasyonları", "Hizmet Ağı Optimizasyonu"],
+        "li_baglan": "LinkedIn'de bağlantı kur →", "cv_gor": "Özgeçmişimi gör", "rss": "RSS ile takip et",
+        "site_baslik": f"{YAZAR} — Sigorta, tedarik ve mobilite üzerine analizler",
+        "site_aciklama": "Sigorta sektörü, tedarikçi yönetimi ve mobilite üzerine veri odaklı analizler ve notlar.",
+        "rss_aciklama": "Sigorta, tedarik ve mobilite üzerine analizler", "sayi": "tr-TR",
+    },
+    "en": {
+        "aylar": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        "ana": "/en/", "yazi_kok": "/en/posts/", "cv": "/en/cv/", "feed": "/en/feed.xml",
+        "menu_yazilar": "Posts", "menu_cv": "CV", "menu_hakkimda": "About", "dil_menu": "Language",
+        "diger_diller": "Other languages (Google Translate)",
+        "eyebrow": "Insurance · Supply · Mobility", "h1": "Short, data-driven takes on the industry",
+        "lead": "I analyse developments in insurance operations, supplier management and mobility using public data.",
+        "son": "Latest analyses", "tumu": "All", "devam": "Read more →", "dk": "min read", "dk_kisa": "min",
+        "kaynak": "Source", "tum_yazilar": "← All posts", "paylas": "Share:", "kopyala": "Copy link",
+        "kopyalandi": "Copied", "diger": "More posts",
+        "li_kutu": "A shorter version of this post is on LinkedIn (in Turkish). Join the conversation there.", "li_gor": "View on LinkedIn",
+        "rol": "Service network, supply and performance management professional",
+        "hakkinda1": "With 9+ years in insurance, I work on managing supplier and service-provider networks, performance governance and operational transformation.",
+        "hakkinda2": "Here I share observations on industry data, mobility trends and supply management. Views are my own.",
+        "chips": ["Vendor Management", "Procurement Governance", "KPI & Performance Management", "Insurance Operations", "Service Network Optimization"],
+        "li_baglan": "Connect on LinkedIn →", "cv_gor": "View my CV", "rss": "RSS feed",
+        "site_baslik": f"{YAZAR} — Analyses on insurance, supply and mobility",
+        "site_aciklama": "Data-driven analyses and notes on the insurance industry, supplier management and mobility.",
+        "rss_aciklama": "Analyses on insurance, supply and mobility", "sayi": "en-US",
+    },
+}
 
 LI_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>')
 X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.1 8.1L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.6-8.7L1.5 2h6.7l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></svg>'
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.6 15.6 2.1 13.8 2.1 12 2.1 6.5 6.5 2.1 12 2.1S21.9 6.5 21.9 12 17.5 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>'
 LINK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+GLOBE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 
 
 def e(x):
     return html.escape(str(x if x is not None else ""), quote=True)
 
 
-def tarih_metni(iso):
+def tarih_metni(iso, dil="tr"):
     y, a, g = iso.split("-")
-    return f"{int(g)} {AYLAR[int(a) - 1]} {y}"
+    ay = L[dil]["aylar"][int(a) - 1]
+    return f"{int(g)} {ay} {y}" if dil == "tr" else f"{ay} {int(g)}, {y}"
+
+
+def kategori_adi(k, dil):
+    return KATEGORI_EN.get(k, k) if dil == "en" else k
 
 
 # ---------------------------------------------------------------- Markdown
@@ -89,24 +152,24 @@ def youtube_iframe(vid):
             'encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>')
 
 
-def grafik_html(kod):
+def grafik_html(kod, dil):
     try:
         g = yaml.safe_load(html.unescape(kod)) or {}
         veri = {"tip": g.get("tip", "bar"), "etiketler": [str(x) for x in g.get("etiketler", [])],
-                "birim": str(g.get("birim", "") or ""),
+                "birim": str(g.get("birim", "") or ""), "sayi": L[dil]["sayi"],
                 "seriler": [{"ad": str(s.get("ad", "")), "degerler": [float(v) for v in s.get("degerler", [])]}
                             for s in (g.get("seriler") or [])]}
     except Exception as hata:
-        return f'<p><em>Grafik okunamadı: {e(hata)}</em></p>'
+        return f'<p><em>Grafik okunamadı / chart error: {e(hata)}</em></p>'
     ust_baslik = f'<div class="grafik-baslik">{e(g["baslik"])}</div>' if g.get("baslik") else ""
-    kaynak = f'<div class="grafik-kaynak">Kaynak: {e(g["kaynak"])}</div>' if g.get("kaynak") else ""
+    kaynak = f'<div class="grafik-kaynak">{L[dil]["kaynak"]}: {e(g["kaynak"])}</div>' if g.get("kaynak") else ""
     return (f'<figure class="grafik">{ust_baslik}<div class="grafik-alan"><canvas data-grafik="{e(json.dumps(veri, ensure_ascii=False))}"'
             f' role="img" aria-label="{e(g.get("baslik", "Grafik"))}"></canvas></div>{kaynak}</figure>')
 
 
-def md_to_html(md):
+def md_to_html(md, dil="tr"):
     out = markdown.markdown(md, extensions=["extra", "sane_lists"], output_format="html")
-    out = re.sub(r'<pre><code class="language-grafik">(.*?)</code></pre>', lambda m: grafik_html(m.group(1)), out, flags=re.S)
+    out = re.sub(r'<pre><code class="language-grafik">(.*?)</code></pre>', lambda m: grafik_html(m.group(1), dil), out, flags=re.S)
 
     def yt(m):
         v = YT.search(m.group(0))
@@ -132,7 +195,7 @@ def slugla(t):
 
 # ---------------------------------------------------------------- Okuma
 
-def oku(yol):
+def oku(yol, dil):
     metin = open(yol, encoding="utf-8").read().replace("\r\n", "\n")
     m = re.match(r"---\n(.*?)\n---\n?(.*)", metin, re.S)
     if not m:
@@ -144,6 +207,8 @@ def oku(yol):
     ad = os.path.basename(yol)[:-3]
     if not re.match(r"\d{4}-\d{2}-\d{2}-", ad):
         raise SystemExit(f"Dosya adı YYYY-AA-GG-... ile başlamalı: {yol}")
+    meta["dosya"] = ad
+    meta["dil"] = dil
     meta["tarih"] = ad[:10]
     meta["slug"] = slugla(ad[11:]) or slugla(meta["baslik"])
     meta["govde"] = m.group(2)
@@ -151,8 +216,15 @@ def oku(yol):
         if not meta.get(k):
             raise SystemExit(f"'{k}' eksik: {yol}")
     meta["dakika"] = max(1, math.ceil(len(duz_metin(meta["govde"]).split()) / 200))
-    meta["url"] = f"/yazilar/{meta['slug']}/"
+    meta["url"] = f"{L[dil]['yazi_kok']}{meta['slug']}/"
     return meta
+
+
+def yazilari_oku(klasor, dil):
+    if not os.path.isdir(klasor):
+        return []
+    return sorted((oku(os.path.join(klasor, f), dil) for f in os.listdir(klasor) if f.endswith(".md")),
+                  key=lambda y: (y["tarih"], int(y.get("sira") or 0), y["slug"]), reverse=True)
 
 
 # ---------------------------------------------------------------- Resimler
@@ -205,6 +277,7 @@ def satirlara_bol(ciz, metin, f, genislik):
 
 def kapak_uret(y):
     """1200x627 otomatik kapak görseli (LinkedIn / sosyal medya önizlemesi)."""
+    dil = y["dil"]
     W, H = 1200, 627
     im = Image.new("RGB", (W, H), "#06223f")
     d = ImageDraw.Draw(im)
@@ -212,7 +285,8 @@ def kapak_uret(y):
     d.ellipse([W - 330, -170, W + 170, 330], fill="#0a3260")
     d.ellipse([W - 220, H - 160, W + 120, H + 180], fill="#0a3260")
     d.rectangle([0, 0, W, 12], fill=renk)
-    kat = y["kategori"].replace("i", "İ").upper()
+    kat = kategori_adi(y["kategori"], dil)
+    kat = kat.replace("i", "İ").upper() if dil == "tr" else kat.upper()
     fk = font("Inter-SemiBold.otf", 24)
     kw = d.textlength(kat, font=fk)
     d.rounded_rectangle([72, 70, 72 + kw + 36, 114], radius=10, fill=renk)
@@ -249,21 +323,24 @@ def kapak_uret(y):
     d.line([72, H - 122, W - 72, H - 122], fill="#1a4d86", width=2)
     d.text((ad_x, H - 92), YAZAR, font=font("Inter-SemiBold.otf", 30), fill="#e8f1fb")
     ft = font("Inter-Regular.otf", 24)
-    alt_yazi = f"{tarih_metni(y['tarih'])}  ·  mesuthacifazlioglu.github.io"
+    alt_yazi = f"{tarih_metni(y['tarih'], dil)}  ·  mesuthacifazlioglu.github.io"
     d.text((W - 72 - d.textlength(alt_yazi, font=ft), H - 86), alt_yazi, font=ft, fill="#9cbde3")
-    klasor = os.path.join(ROOT, "assets", "kapak")
+    alt_klasor = "kapak" if dil == "tr" else os.path.join("kapak", "en")
+    klasor = os.path.join(ROOT, "assets", alt_klasor)
     os.makedirs(klasor, exist_ok=True)
     im.save(os.path.join(klasor, f"{y['slug']}.png"), "PNG", optimize=True)
-    return f"/assets/kapak/{y['slug']}.png"
+    return f"/assets/{alt_klasor.replace(os.sep, '/')}/{y['slug']}.png"
 
 
 # ---------------------------------------------------------------- Şablon parçaları
 
-def bas(baslik, aciklama, url, gorsel, tur="website", dil="tr", ek=""):
+def bas(baslik, aciklama, url, gorsel, dil, karsi_url=None, tur="website", ek=""):
     alt_dil = ""
-    if url in (f"{SITE}/", f"{SITE}/en/"):
-        alt_dil = (f'<link rel="alternate" hreflang="tr" href="{SITE}/">\n'
-                   f'<link rel="alternate" hreflang="en" href="{SITE}/en/">\n')
+    if karsi_url:
+        tr_u, en_u = (url, karsi_url) if dil == "tr" else (karsi_url, url)
+        alt_dil = (f'<link rel="alternate" hreflang="tr" href="{tr_u}">\n'
+                   f'<link rel="alternate" hreflang="en" href="{en_u}">\n'
+                   f'<link rel="alternate" hreflang="x-default" href="{tr_u}">\n')
     return f"""<!DOCTYPE html>
 <html lang="{dil}">
 <head>
@@ -274,6 +351,7 @@ def bas(baslik, aciklama, url, gorsel, tur="website", dil="tr", ek=""):
 <link rel="canonical" href="{url}">
 {alt_dil}<meta property="og:type" content="{tur}">
 <meta property="og:site_name" content="{YAZAR}">
+<meta property="og:locale" content="{'tr_TR' if dil == 'tr' else 'en_US'}">
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:url" content="{url}">
@@ -282,7 +360,7 @@ def bas(baslik, aciklama, url, gorsel, tur="website", dil="tr", ek=""):
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="{YAZAR}">
-<link rel="alternate" type="application/rss+xml" title="{YAZAR}" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{YAZAR}" href="{L[dil]['feed']}">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="stylesheet" href="/assets/fonts.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
@@ -292,39 +370,56 @@ def bas(baslik, aciklama, url, gorsel, tur="website", dil="tr", ek=""):
 """
 
 
-def ust(dil="tr"):
-    if dil == "en":
-        menu = ('<a href="/en/#about">About</a><a href="/en/#experience">Experience</a>'
-                '<a href="/en/#writing">Writing</a><a class="dil" href="/" hreflang="tr">TR</a>')
-        logo_href = "/en/"
-    else:
-        menu = ('<a href="/#yazilar">Yazılar</a><a href="/ozgecmis/">Özgeçmiş</a>'
-                '<a href="/#hakkimda">Hakkımda</a><a class="dil" href="/en/" hreflang="en">EN</a>')
-        logo_href = "/"
+def dil_secici(dil, yol, karsi_yol):
+    t = L[dil]
+    ceviri = "".join(
+        f'<a href="{CEVIRI_HOST}{yol}?_x_tr_sl={dil}&amp;_x_tr_tl={kod}&amp;_x_tr_hl={kod}" rel="nofollow noopener" target="_blank" lang="{kod}">{ad}</a>'
+        for kod, ad in DIGER_DILLER)
+    tr_link = yol if dil == "tr" else karsi_yol
+    en_link = yol if dil == "en" else karsi_yol
+    return f"""<details class="dil-secici">
+      <summary aria-label="{t['dil_menu']}">{GLOBE_SVG}<span>{dil.upper()}</span></summary>
+      <div class="dil-liste">
+        <a href="{tr_link}" hreflang="tr" lang="tr" class="{'secili' if dil == 'tr' else ''}">Türkçe</a>
+        <a href="{en_link}" hreflang="en" lang="en" class="{'secili' if dil == 'en' else ''}">English</a>
+        <div class="dil-ayrac">{t['diger_diller']}</div>
+        {ceviri}
+      </div>
+    </details>"""
+
+
+def ust(dil, yol, karsi_yol):
+    t = L[dil]
+    menu = (f'<a href="{t["ana"]}#yazilar">{t["menu_yazilar"]}</a><a href="{t["cv"]}">{t["menu_cv"]}</a>'
+            f'<a href="{t["ana"]}#hakkimda">{t["menu_hakkimda"]}</a>')
     return f"""<header>
   <div class="wrap nav">
-    <a href="{logo_href}" class="logo">{YAZAR}</a>
-    <nav class="menu" id="menu">{menu}</nav>
-    <button class="burger" id="burger" aria-label="Menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <a href="{t['ana']}" class="logo">{YAZAR}</a>
+    <div class="nav-sag">
+      <nav class="menu" id="menu">{menu}</nav>
+      {dil_secici(dil, yol, karsi_yol)}
+      <button class="burger" id="burger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 """
 
 
-def alt(dil="tr"):
-    rss_yazi = "RSS" if dil == "en" else "RSS ile takip et"
+def alt(dil):
+    t = L[dil]
     return f"""<footer>
   <div class="wrap">
     <div>© {datetime.now().year} {YAZAR}</div>
-    <div class="footer-links"><a href="/feed.xml">{rss_yazi}</a><a href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="footer-links"><a href="{t['feed']}">{t['rss']}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </footer>
 <script>
 const menu=document.getElementById("menu");
 document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
 menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu.classList.remove("open")));
+document.addEventListener("click",ev=>{{document.querySelectorAll("details.dil-secici[open]").forEach(d=>{{if(!d.contains(ev.target))d.removeAttribute("open")}})}});
 </script>
 """
 
@@ -334,7 +429,7 @@ GRAFIK_JS = """<script src="/assets/chart.umd.min.js"></script>
 document.querySelectorAll("canvas[data-grafik]").forEach(c => {
   const g = JSON.parse(c.dataset.grafik);
   const renk = ["#3fd0a0", "#a99ff0", "#f5b85c", "#7cc0f5", "#f08aa8"];
-  const fmt = v => Number(v).toLocaleString("tr-TR") + (g.birim || "");
+  const fmt = v => Number(v).toLocaleString(g.sayi || "tr-TR") + (g.birim || "");
   new Chart(c, {
     type: g.tip === "line" ? "line" : "bar",
     data: { labels: g.etiketler, datasets: g.seriler.map((s, i) => ({
@@ -354,43 +449,47 @@ document.querySelectorAll("canvas[data-grafik]").forEach(c => {
 
 # ---------------------------------------------------------------- Yazı sayfası
 
-def yazi_sayfasi(y, ilgili):
+def yazi_sayfasi(y, ilgili, karsi):
+    dil = y["dil"]
+    t = L[dil]
     url = f"{SITE}{y['url']}"
+    karsi_yol = karsi["url"] if karsi else L["en" if dil == "tr" else "tr"]["ana"]
     kapak = y.get("kapak", "")
     gorsel = (kapak if kapak.startswith("http") else SITE + kapak) if kapak else SITE + y["oto_kapak"]
     kapak_html = f'<img class="cover-img" src="{e(kapak)}" alt="">' if kapak else ""
-    govde = md_to_html(y["govde"])
+    govde = md_to_html(y["govde"], dil)
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": y["baslik"],
-          "description": y["ozet"], "datePublished": y["tarih"], "image": gorsel, "inLanguage": "tr",
+          "description": y["ozet"], "datePublished": y["tarih"], "image": gorsel, "inLanguage": dil,
           "author": {"@type": "Person", "name": YAZAR, "url": SITE + "/"}, "mainEntityOfPage": url}
     ek = (f'<meta property="article:published_time" content="{y["tarih"]}">\n'
           f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     li = ""
     if y.get("linkedin"):
-        li = (f'<div class="li-box"><p>Bu yazının kısa hali LinkedIn\'de. Yorumlarını orada paylaşabilirsin.</p>'
-              f'<a class="btn-li" href="{e(y["linkedin"])}" target="_blank" rel="noopener">{LI_SVG} LinkedIn\'de gör</a></div>')
+        li = (f'<div class="li-box"><p>{e(t["li_kutu"])}</p>'
+              f'<a class="btn-li" href="{e(y["linkedin"])}" target="_blank" rel="noopener">{LI_SVG} {e(t["li_gor"])}</a></div>')
     q = up.quote(url, safe="")
     qt = up.quote(y["baslik"] + " " + url, safe="")
-    paylas = f"""<div class="paylas"><span>Paylaş:</span>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url={q}" target="_blank" rel="noopener" aria-label="LinkedIn'de paylaş">{LI_SVG}</a>
-      <a href="https://twitter.com/intent/tweet?text={qt}" target="_blank" rel="noopener" aria-label="X'te paylaş">{X_SVG}</a>
-      <a href="https://wa.me/?text={qt}" target="_blank" rel="noopener" aria-label="WhatsApp ile paylaş">{WA_SVG}</a>
-      <button type="button" class="kopyala" data-url="{e(url)}" aria-label="Linki kopyala">{LINK_SVG}<span>Linki kopyala</span></button>
+    paylas = f"""<div class="paylas"><span>{t['paylas']}</span>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={q}" target="_blank" rel="noopener" aria-label="LinkedIn">{LI_SVG}</a>
+      <a href="https://twitter.com/intent/tweet?text={qt}" target="_blank" rel="noopener" aria-label="X">{X_SVG}</a>
+      <a href="https://wa.me/?text={qt}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}</a>
+      <button type="button" class="kopyala" data-url="{e(url)}" data-ok="{e(t['kopyalandi'])}" aria-label="{e(t['kopyala'])}">{LINK_SVG}<span>{e(t['kopyala'])}</span></button>
     </div>"""
     ilgili_html = ""
     if ilgili:
         kartlar = "".join(
-            f'<a class="mini" href="{x["url"]}"><span class="tag {ETIKET.get(x["kategori"], "t-sigorta")}">{e(x["kategori"])}</span>'
-            f'<strong>{e(x["baslik"])}</strong><span class="mini-meta">{tarih_metni(x["tarih"])} · {x["dakika"]} dk</span></a>'
+            f'<a class="mini" href="{x["url"]}"><span class="tag {ETIKET.get(x["kategori"], "t-sigorta")}">{e(kategori_adi(x["kategori"], dil))}</span>'
+            f'<strong>{e(x["baslik"])}</strong><span class="mini-meta">{tarih_metni(x["tarih"], dil)} · {x["dakika"]} {t["dk_kisa"]}</span></a>'
             for x in ilgili)
-        ilgili_html = f'<section class="ilgili"><h2>Diğer yazılar</h2><div class="mini-grid">{kartlar}</div></section>'
+        ilgili_html = f'<section class="ilgili"><h2>{t["diger"]}</h2><div class="mini-grid">{kartlar}</div></section>'
     grafik = GRAFIK_JS if "data-grafik=" in govde else ""
-    return (bas(f"{y['baslik']} | {YAZAR}", y["ozet"], url, gorsel, "article", "tr", ek) + ust("tr") + f"""<main>
+    return (bas(f"{y['baslik']} | {YAZAR}", y["ozet"], url, gorsel, dil, SITE + karsi["url"] if karsi else None, "article", ek)
+            + ust(dil, y["url"], karsi_yol) + f"""<main>
   <article class="article">
-    <a class="back" href="/#yazilar">← Tüm yazılar</a><br>
-    <span class="tag {ETIKET.get(y['kategori'], 't-sigorta')}">{e(y['kategori'])}</span>
+    <a class="back" href="{t['ana']}#yazilar">{t['tum_yazilar']}</a><br>
+    <span class="tag {ETIKET.get(y['kategori'], 't-sigorta')}">{e(kategori_adi(y['kategori'], dil))}</span>
     <h1>{e(y['baslik'])}</h1>
-    <div class="meta-line"><img class="yazar-foto" src="/assets/mesut.jpg" alt="" width="28" height="28"><span>{YAZAR}</span><span>{tarih_metni(y['tarih'])}</span><span>{y['dakika']} dk okuma</span></div>
+    <div class="meta-line"><img class="yazar-foto" src="/assets/mesut.jpg" alt="" width="28" height="28"><span>{YAZAR}</span><span>{tarih_metni(y['tarih'], dil)}</span><span>{y['dakika']} {t['dk']}</span></div>
     {kapak_html}
     <div class="body">
 {govde}
@@ -398,13 +497,13 @@ def yazi_sayfasi(y, ilgili):
     {paylas}
     {li}
     {ilgili_html}
-    <a class="back" href="/#yazilar" style="margin-top:18px">← Tüm yazılar</a>
+    <a class="back" href="{t['ana']}#yazilar" style="margin-top:18px">{t['tum_yazilar']}</a>
   </article>
 </main>
-""" + alt("tr") + """<script>
+""" + alt(dil) + """<script>
 document.querySelectorAll(".kopyala").forEach(b => b.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(b.dataset.url); b.querySelector("span").textContent = "Kopyalandı"; }
-  catch (err) { prompt("Linki kopyala:", b.dataset.url); }
+  try { await navigator.clipboard.writeText(b.dataset.url); b.querySelector("span").textContent = b.dataset.ok; }
+  catch (err) { prompt("Link:", b.dataset.url); }
 }));
 </script>
 """ + grafik + "</body>\n</html>\n")
@@ -418,8 +517,9 @@ def ilgili_bul(y, yazilar):
 
 # ---------------------------------------------------------------- Özgeçmiş
 
-def cv_govde(cv, dil, yazilar):
+def cv_sayfasi(cv, dil, yazilar):
     s = "_" + dil
+    t = L[dil]
     tr = dil == "tr"
 
     def T(a, b):
@@ -437,13 +537,11 @@ def cv_govde(cv, dil, yazilar):
     pdf = T("/assets/Mesut-Hacifazlioglu-Ozgecmis.pdf", "/assets/Mesut-Hacifazlioglu-CV.pdf")
     yazi_bolumu = ""
     if yazilar:
-        yazi_bolumu = (f'<section id="writing" class="cv-bolum yazdir-gizle"><h2>{T("Son yazılar", "Writing")}</h2>'
-                       + ("" if tr else '<p class="muted">I publish short, data-driven analyses on insurance, supply management and mobility (currently in Turkish).</p>')
-                       + '<div class="mini-grid">'
-                       + "".join(f'<a class="mini" href="{x["url"]}"><span class="tag {ETIKET.get(x["kategori"], "t-sigorta")}">{e(x["kategori"])}</span>'
-                                 f'<strong>{e(x["baslik"])}</strong><span class="mini-meta">{tarih_metni(x["tarih"])}</span></a>' for x in yazilar[:3])
+        yazi_bolumu = (f'<section id="writing" class="cv-bolum yazdir-gizle"><h2>{T("Son yazılar", "Latest posts")}</h2><div class="mini-grid">'
+                       + "".join(f'<a class="mini" href="{x["url"]}"><span class="tag {ETIKET.get(x["kategori"], "t-sigorta")}">{e(kategori_adi(x["kategori"], dil))}</span>'
+                                 f'<strong>{e(x["baslik"])}</strong><span class="mini-meta">{tarih_metni(x["tarih"], dil)}</span></a>' for x in yazilar[:3])
                        + '</div></section>')
-    return f"""<main>
+    govde = f"""<main>
   <div class="wrap cv">
     <section id="about" class="cv-ust">
       <img class="avatar" src="/assets/mesut.jpg" alt="{YAZAR}" width="120" height="120">
@@ -467,82 +565,171 @@ def cv_govde(cv, dil, yazilar):
   </div>
 </main>
 """
+    baslik = T(f"Özgeçmiş | {YAZAR}", f"CV | {YAZAR}")
+    karsi = L["en" if tr else "tr"]["cv"]
+    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/og.png", dil, SITE + karsi, "profile")
+            + ust(dil, t["cv"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
 
 
-def cv_sayfalari(yazilar):
-    yol = os.path.join(ROOT, "veri", "ozgecmis.yml")
-    if not os.path.exists(yol):
-        return
-    cv = yaml.safe_load(open(yol, encoding="utf-8"))
-    for dil, klasor, baslik, aciklama in (
-            ("tr", "ozgecmis", f"Özgeçmiş | {YAZAR}", cv.get("ozet_tr", "")),
-            ("en", "en", f"{YAZAR} | {cv.get('unvan_en', '')}", cv.get("ozet_en", ""))):
-        d = os.path.join(ROOT, klasor)
-        os.makedirs(d, exist_ok=True)
-        icerik = (bas(baslik, aciklama, f"{SITE}/{klasor}/", f"{SITE}/assets/og.png", "profile", dil)
-                  + ust(dil) + cv_govde(cv, dil, yazilar) + alt(dil) + "</body>\n</html>\n")
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(icerik)
+# ---------------------------------------------------------------- Ana sayfa
 
-
-# ---------------------------------------------------------------- Ana sayfa, site haritası, RSS
-
-def rakamlari_yaz(s):
+def rakamlar_html(dil):
     yol = os.path.join(ROOT, "veri", "rakamlar.yml")
     if not os.path.exists(yol):
-        return s
+        return ""
     veri = yaml.safe_load(open(yol, encoding="utf-8")) or {}
-    h = lambda x: html.escape(str(x if x is not None else ""), quote=False)
+    s = "_en" if dil == "en" else ""
+
+    def al(d, k):
+        v = d.get(k + s) if s else None
+        return e(v if v not in (None, "") else d.get(k, ""))
     kartlar = "".join(
-        f'      <div class="stat"><div class="k">{h(k.get("baslik"))}</div><div class="v">{h(k.get("deger"))}</div>'
-        f'<div class="s">{h(k.get("aciklama"))}</div></div>\n' for k in (veri.get("kartlar") or []))
-    blok = ""
-    if kartlar:
-        blok = f'    <div class="stats">\n{kartlar}    </div>\n'
-        if veri.get("kaynak"):
-            blok += f'    <div class="src">Kaynak: {h(veri["kaynak"])}</div>\n'
-    s, n = re.subn(r"    <!-- RAKAMLAR-BASLA -->\n.*?    <!-- RAKAMLAR-BITIS -->",
-                   lambda _: "    <!-- RAKAMLAR-BASLA -->\n" + blok + "    <!-- RAKAMLAR-BITIS -->", s, flags=re.S)
-    if n != 1:
-        raise SystemExit("index.html içinde RAKAMLAR-BASLA / RAKAMLAR-BITIS işaretleri bulunamadı")
-    return s
+        f'      <div class="stat"><div class="k">{al(k, "baslik")}</div><div class="v">{al(k, "deger")}</div>'
+        f'<div class="s">{al(k, "aciklama")}</div></div>\n' for k in (veri.get("kartlar") or []))
+    if not kartlar:
+        return ""
+    blok = f'    <div class="stats">\n{kartlar}    </div>\n'
+    if veri.get("kaynak"):
+        blok += f'    <div class="src">{L[dil]["kaynak"]}: {al(veri, "kaynak")}</div>\n'
+    return blok
 
 
-def ana_sayfa(yazilar):
+def ana_sayfa(yazilar, dil):
+    t = L[dil]
+    karsi = L["en" if dil == "tr" else "tr"]["ana"]
     liste = [{"baslik": y["baslik"], "ozet": y["ozet"], "kategori": y["kategori"],
-              "tarih": tarih_metni(y["tarih"]), "url": y["url"], "dakika": y["dakika"],
-              "linkedin": y.get("linkedin", ""), "kapak": y.get("kapak", "")} for y in yazilar]
-    blok = "const yazilar = " + json.dumps(liste, ensure_ascii=False, indent=2) + ";"
-    idx = os.path.join(ROOT, "index.html")
-    s = open(idx, encoding="utf-8").read()
-    s, n = re.subn(r"// YAZILAR-BASLA\n.*?// YAZILAR-BITIS",
-                   lambda _: "// YAZILAR-BASLA\n" + blok + "\n// YAZILAR-BITIS", s, flags=re.S)
-    if n != 1:
-        raise SystemExit("index.html içinde YAZILAR-BASLA / YAZILAR-BITIS işaretleri bulunamadı")
-    s = rakamlari_yaz(s)
-    s = re.sub(r'href="/assets/(style|fonts)\.css(\?v=\w+)?"', lambda m: f'href="/assets/{m.group(1)}.css?v={CSS_V}"', s)
-    open(idx, "w", encoding="utf-8").write(s)
+              "kategori_ad": kategori_adi(y["kategori"], dil), "tarih": tarih_metni(y["tarih"], dil),
+              "url": y["url"], "dakika": y["dakika"], "linkedin": y.get("linkedin", ""),
+              "kapak": y.get("kapak", "")} for y in yazilar]
+    ayar = {"tumu": t["tumu"], "devam": t["devam"], "dk": t["dk"], "etiket": ETIKET}
+    chips = "".join(f"<span>{e(c)}</span>" for c in t["chips"])
+    govde = f"""<main>
+  <div class="wrap hero">
+    <div class="eyebrow">{t['eyebrow']}</div>
+    <h1>{t['h1']}</h1>
+    <p class="lead">{t['lead']}</p>
+{rakamlar_html(dil)}  </div>
+
+  <section id="yazilar">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>{t['son']}</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="hakkimda">
+    <div class="wrap">
+      <div class="about">
+        <img class="avatar" src="/assets/mesut.jpg" alt="{YAZAR}" width="120" height="120">
+        <div>
+          <h2>{YAZAR}</h2>
+          <div class="role">{t['rol']}</div>
+          <p>{t['hakkinda1']}</p>
+          <p>{t['hakkinda2']}</p>
+          <div class="chips">{chips}</div>
+          <div class="cv-butonlar"><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">{t['li_baglan']}</a><a class="btn-ikincil" href="{t['cv']}">{t['cv_gor']}</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+"""
+    script = f"""<script>
+const yazilar = {json.dumps(liste, ensure_ascii=False)};
+const AYAR = {json.dumps(ayar, ensure_ascii=False)};
+const LI = '{LI_SVG}';
+const grid = document.getElementById("grid");
+const filters = document.getElementById("filters");
+let secili = "*";
+function ciz() {{
+  grid.innerHTML = "";
+  const liste = yazilar.filter(y => secili === "*" || y.kategori === secili);
+  liste.forEach((y, i) => {{
+    const el = document.createElement("article");
+    el.className = "post" + (i === 0 && secili === "*" && liste.length % 3 !== 0 ? " featured" : "");
+    el.style.cursor = "pointer";
+    el.addEventListener("click", ev => {{ if (!ev.target.closest("a")) location.href = y.url; }});
+    if (y.kapak) {{
+      const img = document.createElement("img"); img.className = "cover"; img.src = y.kapak; img.alt = ""; img.loading = "lazy";
+      el.appendChild(img);
+    }}
+    const tag = document.createElement("span");
+    tag.className = "tag " + (AYAR.etiket[y.kategori] || "t-sigorta");
+    tag.textContent = y.kategori_ad;
+    const h = document.createElement("h3");
+    const ha = document.createElement("a"); ha.href = y.url; ha.textContent = y.baslik; h.appendChild(ha);
+    const p = document.createElement("p"); p.textContent = y.ozet;
+    const meta = document.createElement("div"); meta.className = "kart-meta";
+    meta.textContent = y.tarih + " · " + y.dakika + " " + AYAR.dk;
+    const act = document.createElement("div"); act.className = "actions";
+    const more = document.createElement("a"); more.className = "more"; more.href = y.url; more.textContent = AYAR.devam;
+    act.appendChild(more);
+    if (y.linkedin) {{
+      const li = document.createElement("a"); li.className = "li"; li.href = y.linkedin; li.target = "_blank"; li.rel = "noopener";
+      li.innerHTML = LI + "LinkedIn"; li.setAttribute("aria-label", "LinkedIn");
+      act.appendChild(li);
+    }}
+    el.append(tag, h, p, meta, act);
+    grid.appendChild(el);
+  }});
+}}
+const kategoriler = [...new Map(yazilar.map(y => [y.kategori, y.kategori_ad])).entries()];
+[["*", AYAR.tumu], ...kategoriler].forEach(([k, ad]) => {{
+  const b = document.createElement("button");
+  b.textContent = ad; if (k === secili) b.className = "on";
+  b.onclick = () => {{ secili = k; [...filters.children].forEach(x => x.className = x === b ? "on" : ""); ciz(); }};
+  filters.appendChild(b);
+}});
+ciz();
+</script>
+"""
+    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/og.png", dil, SITE + karsi)
+             + ust(dil, t["ana"], karsi) + govde + alt(dil) + script + "</body>\n</html>\n")
+    hedef = os.path.join(ROOT, t["ana"].strip("/"), "index.html") if dil == "en" else os.path.join(ROOT, "index.html")
+    os.makedirs(os.path.dirname(hedef), exist_ok=True)
+    open(hedef, "w", encoding="utf-8").write(sayfa)
 
 
-def site_haritasi(yazilar):
-    son = max([y["tarih"] for y in yazilar] or ["2026-12-01"])
-    adresler = [(f"{SITE}/", son), (f"{SITE}/ozgecmis/", son), (f"{SITE}/en/", son)]
-    adresler += [(SITE + y["url"], y["tarih"]) for y in yazilar]
-    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    xml += "".join(f"  <url><loc>{u}</loc><lastmod>{t}</lastmod></url>\n" for u, t in adresler)
+# ---------------------------------------------------------------- Site haritası, RSS
+
+def site_haritasi(tr, en, en_esle):
+    son = max([y["tarih"] for y in tr + en] or ["2026-12-01"])
+
+    def url_xml(u, t, alt_tr=None, alt_en=None):
+        alt = ""
+        if alt_tr and alt_en:
+            alt = (f'<xhtml:link rel="alternate" hreflang="tr" href="{alt_tr}"/>'
+                   f'<xhtml:link rel="alternate" hreflang="en" href="{alt_en}"/>')
+        return f"  <url><loc>{u}</loc><lastmod>{t}</lastmod>{alt}</url>\n"
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
+    for a, b in (("/", "/en/"), ("/ozgecmis/", "/en/cv/")):
+        xml += url_xml(SITE + a, son, SITE + a, SITE + b) + url_xml(SITE + b, son, SITE + a, SITE + b)
+    for y in tr:
+        k = en_esle.get(y["dosya"])
+        xml += url_xml(SITE + y["url"], y["tarih"], SITE + y["url"] if k else None, SITE + k["url"] if k else None)
+    for y in en:
+        k = next((x for x in tr if x["dosya"] == y["dosya"]), None)
+        xml += url_xml(SITE + y["url"], y["tarih"], SITE + k["url"] if k else None, SITE + y["url"] if k else None)
     xml += "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(xml)
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 
-def rss(yazilar):
-    def t(iso):
+def rss(yazilar, dil):
+    t = L[dil]
+
+    def zaman(iso):
         return format_datetime(datetime.strptime(iso, "%Y-%m-%d").replace(hour=9, tzinfo=timezone.utc))
     ogeler = "".join(f"""    <item>
       <title>{e(y['baslik'])}</title>
       <link>{SITE}{y['url']}</link>
       <guid>{SITE}{y['url']}</guid>
-      <pubDate>{t(y['tarih'])}</pubDate>
-      <category>{e(y['kategori'])}</category>
+      <pubDate>{zaman(y['tarih'])}</pubDate>
+      <category>{e(kategori_adi(y['kategori'], dil))}</category>
       <description>{e(y['ozet'])}</description>
     </item>
 """ for y in yazilar[:30])
@@ -550,14 +737,16 @@ def rss(yazilar):
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{YAZAR}</title>
-    <link>{SITE}/</link>
-    <description>Sigorta, tedarik ve mobilite üzerine analizler</description>
-    <language>tr</language>
-    <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+    <link>{SITE}{t['ana']}</link>
+    <description>{t['rss_aciklama']}</description>
+    <language>{dil}</language>
+    <atom:link href="{SITE}{t['feed']}" rel="self" type="application/rss+xml"/>
 {ogeler}  </channel>
 </rss>
 """
-    open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(xml)
+    hedef = os.path.join(ROOT, t["feed"].lstrip("/"))
+    os.makedirs(os.path.dirname(hedef) or ROOT, exist_ok=True)
+    open(hedef, "w", encoding="utf-8").write(xml)
 
 
 # ---------------------------------------------------------------- Ana akış
@@ -570,29 +759,51 @@ def main():
     CSS_V = h.hexdigest()[:8]
     resimleri_kucult()
 
-    klasor = os.path.join(ROOT, "icerik")
-    yazilar = sorted((oku(os.path.join(klasor, f)) for f in os.listdir(klasor) if f.endswith(".md")),
-                     key=lambda y: (y["tarih"], int(y.get("sira") or 0), y["slug"]), reverse=True)
+    tr = yazilari_oku(os.path.join(ROOT, "icerik"), "tr")
+    en = yazilari_oku(os.path.join(ROOT, "icerik", "en"), "en")
+    tr_dosyalar = {y["dosya"] for y in tr}
+    for y in en:
+        if y["dosya"] not in tr_dosyalar:
+            print(f"Uyarı: İngilizce yazının Türkçe karşılığı yok: {y['dosya']}")
+        if y["kategori"] not in ETIKET:
+            ters = {v: k for k, v in KATEGORI_EN.items()}
+            y["kategori"] = ters.get(y["kategori"], y["kategori"])
+    en_esle = {y["dosya"]: y for y in en}
+    tr_esle = {y["dosya"]: y for y in tr}
 
     kapak_klasoru = os.path.join(ROOT, "assets", "kapak")
     if os.path.isdir(kapak_klasoru):
         shutil.rmtree(kapak_klasoru)
-    for y in yazilar:
+    for y in tr + en:
         y["oto_kapak"] = kapak_uret(y)
 
-    hedef = os.path.join(ROOT, "yazilar")
-    if os.path.isdir(hedef):
-        shutil.rmtree(hedef)
-    for y in yazilar:
-        d = os.path.join(hedef, y["slug"])
-        os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(yazi_sayfasi(y, ilgili_bul(y, yazilar)))
+    for klasor in ("yazilar", os.path.join("en", "posts")):
+        hedef = os.path.join(ROOT, klasor)
+        if os.path.isdir(hedef):
+            shutil.rmtree(hedef)
+    for liste, esle in ((tr, en_esle), (en, tr_esle)):
+        for y in liste:
+            d = os.path.join(ROOT, y["url"].strip("/"))
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
+                yazi_sayfasi(y, ilgili_bul(y, liste), esle.get(y["dosya"])))
 
-    ana_sayfa(yazilar)
-    cv_sayfalari(yazilar)
-    site_haritasi(yazilar)
-    rss(yazilar)
-    print(f"{len(yazilar)} yazı derlendi.")
+    ana_sayfa(tr, "tr")
+    ana_sayfa(en, "en")
+
+    cv_yol = os.path.join(ROOT, "veri", "ozgecmis.yml")
+    if os.path.exists(cv_yol):
+        cv = yaml.safe_load(open(cv_yol, encoding="utf-8"))
+        for dil, liste in (("tr", tr), ("en", en)):
+            d = os.path.join(ROOT, L[dil]["cv"].strip("/"))
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(cv_sayfasi(cv, dil, liste))
+
+    site_haritasi(tr, en, en_esle)
+    rss(tr, "tr")
+    rss(en, "en")
+    eksik = [y["dosya"] for y in tr if y["dosya"] not in en_esle]
+    print(f"{len(tr)} Türkçe, {len(en)} İngilizce yazı derlendi." + (f" Çevirisi eksik: {', '.join(eksik)}" if eksik else ""))
 
 
 if __name__ == "__main__":

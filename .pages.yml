@@ -4,7 +4,7 @@ media:
 
 content:
   - name: yazilar
-    label: Yazılar
+    label: Yazılar (Türkçe)
     type: collection
     path: icerik
     filename: "{year}-{month}-{day}-{primary}.md"
@@ -39,6 +39,56 @@ content:
         label: Yazı (tek satırda duran YouTube linki video olarak görünür)
         type: rich-text
 
+  - name: posts_en
+    label: Posts (English)
+    type: collection
+    path: icerik/en
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [baslik, kategori]
+      primary: baslik
+    fields:
+      - name: baslik
+        label: Title
+        type: string
+        required: true
+      - name: kategori
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - value: Sigorta
+              label: Insurance
+            - value: Mobilite
+              label: Mobility
+            - value: Tedarik
+              label: Supply Management
+            - value: Liderlik
+              label: Leadership
+            - value: Pazarlama
+              label: Marketing
+            - value: Ekonomi
+              label: Economy
+            - value: Teknoloji
+              label: Technology
+      - name: ozet
+        label: Summary
+        type: text
+        required: true
+      - name: linkedin
+        label: LinkedIn post URL (optional)
+        type: string
+      - name: kapak
+        label: Cover image (optional)
+        type: image
+      - name: sira
+        label: Order (optional)
+        type: number
+      - name: body
+        label: Body
+        type: rich-text
+
   - name: rakamlar
     label: Rakam kartları (ana sayfanın üstü)
     type: file
@@ -52,12 +102,24 @@ content:
           - name: baslik
             label: Başlık
             type: string
+          - name: baslik_en
+            label: Başlık (İngilizce)
+            type: string
           - name: deger
             label: Değer
+            type: string
+          - name: deger_en
+            label: Değer (İngilizce, örn. +27.83%)
             type: string
           - name: aciklama
             label: Açıklama
             type: string
+          - name: aciklama_en
+            label: Açıklama (İngilizce)
+            type: string
       - name: kaynak
         label: Kaynak
+        type: string
+      - name: kaynak_en
+        label: Kaynak (İngilizce)
         type: string

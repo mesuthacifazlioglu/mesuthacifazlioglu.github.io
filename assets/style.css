@@ -221,3 +221,20 @@ img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)
 .post .kart-meta{font-size:13px;color:var(--muted);margin-top:auto;padding-top:6px}
 .post .actions{margin-top:0;padding-top:2px}
 .post .actions a.more{white-space:nowrap}
+
+/* --- Dil seçici --- */
+.nav-sag{display:flex;align-items:center;gap:22px}
+.dil-secici{position:relative}
+.dil-secici summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--muted);user-select:none}
+.dil-secici summary::-webkit-details-marker{display:none}
+.dil-secici summary:hover,.dil-secici[open] summary{border-color:var(--accent);color:var(--accent)}
+.dil-secici summary svg{width:16px;height:16px}
+.dil-liste{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px;z-index:30;display:flex;flex-direction:column;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.dil-liste a{padding:8px 10px;border-radius:8px;font-size:14px;color:var(--text)}
+.dil-liste a:hover{background:var(--card)}
+.dil-liste a.secili{color:var(--accent);font-weight:600}
+.dil-ayrac{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 10px 4px;border-top:1px solid var(--line);margin-top:6px}
+@media (max-width:640px){
+  .nav-sag{gap:10px}
+  .dil-liste{right:-44px}
+}

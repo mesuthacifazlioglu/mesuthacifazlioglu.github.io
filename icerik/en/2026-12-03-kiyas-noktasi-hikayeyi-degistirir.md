@@ -1,0 +1,22 @@
+---
+baslik: What you compare against changes the story
+kategori: Tedarik
+ozet: Türkiye's car market shrank 29.3% year on year in November, yet came in above its 10-year November average. Building a supplier scorecard around a single benchmark leads to the same trap.
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/
+sira: 2
+---
+
+Same week, two data points, one lesson: **what you compare against changes the story.**
+
+Two figures released this week made the point very clearly:
+
+- ODMD (Automotive Distributors' Association): the passenger car and light commercial vehicle market shrank 29.3% in November compared with the same month last year.
+- Yet compared with the 10-year November average, the same market is 1% higher. The reason: November 2025, the comparison month, was the strongest November of the past decade.
+- TÜİK (Turkish Statistical Institute): monthly inflation fell from 2.58% in October to 1.11% in November.
+- Even so, annual inflation rose from 29.77% to 30.08%. The reason, again, is the base: the monthly increase in November last year had been only 0.87%.
+
+So a "sharp decline" and a "return to normal", a "slowdown" and an "increase" can sit side by side in the same table.
+
+This is a common trap in supplier performance management too. If you compare a service network's KPIs only with the previous year, you may read a good performance after an exceptional year as a failure. Or, the other way round, mistake a mediocre result after a weak year for success.
+
+That is why a scorecard should not rest on a single reference point: year-on-year change, multi-year average, industry average and target need to be read together. **A number says nothing on its own; the benchmark does.**

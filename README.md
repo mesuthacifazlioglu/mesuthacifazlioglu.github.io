@@ -15,9 +15,16 @@ Ana sayfadaki rakam kartları panelde **Rakam kartları** bölümünden güncell
 - Resimler `resimler/` klasörüne yüklenir; büyük resimler otomatik küçültülür.
 - Videolar için YouTube linkini yazıda tek başına bir satıra yapıştır, oynatıcı olarak görünür.
 
+## İngilizce sürüm
+
+- İngilizce site: `/en/` (yazılar `/en/posts/<slug>/`, özgeçmiş `/en/cv/`).
+- Bir yazının İngilizce çevirisi `icerik/en/` klasörüne **aynı dosya adıyla** konur (panelde "Posts (English)").
+- Çevirisi olmayan yazılar yalnızca Türkçe sitede görünür; zamanlanmış görev her gece eksik çevirileri tamamlar.
+- Diğer diller için menüdeki dil seçici sayfayı Google Çeviri ile açar.
+
 ## Özgeçmiş
 
-`veri/ozgecmis.yml` dosyasından iki sayfa üretilir: `/ozgecmis/` (Türkçe) ve `/en/` (İngilizce).
+`veri/ozgecmis.yml` dosyasından iki sayfa üretilir: `/ozgecmis/` (Türkçe) ve `/en/cv/` (İngilizce).
 İndirilebilir PDF'ler (`assets/Mesut-Hacifazlioglu-Ozgecmis.pdf`, `assets/Mesut-Hacifazlioglu-CV.pdf`)
 özgeçmiş değiştiğinde yeniden üretilmelidir (sayfayı tarayıcıda açıp "PDF olarak yazdır" da yeterli).
 
