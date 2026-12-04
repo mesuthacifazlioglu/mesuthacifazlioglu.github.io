@@ -1,4 +1,4 @@
-# mesut.insights
+# Mesut Hacıfazlıoğlu
 
 Mesut Hacıfazlıoğlu — sigorta, tedarik ve mobilite üzerine analizler.
 
