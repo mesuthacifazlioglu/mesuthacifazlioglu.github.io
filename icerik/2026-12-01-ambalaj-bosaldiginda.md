@@ -1,7 +1,7 @@
 ---
 baslik: Ambalaj boşaldığında marka evden çıkmamalı
 kategori: Pazarlama
-ozet: Sarelle'nin kesme cam bardakları bir dönem evlerde 6'lı takımlara dönüşüyordu. Yeni ayıcık kavanoz için ikinci hayat fikirleri: gece lambası, kumbara kapağı ve koleksiyon serisi.
+ozet: 'Sarelle''nin kesme cam bardakları bir dönem evlerde 6''lı takımlara dönüşüyordu. Yeni ayıcık kavanoz için ikinci hayat fikirleri: gece lambası, kumbara kapağı ve koleksiyon serisi.'
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/
 ---
 

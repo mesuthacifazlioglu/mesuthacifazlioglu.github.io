@@ -42,7 +42,8 @@
     <h1>Sektörü verilerle okuyan kısa analizler</h1>
     <p class="lead">Sigorta operasyonları, tedarikçi yönetimi ve mobilitedeki gelişmeleri kamuya açık verilerle yorumluyorum.</p>
 
-    <!-- RAKAM KARTLARI: değerleri buradan güncelleyebilirsin -->
+    <!-- RAKAM KARTLARI: veri/rakamlar.yml dosyasından (panelde "Rakam kartları") otomatik üretilir -->
+    <!-- RAKAMLAR-BASLA -->
     <div class="stats">
       <div class="stat"><div class="k">Toplam prim üretimi</div><div class="v">+27,83%</div><div class="s">Ocak–Ekim 2026, yıllık</div></div>
       <div class="stat"><div class="k">Toplam üretim</div><div class="v">1,22 trn ₺</div><div class="s">Ocak–Ekim 2026</div></div>
@@ -50,6 +51,7 @@
       <div class="stat"><div class="k">Hayat dışı üretim</div><div class="v">1,02 trn ₺</div><div class="s">Ocak–Ekim 2026</div></div>
     </div>
     <div class="src">Kaynak: Türkiye Sigorta Birliği (TSB)</div>
+    <!-- RAKAMLAR-BITIS -->
   </div>
 
   <section id="yazilar">
@@ -99,7 +101,8 @@ const yazilar = [
     "kategori": "Liderlik",
     "tarih": "4 Aralık 2026",
     "url": "/yazilar/warren-buffett-halef-planlamasi/",
-    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/"
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/",
+    "kapak": ""
   },
   {
     "baslik": "Neyle kıyasladığınız, hikâyeyi değiştiriyor",
@@ -107,7 +110,8 @@ const yazilar = [
     "kategori": "Tedarik",
     "tarih": "3 Aralık 2026",
     "url": "/yazilar/kiyas-noktasi-hikayeyi-degistirir/",
-    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/"
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/",
+    "kapak": ""
   },
   {
     "baslik": "İşgücü maliyeti, tedarikçi masasına birkaç ay gecikmeyle geliyor",
@@ -115,7 +119,8 @@ const yazilar = [
     "kategori": "Tedarik",
     "tarih": "3 Aralık 2026",
     "url": "/yazilar/isgucu-maliyeti-tedarikci-masasi/",
-    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/"
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/",
+    "kapak": ""
   },
   {
     "baslik": "Ambalaj boşaldığında marka evden çıkmamalı",
@@ -123,7 +128,8 @@ const yazilar = [
     "kategori": "Pazarlama",
     "tarih": "1 Aralık 2026",
     "url": "/yazilar/ambalaj-bosaldiginda/",
-    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/"
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/",
+    "kapak": ""
   },
   {
     "baslik": "Araç satışları düşerken hasar faturası büyüyor",
@@ -131,7 +137,8 @@ const yazilar = [
     "kategori": "Sigorta",
     "tarih": "30 Kasım 2026",
     "url": "/yazilar/hasar-faturasi-buyuyor/",
-    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533048110655201280/"
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7533048110655201280/",
+    "kapak": ""
   },
   {
     "baslik": "Bugün Togg sipariş etsen, hangi vergiyle teslim alırsın?",
@@ -139,12 +146,13 @@ const yazilar = [
     "kategori": "Mobilite",
     "tarih": "30 Kasım 2026",
     "url": "/yazilar/togg-otv-belirsizligi/",
-    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/"
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/",
+    "kapak": ""
   }
 ];
 // YAZILAR-BITIS
 
-const etiket = {Sigorta:"t-sigorta", Mobilite:"t-mobilite", Tedarik:"t-tedarik", Liderlik:"t-liderlik", Pazarlama:"t-pazarlama"};
+const etiket = {Sigorta:"t-sigorta", Mobilite:"t-mobilite", Tedarik:"t-tedarik", Liderlik:"t-liderlik", Pazarlama:"t-pazarlama", Ekonomi:"t-ekonomi", Teknoloji:"t-teknoloji"};
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
 let secili = "Tümü";
@@ -172,6 +180,10 @@ function ciz(){
       const li = document.createElement("a"); li.className = "li"; li.href = y.linkedin; li.target = "_blank"; li.rel = "noopener";
       li.innerHTML = LI + "LinkedIn"; li.setAttribute("aria-label", "LinkedIn'de gör");
       act.appendChild(li);
+    }
+    if (y.kapak) {
+      const img = document.createElement("img"); img.className = "cover"; img.src = y.kapak; img.alt = ""; img.loading = "lazy";
+      el.appendChild(img);
     }
     el.append(tag, h, p, act);
     grid.appendChild(el);

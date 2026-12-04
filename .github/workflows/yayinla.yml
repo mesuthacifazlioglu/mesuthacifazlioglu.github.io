@@ -1,0 +1,63 @@
+name: Siteyi derle ve yayinla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paketleri kur
+        run: pip install markdown pyyaml pillow
+
+      - name: Siteyi derle
+        run: python build.py
+
+      - name: Uretilen dosyalari depoya kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Otomatik derleme [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main || echo "Geri kaydetme atlandi; site yine de yayinlanacak."
+          fi
+
+      - name: Yayin klasorunu hazirla
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r assets yazilar resimler _site/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  yayinla:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,5 +1,5 @@
 ---
-baslik: Warren Buffett'tan kalan ders: kendinden sonrasını planlamak
+baslik: 'Warren Buffett''tan kalan ders: kendinden sonrasını planlamak'
 kategori: Liderlik
 ozet: Buffett, zor durumdaki bir tekstil şirketini altmış yılda 1 trilyon dolarlık bir holdinge dönüştürdü. Ama bence en az konuşulan başarısı, halefini yıllar önce açıklayıp geçişi sürprizsiz yönetmesi.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/

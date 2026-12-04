@@ -1,0 +1,63 @@
+media:
+  input: resimler
+  output: /resimler
+
+content:
+  - name: yazilar
+    label: Yazılar
+    type: collection
+    path: icerik
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [baslik, kategori]
+      primary: baslik
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+      - name: kategori
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values: [Sigorta, Mobilite, Tedarik, Liderlik, Pazarlama, Ekonomi, Teknoloji]
+      - name: ozet
+        label: Özet (ana sayfadaki kartta görünür, 1-2 cümle)
+        type: text
+        required: true
+      - name: linkedin
+        label: LinkedIn gönderi linki (isteğe bağlı)
+        type: string
+      - name: kapak
+        label: Kapak görseli (isteğe bağlı)
+        type: image
+      - name: sira
+        label: Sıra (isteğe bağlı; aynı gün birden fazla yazı varsa büyük sayı üstte)
+        type: number
+      - name: body
+        label: Yazı (tek satırda duran YouTube linki video olarak görünür)
+        type: rich-text
+
+  - name: rakamlar
+    label: Rakam kartları (ana sayfanın üstü)
+    type: file
+    path: veri/rakamlar.yml
+    fields:
+      - name: kartlar
+        label: Kartlar
+        type: object
+        list: true
+        fields:
+          - name: baslik
+            label: Başlık
+            type: string
+          - name: deger
+            label: Değer
+            type: string
+          - name: aciklama
+            label: Açıklama
+            type: string
+      - name: kaynak
+        label: Kaynak
+        type: string
