@@ -132,3 +132,5 @@
 .t-teknoloji{background:#14535a;color:#b6eef3}
 .post.featured .cover{aspect-ratio:21/9}
 img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)}
+.logo{font-family:'Allura',cursive;font-weight:400;font-size:34px;letter-spacing:0;line-height:1}
+@media (max-width:640px){.logo{font-size:30px}}
