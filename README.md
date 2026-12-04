@@ -2,7 +2,7 @@
 
 Sigorta, tedarik ve mobilite üzerine analizler.
 
-Site: https://mesuthacifazlioglu.github.io
+Site: https://mesuthacifazlioglu.com
 
 ## Yazı ekleme (kontrol paneli)
 

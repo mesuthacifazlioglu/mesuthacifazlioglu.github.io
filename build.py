@@ -58,8 +58,8 @@ import markdown
 import yaml
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-SITE = "https://mesuthacifazlioglu.github.io"
-CEVIRI_HOST = "https://mesuthacifazlioglu-github-io.translate.goog"
+SITE = "https://mesuthacifazlioglu.com"
+CEVIRI_HOST = "https://mesuthacifazlioglu-com.translate.goog"
 YAZAR = "Mesut Hacıfazlıoğlu"
 LINKEDIN = "https://www.linkedin.com/in/mesuthacifazlioglu/"
 GOATCOUNTER = "https://mesuthacifazlioglu.goatcounter.com/count"
@@ -323,7 +323,7 @@ def kapak_uret(y):
     d.line([72, H - 122, W - 72, H - 122], fill="#1a4d86", width=2)
     d.text((ad_x, H - 92), YAZAR, font=font("Inter-SemiBold.otf", 30), fill="#e8f1fb")
     ft = font("Inter-Regular.otf", 24)
-    alt_yazi = f"{tarih_metni(y['tarih'], dil)}  ·  mesuthacifazlioglu.github.io"
+    alt_yazi = f"{tarih_metni(y['tarih'], dil)}  ·  mesuthacifazlioglu.com"
     d.text((W - 72 - d.textlength(alt_yazi, font=ft), H - 86), alt_yazi, font=ft, fill="#9cbde3")
     alt_klasor = "kapak" if dil == "tr" else os.path.join("kapak", "en")
     klasor = os.path.join(ROOT, "assets", alt_klasor)
@@ -603,6 +603,15 @@ def ana_sayfa(yazilar, dil):
               "kapak": y.get("kapak", "")} for y in yazilar]
     ayar = {"tumu": t["tumu"], "devam": t["devam"], "dk": t["dk"], "etiket": ETIKET}
     chips = "".join(f"<span>{e(c)}</span>" for c in t["chips"])
+    statik = "".join(f'<article class="post"><h3><a href="{y["url"]}">{e(y["baslik"])}</a></h3><p>{e(y["ozet"])}</p></article>' for y in yazilar)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + t["ana"], "name": YAZAR,
+         "description": t["site_aciklama"], "inLanguage": "tr-TR" if dil == "tr" else "en-US",
+         "publisher": {"@id": SITE + "/#person"}},
+        {"@type": "Person", "@id": SITE + "/#person", "name": YAZAR, "url": SITE + "/",
+         "image": SITE + "/assets/mesut.jpg", "jobTitle": t["rol"], "sameAs": [LINKEDIN],
+         "knowsAbout": list(t["chips"])}]}
+    ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     govde = f"""<main>
   <div class="wrap hero">
     <div class="eyebrow">{t['eyebrow']}</div>
@@ -616,7 +625,7 @@ def ana_sayfa(yazilar, dil):
         <h2>{t['son']}</h2>
         <div class="filters" id="filters"></div>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="grid" id="grid">{statik}</div>
     </div>
   </section>
 
@@ -686,7 +695,7 @@ const kategoriler = [...new Map(yazilar.map(y => [y.kategori, y.kategori_ad])).e
 ciz();
 </script>
 """
-    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/og.png", dil, SITE + karsi)
+    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/og.png", dil, SITE + karsi, ek=ld_html)
              + ust(dil, t["ana"], karsi) + govde + alt(dil) + script + "</body>\n</html>\n")
     hedef = os.path.join(ROOT, t["ana"].strip("/"), "index.html") if dil == "en" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
