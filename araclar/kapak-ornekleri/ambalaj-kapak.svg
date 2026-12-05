@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#0d3766"/><stop offset="1" stop-color="#051c35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.42">
+      <stop offset="0" stop-color="#ffcf7a" stop-opacity=".30"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.85" cy="0.1" r="0.5">
+      <stop offset="0" stop-color="#7cc0f5" stop-opacity=".30"/><stop offset="1" stop-color="#7cc0f5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="cam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfe6ff" stop-opacity=".30"/>
+      <stop offset=".25" stop-color="#cfe6ff" stop-opacity=".10"/>
+      <stop offset=".8" stop-color="#cfe6ff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#cfe6ff" stop-opacity=".28"/>
+    </linearGradient>
+    <radialGradient id="isik" cx="0.5" cy="0.6" r="0.55">
+      <stop offset="0" stop-color="#fff3d1"/><stop offset=".45" stop-color="#ffcf7a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kapak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#d9973a"/>
+    </linearGradient>
+    <linearGradient id="altin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#e0a23d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-20%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+    <!-- ayıcık kapak başlığı -->
+    <g id="ayi">
+      <circle cx="-46" cy="-50" r="24"/><circle cx="46" cy="-50" r="24"/>
+      <circle cx="0" cy="-14" r="58"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow2)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- raf -->
+  <rect x="0" y="742" width="1600" height="158" fill="#041628" opacity=".55"/>
+  <line x1="0" y1="742" x2="1600" y2="742" stroke="#7cc0f5" stroke-opacity=".35" stroke-width="2"/>
+
+  <!-- ORTA: gece lambası olmuş kavanoz -->
+  <ellipse cx="800" cy="752" rx="230" ry="20" fill="#000" opacity=".45" filter="url(#blur)"/>
+  <circle cx="800" cy="560" r="240" fill="#ffcf7a" opacity=".18" filter="url(#blur)"/>
+  <g filter="url(#sh)">
+    <path d="M640 330 Q640 300 670 300 H930 Q960 300 960 330 V700 Q960 748 912 748 H688 Q640 748 640 700 Z" fill="url(#cam)" stroke="#d8ecff" stroke-opacity=".55" stroke-width="4"/>
+    <ellipse cx="800" cy="560" rx="120" ry="150" fill="url(#isik)"/>
+    <!-- ampul -->
+    <circle cx="800" cy="545" r="46" fill="#fff6dd"/>
+    <rect x="782" y="586" width="36" height="34" rx="6" fill="#c8cfe0"/>
+    <path d="M786 598 H814M786 608 H814" stroke="#8e9bbb" stroke-width="3"/>
+    <path d="M800 620 V700 Q800 730 830 736" fill="none" stroke="#e9edf6" stroke-opacity=".7" stroke-width="5"/>
+    <!-- cam parlaması -->
+    <path d="M672 350 Q664 520 676 700" stroke="#ffffff" stroke-opacity=".35" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M928 360 Q934 440 930 500" stroke="#ffffff" stroke-opacity=".18" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- kesme cam deseni -->
+    <g stroke="#d8ecff" stroke-opacity=".16" stroke-width="3" fill="none">
+      <path d="M640 420 L700 470 L640 520 M960 420 L900 470 L960 520 M640 600 L700 650 L640 700 M960 600 L900 650 L960 700"/>
+    </g>
+    <!-- kapak -->
+    <rect x="626" y="262" width="348" height="54" rx="14" fill="url(#kapak)"/>
+    <path d="M640 278 H960" stroke="#fff3d1" stroke-opacity=".6" stroke-width="4"/>
+    <g transform="translate(800 214)" fill="url(#kapak)"><use href="#ayi"/></g>
+    <circle cx="754" cy="164" r="11" fill="#b77a2a"/><circle cx="846" cy="164" r="11" fill="#b77a2a"/>
+    <circle cx="780" cy="198" r="7" fill="#4a2e12"/><circle cx="820" cy="198" r="7" fill="#4a2e12"/>
+    <ellipse cx="800" cy="222" rx="22" ry="16" fill="#ffe7b8"/>
+    <ellipse cx="800" cy="216" rx="8" ry="6" fill="#4a2e12"/>
+  </g>
+
+  <!-- SOL: kumbara -->
+  <ellipse cx="330" cy="750" rx="140" ry="14" fill="#000" opacity=".4" filter="url(#blur)"/>
+  <g filter="url(#sh)">
+    <path d="M220 520 Q220 500 240 500 H420 Q440 500 440 520 V710 Q440 744 406 744 H254 Q220 744 220 710 Z" fill="url(#cam)" stroke="#d8ecff" stroke-opacity=".55" stroke-width="4"/>
+    <g fill="url(#altin)" stroke="#b77a2a" stroke-width="3">
+      <ellipse cx="290" cy="722" rx="44" ry="13"/><ellipse cx="290" cy="708" rx="44" ry="13"/><ellipse cx="290" cy="694" rx="44" ry="13"/>
+      <ellipse cx="372" cy="722" rx="44" ry="13"/><ellipse cx="372" cy="708" rx="44" ry="13"/><ellipse cx="372" cy="694" rx="44" ry="13"/><ellipse cx="372" cy="680" rx="44" ry="13"/>
+      <ellipse cx="330" cy="666" rx="44" ry="13"/>
+    </g>
+    <path d="M240 540 Q236 620 242 700" stroke="#ffffff" stroke-opacity=".3" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <rect x="208" y="466" width="244" height="40" rx="12" fill="#7cc0f5"/>
+    <g transform="translate(330 432) scale(.62)" fill="#7cc0f5"><use href="#ayi"/></g>
+    <rect x="300" y="472" width="60" height="10" rx="5" fill="#0b2545"/>
+    <circle cx="316" cy="410" r="5" fill="#0b2545"/><circle cx="344" cy="410" r="5" fill="#0b2545"/>
+  </g>
+  <!-- düşen bozuk para -->
+  <g transform="translate(236 330) rotate(-20)">
+    <ellipse rx="34" ry="34" fill="url(#altin)" stroke="#b77a2a" stroke-width="3"/>
+    <ellipse rx="20" ry="20" fill="none" stroke="#b77a2a" stroke-width="3" opacity=".6"/>
+  </g>
+
+  <!-- SAĞ: koleksiyon serisi (renkli ayıcık kapaklar) -->
+  <ellipse cx="1290" cy="750" rx="200" ry="14" fill="#000" opacity=".4" filter="url(#blur)"/>
+  <g filter="url(#sh)">
+    <g transform="translate(1160 690)">
+      <rect x="-64" y="0" width="128" height="40" rx="12" fill="#f08aa8"/>
+      <g transform="translate(0 -26) scale(.78)" fill="#f08aa8"><use href="#ayi"/></g>
+      <circle cx="-14" cy="-36" r="5" fill="#0b2545"/><circle cx="14" cy="-36" r="5" fill="#0b2545"/>
+    </g>
+    <g transform="translate(1300 690)">
+      <rect x="-64" y="0" width="128" height="40" rx="12" fill="#3fd0a0"/>
+      <g transform="translate(0 -26) scale(.78)" fill="#3fd0a0"><use href="#ayi"/></g>
+      <circle cx="-14" cy="-36" r="5" fill="#0b2545"/><circle cx="14" cy="-36" r="5" fill="#0b2545"/>
+    </g>
+    <g transform="translate(1440 690)">
+      <rect x="-64" y="0" width="128" height="40" rx="12" fill="#a99ff0"/>
+      <g transform="translate(0 -26) scale(.78)" fill="#a99ff0"><use href="#ayi"/></g>
+      <circle cx="-14" cy="-36" r="5" fill="#0b2545"/><circle cx="14" cy="-36" r="5" fill="#0b2545"/>
+    </g>
+    <g transform="translate(1230 560)">
+      <rect x="-64" y="0" width="128" height="40" rx="12" fill="#f5b85c"/>
+      <g transform="translate(0 -26) scale(.78)" fill="#f5b85c"><use href="#ayi"/></g>
+      <circle cx="-14" cy="-36" r="5" fill="#0b2545"/><circle cx="14" cy="-36" r="5" fill="#0b2545"/>
+    </g>
+    <g transform="translate(1370 560)">
+      <rect x="-64" y="0" width="128" height="40" rx="12" fill="#7cc0f5"/>
+      <g transform="translate(0 -26) scale(.78)" fill="#7cc0f5"><use href="#ayi"/></g>
+      <circle cx="-14" cy="-36" r="5" fill="#0b2545"/><circle cx="14" cy="-36" r="5" fill="#0b2545"/>
+    </g>
+  </g>
+  <!-- ikinci raf çizgisi -->
+  <rect x="1140" y="600" width="320" height="10" rx="5" fill="#2a4b78"/>
+
+  <!-- kesik oklar: kavanozdan iki yana -->
+  <g fill="none" stroke="#7cc0f5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M600 300 C 520 230, 440 260, 400 330" stroke-dasharray="4 16"/>
+    <path d="M388 312 L398 334 L420 326"/>
+    <path d="M1000 300 C 1080 230, 1180 250, 1220 380" stroke-dasharray="4 16"/>
+    <path d="M1200 368 L1220 384 L1236 362"/>
+  </g>
+  <!-- küçük ışıltılar -->
+  <g fill="#ffe7b8">
+    <path d="M1060 170 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z" opacity=".8"/>
+    <path d="M520 150 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" opacity=".6"/>
+    <path d="M1480 230 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" opacity=".5"/>
+  </g>
+</svg>

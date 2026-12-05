@@ -3,6 +3,7 @@ baslik: When the packaging is empty, the brand should not leave the house
 kategori: Pazarlama
 ozet: "Sarelle's cut-glass jars once became six-piece glass sets in Turkish homes. Some ideas for a second life for the new bear-shaped jar: a night light, a piggy-bank lid and a collectible series."
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/
+kapak: /resimler/ambalaj-kapak.jpg
 ---
 
 Years ago I had the chance, if only briefly, to get to know Sarelle, a Turkish hazelnut spread brand, from the inside. What stayed with me most from that time was not the product, but the story of its packaging.

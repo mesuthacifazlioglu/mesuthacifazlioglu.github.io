@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#0d3766"/><stop offset="1" stop-color="#051c35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.15" r="0.55">
+      <stop offset="0" stop-color="#a99ff0" stop-opacity=".45"/><stop offset="1" stop-color="#a99ff0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.25" cy="0.85" r="0.45">
+      <stop offset="0" stop-color="#3fd0a0" stop-opacity=".16"/><stop offset="1" stop-color="#3fd0a0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6fb"/><stop offset=".55" stop-color="#c9d1e4"/><stop offset="1" stop-color="#8e9bbb"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3f6e"/><stop offset="1" stop-color="#121f3d"/>
+    </linearGradient>
+    <linearGradient id="post" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9edf6"/><stop offset="1" stop-color="#aeb9d3"/>
+    </linearGradient>
+    <linearGradient id="tag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4bcff"/><stop offset="1" stop-color="#8b7fe6"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect width="1600" height="900" fill="url(#glow2)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <!-- zemin -->
+  <rect x="0" y="702" width="1600" height="198" fill="#041628" opacity=".55"/>
+  <line x1="0" y1="702" x2="1600" y2="702" stroke="#a99ff0" stroke-opacity=".35" stroke-width="2"/>
+  <ellipse cx="870" cy="712" rx="380" ry="22" fill="#000" opacity=".45" filter="url(#blur)"/>
+
+  <!-- şarj ünitesi -->
+  <g filter="url(#sh)">
+    <rect x="300" y="440" width="96" height="262" rx="18" fill="url(#post)"/>
+    <rect x="316" y="462" width="64" height="84" rx="10" fill="#14213f"/>
+    <path d="M352 476 L334 508 H350 L342 532 L366 496 H350 L360 476 Z" fill="#3fd0a0"/>
+    <rect x="316" y="560" width="64" height="8" rx="4" fill="#a99ff0" opacity=".8"/>
+    <rect x="286" y="694" width="124" height="14" rx="7" fill="#9aa6c4"/>
+  </g>
+  <!-- kablo -->
+  <path d="M396 600 C 470 720, 560 700, 598 548" fill="none" stroke="#a99ff0" stroke-width="10" stroke-linecap="round"/>
+  <path d="M396 600 C 470 720, 560 700, 598 548" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 18"/>
+
+  <!-- araç (genel elektrikli SUV, marka yok) -->
+  <g filter="url(#sh)">
+    <path d="M572 640 L572 568 Q574 528 612 520 L712 506 Q778 432 860 424 L1012 422 Q1082 424 1124 484 L1168 504 Q1200 516 1204 552 L1206 640 Q1206 652 1194 652 L584 652 Q572 652 572 640 Z" fill="url(#body)"/>
+    <path d="M728 508 Q782 450 860 442 L900 441 L900 508 Z" fill="url(#glass)"/>
+    <path d="M916 441 L1006 440 Q1062 444 1100 500 L1100 508 L916 508 Z" fill="url(#glass)"/>
+    <path d="M740 470 Q790 452 840 450" stroke="#ffffff" stroke-opacity=".18" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <line x1="590" y1="578" x2="1190" y2="578" stroke="#a99ff0" stroke-width="4" stroke-opacity=".75"/>
+    <rect x="1150" y="526" width="48" height="10" rx="5" fill="#ffffff"/>
+    <rect x="1150" y="526" width="48" height="10" rx="5" fill="#d9d4ff" filter="url(#blur)" opacity=".9"/>
+    <rect x="576" y="532" width="22" height="9" rx="4" fill="#f08aa8"/>
+    <path d="M820 600 H900" stroke="#7f8cab" stroke-width="4" stroke-linecap="round"/>
+    <path d="M960 600 H1040" stroke="#7f8cab" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="598" cy="548" r="9" fill="#14213f" stroke="#a99ff0" stroke-width="3"/>
+  </g>
+  <!-- tekerlekler -->
+  <g>
+    <circle cx="700" cy="646" r="60" fill="#0b1426"/>
+    <circle cx="700" cy="646" r="34" fill="#55617e"/>
+    <circle cx="700" cy="646" r="12" fill="#c9d1e4"/>
+    <circle cx="1070" cy="646" r="60" fill="#0b1426"/>
+    <circle cx="1070" cy="646" r="34" fill="#55617e"/>
+    <circle cx="1070" cy="646" r="12" fill="#c9d1e4"/>
+    <g stroke="#a99ff0" stroke-width="5" stroke-linecap="round" opacity=".8">
+      <path d="M700 616 V630M674 646 H688M712 646 H726M700 662 V676"/>
+      <path d="M1070 616 V630M1044 646 H1058M1082 646 H1096M1070 662 V676"/>
+    </g>
+  </g>
+
+  <!-- takvim: 31.12 -> 01.01 -->
+  <g transform="translate(1080 140) rotate(-10 110 120)" filter="url(#sh)" opacity=".9">
+    <rect width="220" height="240" rx="18" fill="#dfe5f2"/>
+    <rect width="220" height="58" rx="18" fill="#6f64c9"/>
+    <rect y="40" width="220" height="18" fill="#6f64c9"/>
+    <text x="110" y="168" font-family="Inter" font-weight="700" font-size="96" text-anchor="middle" fill="#4c5a7c">31</text>
+    <text x="110" y="214" font-family="Inter" font-weight="600" font-size="26" text-anchor="middle" fill="#7e8aa8">12</text>
+  </g>
+  <g transform="translate(1300 170) rotate(6 110 120)" filter="url(#sh)">
+    <rect width="220" height="240" rx="18" fill="#ffffff"/>
+    <rect width="220" height="58" rx="18" fill="#a99ff0"/>
+    <rect y="40" width="220" height="18" fill="#a99ff0"/>
+    <circle cx="60" cy="14" r="9" fill="#ffffff"/><circle cx="160" cy="14" r="9" fill="#ffffff"/>
+    <text x="110" y="168" font-family="Inter" font-weight="700" font-size="104" text-anchor="middle" fill="#0b2545">1</text>
+    <text x="110" y="214" font-family="Inter" font-weight="600" font-size="26" text-anchor="middle" fill="#6f64c9">01</text>
+  </g>
+  <!-- takvimler arası ok -->
+  <path d="M1240 420 C 1270 470, 1330 470, 1360 430" fill="none" stroke="#a99ff0" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/><path d="M1346 424 L1362 428 L1360 446" fill="none" stroke="#a99ff0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- vergi etiketi: %? -->
+  <g transform="translate(700 120) rotate(-12 130 90)" filter="url(#sh)">
+    <path d="M0 40 Q0 0 40 0 H200 L260 90 L200 180 H40 Q0 180 0 140 Z" fill="url(#tag)"/>
+    <circle cx="214" cy="90" r="14" fill="#0b2545"/>
+    <text x="104" y="124" font-family="Inter" font-weight="700" font-size="104" text-anchor="middle" fill="#0b2545">%?</text>
+  </g>
+  <path d="M948 196 C 990 260, 1000 330, 980 420" fill="none" stroke="#d6d1fa" stroke-width="4" stroke-opacity=".7"/>
+</svg>
