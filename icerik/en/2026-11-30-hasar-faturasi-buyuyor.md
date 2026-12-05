@@ -4,6 +4,8 @@ kategori: Sigorta
 ozet: Türkiye's car and light commercial vehicle market shrank 15.3% in January–October, while motor TPL and comprehensive claims paid rose 43.8% in the first half. What is growing is not the number of claims, but the cost per claim.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7533048110655201280/
 sira: 2
+rakam: "+43.8%"
+rakam_aciklama: Motor TPL and casco claims paid, H1
 ---
 
 New car sales in Türkiye have been falling for 9 months. **The claims bill, however, is growing faster than ever.**

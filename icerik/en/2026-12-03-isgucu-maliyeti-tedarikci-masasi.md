@@ -3,6 +3,8 @@ baslik: Labour costs reach the supplier's table a few months late
 kategori: Tedarik
 ozet: According to Randstad's HR Trends 2026, 69% of companies see labour costs as their biggest threat. For service suppliers, that pressure sooner or later turns into a price revision request.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/
+rakam: "69%"
+rakam_aciklama: of companies see labour cost as their biggest threat
 ---
 
 69% of companies see labour costs as their biggest threat. **So how many of your suppliers think the same?**

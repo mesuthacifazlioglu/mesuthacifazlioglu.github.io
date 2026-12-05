@@ -4,6 +4,8 @@ kategori: Tedarik
 ozet: Türkiye's car market shrank 29.3% year on year in November, yet came in above its 10-year November average. Building a supplier scorecard around a single benchmark leads to the same trap.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/
 sira: 2
+rakam: "-29.3%"
+rakam_aciklama: Car market in November, year on year
 ---
 
 Same week, two data points, one lesson: **what you compare against changes the story.**

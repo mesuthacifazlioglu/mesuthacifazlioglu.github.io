@@ -4,6 +4,8 @@ kategori: Sigorta
 ozet: Ocak–Ekim'de otomobil ve hafif ticari pazarı %15,3 daralırken trafik ve kaskoda ödenen tazminat ilk 6 ayda %43,8 arttı. Büyüyen şey dosya sayısı değil, dosya başına maliyet.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7533048110655201280/
 sira: 2
+rakam: "+%43,8"
+rakam_aciklama: Trafik ve kaskoda ödenen tazminat, ilk 6 ay
 ---
 
 Yeni araç satışları 9 aydır düşüyor. **Hasar faturası ise hiç olmadığı kadar hızlı büyüyor.**

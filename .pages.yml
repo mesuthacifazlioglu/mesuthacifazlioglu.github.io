@@ -32,6 +32,12 @@ content:
       - name: kapak
         label: Kapak görseli (isteğe bağlı)
         type: image
+      - name: rakam
+        label: Anahtar rakam (isteğe bağlı; kartın görselinde büyük görünür, ör. +%43,8)
+        type: string
+      - name: rakam_aciklama
+        label: Rakamın kısa açıklaması (isteğe bağlı, tek satır)
+        type: string
       - name: sira
         label: Sıra (isteğe bağlı; aynı gün birden fazla yazı varsa büyük sayı üstte)
         type: number
@@ -82,6 +88,12 @@ content:
       - name: kapak
         label: Cover image (optional)
         type: image
+      - name: rakam
+        label: Key figure (optional; shown large on the card, e.g. +43.8%)
+        type: string
+      - name: rakam_aciklama
+        label: Key figure caption (optional, one line)
+        type: string
       - name: sira
         label: Order (optional)
         type: number

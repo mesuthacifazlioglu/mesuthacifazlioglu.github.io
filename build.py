@@ -19,7 +19,9 @@ YAZI EKLEMENİN İKİ YOLU
     kategori: Sigorta               (Sigorta, Mobilite, Tedarik, Liderlik, Pazarlama, Ekonomi, Teknoloji)
     ozet: Ana sayfadaki kartta görünecek 1-2 cümle.
     linkedin: https://www.linkedin.com/feed/update/urn:li:activity:.../   (boş bırakılabilir)
-    kapak: /resimler/gorsel.jpg     (isteğe bağlı; boşsa otomatik kapak görseli üretilir)
+    kapak: /resimler/gorsel.jpg     (isteğe bağlı; kartta ve paylaşım önizlemesinde bu görsel kullanılır)
+    rakam: "+%43,8"                 (isteğe bağlı; kartın görselinde büyük puntoyla görünen anahtar rakam)
+    rakam_aciklama: Kısa açıklama   (isteğe bağlı; rakamın altındaki tek satırlık açıklama)
     sira: 1                         (isteğe bağlı: aynı gün birden fazla yazı varsa büyük sayı üstte)
     ---
 
@@ -82,7 +84,7 @@ L = {
         "aylar": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
         "ana": "/", "yazi_kok": "/yazilar/", "cv": "/ozgecmis/", "feed": "/feed.xml",
         "menu_yazilar": "Yazılar", "menu_cv": "Özgeçmiş", "menu_hakkimda": "Hakkımda", "dil_menu": "Dil",
-        "diger_diller": "Diğer diller (Google Çeviri)",
+        "diger_diller": "Diğer diller (Google Çeviri)", "tema": "Açık/koyu tema", "one_cikan": "Öne çıkan",
         "eyebrow": "Tedarikçi Yönetimi · Sigorta · Mobilite", "h1": "Sektörü verilerle okuyan kısa analizler",
         "lead": "Tedarikçi ve hizmet ağı yönetimini, sigorta ve mobilite sahasından gerçek verilerle yorumluyorum.",
         "son": "Son analizler", "tumu": "Tümü", "devam": "Devamını oku →", "dk": "dk okuma", "dk_kisa": "dk",
@@ -102,7 +104,7 @@ L = {
         "aylar": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         "ana": "/en/", "yazi_kok": "/en/posts/", "cv": "/en/cv/", "feed": "/en/feed.xml",
         "menu_yazilar": "Posts", "menu_cv": "CV", "menu_hakkimda": "About", "dil_menu": "Language",
-        "diger_diller": "Other languages (Google Translate)",
+        "diger_diller": "Other languages (Google Translate)", "tema": "Light/dark theme", "one_cikan": "Featured",
         "eyebrow": "Vendor Management · Insurance · Mobility", "h1": "Short, data-driven takes on the industry",
         "lead": "I analyse vendor and service network management through real data from the insurance and mobility field.",
         "son": "Latest analyses", "tumu": "All", "devam": "Read more →", "dk": "min read", "dk_kisa": "min",
@@ -124,6 +126,18 @@ LI_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.
 X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.1 8.1L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.6-8.7L1.5 2h6.7l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></svg>'
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.6 15.6 2.1 13.8 2.1 12 2.1 6.5 6.5 2.1 12 2.1S21.9 6.5 21.9 12 17.5 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>'
 LINK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+AY_SVG = '<svg class="i-ay" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+GUNES_SVG = '<svg class="i-gunes" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+# Kategori ikonları (kart görselinde rakam yoksa kullanılır)
+IKON = {
+    "Sigorta": '<path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    "Mobilite": '<path d="M5 16.5h14M3.5 16.5v-4l2-5h13l2 5v4"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M5 12h14"/>',
+    "Tedarik": '<circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/><circle cx="12" cy="13" r="2.3"/><path d="M12 7.3v3.4M10.3 14.6l-3.6 2M13.7 14.6l3.6 2"/>',
+    "Liderlik": '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    "Pazarlama": '<path d="M3 10v4h3l7 4V6l-7 4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+    "Ekonomi": '<path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/>',
+    "Teknoloji": '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+}
 GLOBE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 
 
@@ -202,7 +216,7 @@ def oku(yol, dil):
         raise SystemExit(f"Ön bilgi (---) bulunamadı: {yol}")
     meta = yaml.safe_load(m.group(1)) or {}
     meta = {k: ("" if v is None else v) for k, v in meta.items()}
-    for k in ("baslik", "kategori", "ozet", "linkedin", "kapak"):
+    for k in ("baslik", "kategori", "ozet", "linkedin", "kapak", "rakam", "rakam_aciklama"):
         meta[k] = str(meta.get(k, "")).strip()
     ad = os.path.basename(yol)[:-3]
     if not re.match(r"\d{4}-\d{2}-\d{2}-", ad):
@@ -364,6 +378,7 @@ def bas(baslik, aciklama, url, gorsel, dil, karsi_url=None, tur="website", ek=""
 <link rel="icon" href="/assets/favicon.png">
 <link rel="stylesheet" href="/assets/fonts.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
+<script>try{{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
 <script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
 {ek}</head>
 <body>
@@ -397,6 +412,7 @@ def ust(dil, yol, karsi_yol):
     <a href="{t['ana']}" class="logo">{YAZAR}</a>
     <div class="nav-sag">
       <nav class="menu" id="menu">{menu}</nav>
+      <button class="tema-dugme" id="tema" aria-label="{t['tema']}" title="{t['tema']}">{AY_SVG}{GUNES_SVG}</button>
       {dil_secici(dil, yol, karsi_yol)}
       <button class="burger" id="burger" aria-label="Menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -418,6 +434,7 @@ def alt(dil):
 <script>
 const menu=document.getElementById("menu");
 document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
+document.getElementById("tema").onclick=()=>{{const r=document.documentElement;const y=r.dataset.tema==="acik"?"koyu":"acik";r.dataset.tema=y;try{{localStorage.setItem("tema",y)}}catch(e){{}}}};
 menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu.classList.remove("open")));
 document.addEventListener("click",ev=>{{document.querySelectorAll("details.dil-secici[open]").forEach(d=>{{if(!d.contains(ev.target))d.removeAttribute("open")}})}});
 </script>
@@ -429,6 +446,7 @@ GRAFIK_JS = """<script src="/assets/chart.umd.min.js"></script>
 document.querySelectorAll("canvas[data-grafik]").forEach(c => {
   const g = JSON.parse(c.dataset.grafik);
   const renk = ["#3fd0a0", "#a99ff0", "#f5b85c", "#7cc0f5", "#f08aa8"];
+  const cs = getComputedStyle(document.documentElement), cv = n => cs.getPropertyValue(n).trim();
   const fmt = v => Number(v).toLocaleString(g.sayi || "tr-TR") + (g.birim || "");
   new Chart(c, {
     type: g.tip === "line" ? "line" : "bar",
@@ -437,10 +455,10 @@ document.querySelectorAll("canvas[data-grafik]").forEach(c => {
       backgroundColor: g.tip === "line" ? renk[i % 5] : s.degerler.map(v => v < 0 ? "#f08aa8" : renk[i % 5]),
       borderColor: renk[i % 5], borderWidth: g.tip === "line" ? 3 : 0, borderRadius: 6, tension: .3 })) },
     options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: g.seriler.length > 1, labels: { color: "#d6e6f7" } },
+      plugins: { legend: { display: g.seriler.length > 1, labels: { color: cv("--text") } },
                  tooltip: { callbacks: { label: ctx => " " + (ctx.dataset.label ? ctx.dataset.label + ": " : "") + fmt(ctx.parsed.y) } } },
-      scales: { x: { ticks: { color: "#9cbde3" }, grid: { display: false } },
-                y: { ticks: { color: "#9cbde3", callback: fmt }, grid: { color: "#1a4d86" } } } }
+      scales: { x: { ticks: { color: cv("--muted") }, grid: { display: false } },
+                y: { ticks: { color: cv("--muted"), callback: fmt }, grid: { color: cv("--line") } } } }
   });
 });
 </script>
@@ -600,8 +618,10 @@ def ana_sayfa(yazilar, dil):
     liste = [{"baslik": y["baslik"], "ozet": y["ozet"], "kategori": y["kategori"],
               "kategori_ad": kategori_adi(y["kategori"], dil), "tarih": tarih_metni(y["tarih"], dil),
               "url": y["url"], "dakika": y["dakika"], "linkedin": y.get("linkedin", ""),
-              "kapak": y.get("kapak", "")} for y in yazilar]
-    ayar = {"tumu": t["tumu"], "devam": t["devam"], "dk": t["dk"], "etiket": ETIKET}
+              "kapak": y.get("kapak", ""), "rakam": y.get("rakam", ""),
+              "rakam_aciklama": y.get("rakam_aciklama", "")} for y in yazilar]
+    ayar = {"tumu": t["tumu"], "devam": t["devam"], "dk": t["dk"], "etiket": ETIKET, "renk": RENK,
+            "ikon": IKON, "one_cikan": t["one_cikan"]}
     chips = "".join(f"<span>{e(c)}</span>" for c in t["chips"])
     statik = "".join(f'<article class="post"><h3><a href="{y["url"]}">{e(y["baslik"])}</a></h3><p>{e(y["ozet"])}</p></article>' for y in yazilar)
     ld = {"@context": "https://schema.org", "@graph": [
@@ -658,13 +678,27 @@ function ciz() {{
   const liste = yazilar.filter(y => secili === "*" || y.kategori === secili);
   liste.forEach((y, i) => {{
     const el = document.createElement("article");
-    el.className = "post" + (i === 0 && secili === "*" && liste.length % 3 !== 0 ? " featured" : "");
+    const one = i === 0 && secili === "*";
+    el.className = "post" + (one ? " featured" : "");
+    el.style.setProperty("--k", AYAR.renk[y.kategori] || "#3fd0a0");
     el.style.cursor = "pointer";
     el.addEventListener("click", ev => {{ if (!ev.target.closest("a")) location.href = y.url; }});
+    const medya = document.createElement("div"); medya.className = "medya";
     if (y.kapak) {{
       const img = document.createElement("img"); img.className = "cover"; img.src = y.kapak; img.alt = ""; img.loading = "lazy";
-      el.appendChild(img);
+      medya.appendChild(img);
+    }} else if (y.rakam) {{
+      medya.classList.add("rk");
+      const v = document.createElement("div"); v.className = "rk-v"; v.textContent = y.rakam;
+      medya.appendChild(v);
+      if (y.rakam_aciklama) {{ const a = document.createElement("div"); a.className = "rk-a"; a.textContent = y.rakam_aciklama; medya.appendChild(a); }}
+      medya.insertAdjacentHTML("beforeend", '<svg class="rk-bar" viewBox="0 0 120 60" aria-hidden="true"><rect x="0" y="34" width="14" height="26" rx="3"/><rect x="21" y="22" width="14" height="38" rx="3"/><rect x="42" y="28" width="14" height="32" rx="3"/><rect x="63" y="12" width="14" height="48" rx="3"/><rect x="84" y="18" width="14" height="42" rx="3"/><rect x="105" y="2" width="14" height="58" rx="3"/></svg>');
+    }} else {{
+      medya.classList.add("rk", "rk-ikon");
+      medya.insertAdjacentHTML("beforeend", '<svg class="rk-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + (AYAR.ikon[y.kategori] || AYAR.ikon["Sigorta"]) + '</svg>');
     }}
+    if (one) {{ const b = document.createElement("span"); b.className = "rozet"; b.textContent = AYAR.one_cikan; medya.appendChild(b); }}
+    const govde = document.createElement("div"); govde.className = "govde";
     const tag = document.createElement("span");
     tag.className = "tag " + (AYAR.etiket[y.kategori] || "t-sigorta");
     tag.textContent = y.kategori_ad;
@@ -681,7 +715,8 @@ function ciz() {{
       li.innerHTML = LI + "LinkedIn"; li.setAttribute("aria-label", "LinkedIn");
       act.appendChild(li);
     }}
-    el.append(tag, h, p, meta, act);
+    govde.append(tag, h, p, meta, act);
+    el.append(medya, govde);
     grid.appendChild(el);
   }});
 }}

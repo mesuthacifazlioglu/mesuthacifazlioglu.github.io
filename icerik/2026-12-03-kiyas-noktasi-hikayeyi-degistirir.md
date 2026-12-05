@@ -4,6 +4,8 @@ kategori: Tedarik
 ozet: Kasımda otomobil pazarı yıllık %29,3 daraldı ama 10 yıllık kasım ortalamasının üzerinde kaldı. Tedarikçi karnesi kurarken de tek bir kıyas noktasına yaslanmak aynı yanılgıya yol açar.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534247938848514048/
 sira: 2
+rakam: "-%29,3"
+rakam_aciklama: Kasımda otomobil pazarı, yıllık
 ---
 
 Aynı hafta, iki veri, tek ders: **Neyle kıyasladığınız, hikâyeyi değiştiriyor.**

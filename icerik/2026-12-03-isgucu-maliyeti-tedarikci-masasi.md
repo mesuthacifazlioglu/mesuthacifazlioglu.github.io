@@ -3,6 +3,8 @@ baslik: İşgücü maliyeti, tedarikçi masasına birkaç ay gecikmeyle geliyor
 kategori: Tedarik
 ozet: Randstad HR Trends 2026'ya göre şirketlerin %69'u işgücü maliyetini en büyük tehdit olarak görüyor. Hizmet tedarikçilerinde bu baskı er geç fiyat revizyonu talebine dönüşüyor.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/
+rakam: "%69"
+rakam_aciklama: İşgücü maliyetini en büyük tehdit gören şirketler
 ---
 
 Şirketlerin %69'u işgücü maliyetini en büyük tehdit olarak görüyor. **Peki tedarikçilerinizin kaçı aynı şeyi düşünüyor?**
