@@ -82,7 +82,7 @@ DIGER_DILLER = [("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("it
 L = {
     "tr": {
         "aylar": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
-        "ana": "/", "yazi_kok": "/yazilar/", "cv": "/ozgecmis/", "feed": "/feed.xml",
+        "ana": "/", "yazi_kok": "/yazilar/", "cv": "/ozgecmis/", "hk": "/hakkimda/", "feed": "/feed.xml",
         "menu_yazilar": "Yazılar", "menu_cv": "Özgeçmiş", "menu_hakkimda": "Hakkımda", "dil_menu": "Dil",
         "diger_diller": "Diğer diller (Google Çeviri)", "tema": "Açık/koyu tema", "one_cikan": "Öne çıkan",
         "eyebrow": "Tedarikçi Yönetimi · Sigorta · Mobilite", "h1": "Sektörü verilerle okuyan kısa analizler",
@@ -102,7 +102,7 @@ L = {
     },
     "en": {
         "aylar": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-        "ana": "/en/", "yazi_kok": "/en/posts/", "cv": "/en/cv/", "feed": "/en/feed.xml",
+        "ana": "/en/", "yazi_kok": "/en/posts/", "cv": "/en/cv/", "hk": "/en/about/", "feed": "/en/feed.xml",
         "menu_yazilar": "Posts", "menu_cv": "CV", "menu_hakkimda": "About", "dil_menu": "Language",
         "diger_diller": "Other languages (Google Translate)", "tema": "Light/dark theme", "one_cikan": "Featured",
         "eyebrow": "Vendor Management · Insurance · Mobility", "h1": "Short, data-driven takes on the industry",
@@ -406,7 +406,7 @@ def dil_secici(dil, yol, karsi_yol):
 def ust(dil, yol, karsi_yol):
     t = L[dil]
     menu = (f'<a href="{t["ana"]}#yazilar">{t["menu_yazilar"]}</a><a href="{t["cv"]}">{t["menu_cv"]}</a>'
-            f'<a href="{t["ana"]}#hakkimda">{t["menu_hakkimda"]}</a>')
+            f'<a href="{t["hk"]}">{t["menu_hakkimda"]}</a>')
     return f"""<header>
   <div class="wrap nav">
     <a href="{t['ana']}" class="logo">{YAZAR}</a>
@@ -589,6 +589,55 @@ def cv_sayfasi(cv, dil, yazilar):
             + ust(dil, t["cv"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
 
 
+def hakkimda_sayfasi(hk, dil, yazilar):
+    s = "_" + dil
+    t = L[dil]
+    tr = dil == "tr"
+
+    def T(a, b):
+        return a if tr else b
+
+    def liste(k):
+        return "<ul class=\"hk-liste\">" + "".join(f"<li>{e(m)}</li>" for m in hk.get(k + s, [])) + "</ul>"
+    isler = "".join(f'<div class="mini"><strong>{e(i["baslik" + s])}</strong><span class="hk-metin">{e(i["metin" + s])}</span></div>'
+                    for i in hk.get("isler", []))
+    yazi_bolumu = ""
+    if yazilar:
+        yazi_bolumu = (f'<section class="cv-bolum"><h2>{T("Burada ne yazıyorum?", "What I write about")}</h2>'
+                       f'<p>{e(t["lead"])}</p><div class="mini-grid" style="margin-top:16px">'
+                       + "".join(f'<a class="mini" href="{x["url"]}"><span class="tag {ETIKET.get(x["kategori"], "t-sigorta")}">{e(kategori_adi(x["kategori"], dil))}</span>'
+                                 f'<strong>{e(x["baslik"])}</strong><span class="mini-meta">{tarih_metni(x["tarih"], dil)}</span></a>' for x in yazilar[:3])
+                       + f'</div><p style="margin-top:14px"><a href="{t["ana"]}#yazilar">{T("Tüm yazılar →", "All posts →")}</a></p></section>')
+    govde = f"""<main>
+  <div class="wrap cv">
+    <section class="cv-ust">
+      <img class="avatar" src="/assets/mesut.jpg" alt="{YAZAR}" width="120" height="120">
+      <div>
+        <h1>{T("Hakkımda", "About me")}</h1>
+        <div class="role">{YAZAR} · {e(t["eyebrow"])}</div>
+        <div class="muted">{T("Tedarikçi ağı yöneticisi", "Vendor network manager")} · Allianz Türkiye</div>
+      </div>
+    </section>
+    <section class="cv-bolum"><p>{e(hk["giris" + s])}</p></section>
+    <section class="cv-bolum"><h2>{T("Ne yapıyorum?", "What I do")}</h2><div class="mini-grid">{isler}</div></section>
+    <section class="cv-bolum"><h2>{T("Öne çıkanlar", "Highlights")}</h2>{liste("one_cikanlar")}</section>
+    <section class="cv-bolum iki"><div><h2>{T("Uluslararası çalışma", "International work")}</h2>{liste("uluslararasi")}</div>
+      <div><h2>{T("Eğitim ve gelişim", "Education & development")}</h2>{liste("gelisim")}</div></section>
+    {yazi_bolumu}
+    <section class="cv-bolum"><h2>{T("İletişim", "Get in touch")}</h2><p>{e(hk["iletisim" + s])}</p>
+      <div class="cv-butonlar"><a class="btn-li" href="{LINKEDIN}" target="_blank" rel="noopener">{LI_SVG} LinkedIn</a>
+      <a class="btn-ikincil" href="{t["cv"]}">{t["cv_gor"]}</a></div>
+      <p class="muted" style="margin-top:18px;font-size:13px">{T("Bu sitedeki görüşler kişiseldir ve Allianz'ı temsil etmez.", "Views on this site are my own and do not represent Allianz.")}</p></section>
+  </div>
+</main>
+<style>.hk-liste{{margin:0;padding-left:20px;display:grid;gap:8px}}.hk-liste li{{line-height:1.55}}.hk-metin{{font-size:14px;color:var(--muted);line-height:1.5}}</style>
+"""
+    baslik = T(f"Hakkımda | {YAZAR}", f"About | {YAZAR}")
+    karsi = L["en" if tr else "tr"]["hk"]
+    return (bas(baslik, hk.get("giris" + s, "").strip(), SITE + t["hk"], f"{SITE}/assets/og.png", dil, SITE + karsi, "profile")
+            + ust(dil, t["hk"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
+
+
 # ---------------------------------------------------------------- Ana sayfa
 
 def rakamlar_html(dil):
@@ -750,7 +799,7 @@ def site_haritasi(tr, en, en_esle):
         return f"  <url><loc>{u}</loc><lastmod>{t}</lastmod>{alt}</url>\n"
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
-    for a, b in (("/", "/en/"), ("/ozgecmis/", "/en/cv/")):
+    for a, b in (("/", "/en/"), ("/ozgecmis/", "/en/cv/"), ("/hakkimda/", "/en/about/")):
         xml += url_xml(SITE + a, son, SITE + a, SITE + b) + url_xml(SITE + b, son, SITE + a, SITE + b)
     for y in tr:
         k = en_esle.get(y["dosya"])
@@ -842,6 +891,14 @@ def main():
             d = os.path.join(ROOT, L[dil]["cv"].strip("/"))
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(cv_sayfasi(cv, dil, liste))
+
+    hk_yol = os.path.join(ROOT, "veri", "hakkimda.yml")
+    if os.path.exists(hk_yol):
+        hk = yaml.safe_load(open(hk_yol, encoding="utf-8"))
+        for dil, liste in (("tr", tr), ("en", en)):
+            d = os.path.join(ROOT, L[dil]["hk"].strip("/"))
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(hakkimda_sayfasi(hk, dil, liste))
 
     site_haritasi(tr, en, en_esle)
     rss(tr, "tr")

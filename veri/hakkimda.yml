@@ -1,0 +1,58 @@
+# Hakkımda sayfası (/hakkimda/ ve /en/about/) bu dosyadan üretilir.
+
+giris_tr: >-
+  Allianz Türkiye'de Vendor Management Senior Business Manager olarak, hasar süreçlerinde
+  çalıştığımız anlaşmalı servis ve hizmet sağlayıcı ağının yönetiminden sorumluyum.
+  Sigorta sektöründeki 9 yılı aşkın yolculuğuma hasar rücu tarafında başladım; bugün
+  tedarikçi ağının stratejisi, performansı ve sözleşme modelleri üzerine çalışıyorum.
+giris_en: >-
+  As Vendor Management Senior Business Manager at Allianz Türkiye, I lead the network of
+  contracted repair shops and service providers that support our claims operations.
+  I started my 9+ years in insurance on the claims recovery side; today I focus on the
+  strategy, performance and contract models of our vendor network.
+
+isler:
+  - baslik_tr: Tedarikçi ağı yönetimi
+    baslik_en: Vendor network management
+    metin_tr: Anlaşmalı servis, mobil onarım ve mini onarım ağlarını hasar yönlendirme hedefleriyle uyumlu biçimde yönetmek.
+    metin_en: Running contracted repair, mobile repair and mini-repair networks in line with claims steering goals.
+  - baslik_tr: Performans yönetişimi
+    baslik_en: Performance governance
+    metin_tr: KPI'lar, tedarikçi karneleri ve dönemsel iş değerlendirmeleriyle hizmet kalitesini ölçülebilir kılmak.
+    metin_en: Making service quality measurable through KPIs, vendor scorecards and regular business reviews.
+  - baslik_tr: Sözleşme ve ihale modelleri
+    baslik_en: Contract and tender models
+    metin_tr: Tedarikçi primlerini performansa bağlayan sözleşmeler ve sabit bütçede en yüksek hizmet kalitesini hedefleyen rekabetçi ihaleler tasarlamak.
+    metin_en: Designing performance-linked contracts and competitive tenders that maximise service quality within a fixed budget.
+
+one_cikanlar_tr:
+  - Stratejik iş ortağı haritalaması ve yönetişim çerçeveleriyle servis ağı yönlendirme oranını artırarak pazar liderliğine katkı
+  - Tedarikçi primlerini geçmiş KPI'ların aşılmasına bağlayan, performansa dayalı sözleşme modeliyle mobil onarım ağında belirgin performans artışı
+  - Aynı hizmet kalitesi ve müşteri memnuniyetini koruyarak birim maliyeti önemli ölçüde düşüren mini onarım iş ortaklığı
+one_cikanlar_en:
+  - Raised repair network steering through strategic partner mapping and governance frameworks, contributing to market leadership
+  - Delivered a clear performance uplift in the mobile repair network with a contract model that ties vendor bonuses to beating historical KPIs
+  - Built a mini-repair partnership that cut unit costs significantly while keeping service quality and customer satisfaction unchanged
+
+uluslararasi_tr:
+  - Allianz'ın global Claims Provider Management Community'sinde Allianz Türkiye'yi temsil ediyorum; farklı ülkelerdeki Allianz şirketleriyle tedarikçi stratejilerini ve iyi uygulamaları paylaşıyoruz.
+  - Allianz Sustainability Community üyesiyim.
+  - Global projelerde ve uluslararası çalışma gruplarında yer alıyorum.
+uluslararasi_en:
+  - I represent Allianz Türkiye in Allianz's global Claims Provider Management Community, where operating entities share vendor strategies and best practices.
+  - Member of the Allianz Sustainability Community.
+  - Contributor to global projects and international working groups.
+
+gelisim_tr:
+  - Allianz Talent Mini MBA Programı
+  - Sabancı Üniversitesi ve Koç Üniversitesi yönetici geliştirme programları (Allianz Yetenek Programı)
+  - Anadolu Üniversitesi, İşletme
+  - Karadeniz Teknik Üniversitesi, Deniz Bilimleri ve Teknolojisi Mühendisliği (Polonya'da Erasmus)
+gelisim_en:
+  - Allianz Talent Mini MBA Program
+  - Sabancı University and Koç University executive development programs (Allianz Talent Program)
+  - Anadolu University, Business Administration
+  - Karadeniz Technical University, Marine Science and Technology Engineering (Erasmus in Poland)
+
+iletisim_tr: Tedarikçi yönetimi, sigorta operasyonları ya da servis ağları üzerine fikir alışverişi, iş birliği ve konuşmacılık davetleri için LinkedIn üzerinden ulaşabilirsiniz.
+iletisim_en: For conversations on vendor management, insurance operations or service networks, collaborations or speaking invitations, reach out on LinkedIn.
