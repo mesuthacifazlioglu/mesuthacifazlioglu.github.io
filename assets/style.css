@@ -132,7 +132,7 @@
 .t-teknoloji{background:#14535a;color:#b6eef3}
 .post.featured .cover{aspect-ratio:21/9}
 img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)}
-.logo{font-family:'Great Vibes','Allura',cursive;font-weight:400;font-size:30px;letter-spacing:0;line-height:1;background:var(--bg2);border:1px solid var(--line);padding:7px 16px 5px;border-radius:12px;transition:border-color .15s}
+.logo{font-family:'Great Vibes','Allura',cursive;font-weight:400;font-size:30px;letter-spacing:0;line-height:1;background:#f4f7fb;color:#0a1f3d;border:1px solid transparent;padding:7px 16px 5px;border-radius:12px;transition:border-color .15s,box-shadow .15s}
 .logo:hover{border-color:var(--accent)}
 @media (max-width:640px){.logo{font-size:27px}}
 
@@ -322,3 +322,4 @@ img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)
 /* Açık tema: kurumsal lacivert vurgular */
 [data-tema="acik"] .eyebrow{color:#1e5aa8}
 [data-tema="acik"] .filters button:hover{border-color:#123f7a;color:#123f7a}
+[data-tema="acik"] .logo{background:#fff;border-color:#d9e3ef;box-shadow:0 1px 2px rgba(11,37,69,.06),0 4px 14px rgba(11,37,69,.08)}
