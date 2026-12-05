@@ -32,7 +32,7 @@ Ana sayfadaki rakam kartları panelde **Rakam kartları** bölümünden güncell
 
 ## İstatistik
 
-Ziyaretçi sayıları GoatCounter ile tutulur: https://mesuthacifazlioglu.goatcounter.com
+Ziyaretçi sayıları Cloudflare Web Analytics ile tutulur: Cloudflare paneli → Analytics & Logs → Web Analytics → mesuthacifazlioglu.com
 
 ## Teknik
 

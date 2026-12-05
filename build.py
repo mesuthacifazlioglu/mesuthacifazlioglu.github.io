@@ -64,7 +64,7 @@ SITE = "https://mesuthacifazlioglu.com"
 CEVIRI_HOST = "https://mesuthacifazlioglu-com.translate.goog"
 YAZAR = "Mesut Hacıfazlıoğlu"
 LINKEDIN = "https://www.linkedin.com/in/mesuthacifazlioglu/"
-GOATCOUNTER = "https://mesuthacifazlioglu.goatcounter.com/count"
+CF_ANALYTICS_TOKEN = "9f554fee25284f44ae4c21429319a567"  # Cloudflare Web Analytics
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CSS_V = ""
 
@@ -379,7 +379,7 @@ def bas(baslik, aciklama, url, gorsel, dil, karsi_url=None, tur="website", ek=""
 <link rel="stylesheet" href="/assets/fonts.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 <script>try{{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
-<script data-goatcounter="{GOATCOUNTER}" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF_ANALYTICS_TOKEN}"}}'></script>
 {ek}</head>
 <body>
 """
