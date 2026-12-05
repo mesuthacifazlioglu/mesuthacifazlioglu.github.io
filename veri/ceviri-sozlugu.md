@@ -1,7 +1,9 @@
 # TR → EN çeviri sözlüğü
 
 Gece çalışan otomatik çeviri ve elle yapılan İngilizce düzenlemeler bu terimlere uyar.
-Sigortacılık terimlerinde uluslararası sektör karşılığı kullanılır, birebir çeviri yapılmaz.
+Yazıların çoğu sigorta sektörü yazısıdır. Sigortacılık, hasar, servis ağı ve tedarik terimlerinde
+uluslararası sigorta sektörünün karşılığı kullanılır, birebir kelime çevirisi yapılmaz.
+Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılığı kullanılır ve bu tabloya eklenir.
 
 | Türkçe | İngilizce |
 |---|---|

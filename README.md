@@ -21,6 +21,7 @@ Ana sayfadaki rakam kartları panelde **Rakam kartları** bölümünden güncell
 - Bir yazının İngilizce çevirisi `icerik/en/` klasörüne **aynı dosya adıyla** konur (panelde "Posts (English)").
 - Çevirisi olmayan yazılar yalnızca Türkçe sitede görünür; zamanlanmış görev her gece eksik çevirileri tamamlar.
 - Çeviriler `veri/ceviri-sozlugu.md` dosyasındaki terim sözlüğüne uyar (ör. "prim üretimi" → "gross written premiums (GWP)").
+- **Çeviri kuralı (sigorta terminolojisi):** Yazıların çoğu sigorta sektörü yazısıdır. İngilizce çeviri yapan her kişi veya görev, sigortacılık, hasar, servis ağı ve tedarik terimlerini birebir değil, uluslararası sigorta sektöründeki karşılıklarıyla çevirir. Önce `veri/ceviri-sozlugu.md` okunur; sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılığı kullanılır ve sözlüğe eklenir.
 - Diğer diller için menüdeki dil seçici sayfayı Google Çeviri ile açar.
 
 ## Özgeçmiş
