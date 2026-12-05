@@ -7,6 +7,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75329531099674910
 
 **If you order a Togg today, you do not know which tax rate you will pay when it is delivered.**
 
+![Order today, take delivery in January. But at which tax rate? Infographic on EV order-to-delivery tax uncertainty (in Turkish)](/resimler/togg-otv-infografik.jpg)
+
 Türkiye's electric vehicle market presents an interesting picture. (Togg is Türkiye's domestically produced EV brand.)
 
 - **Imports are difficult.** Since 2024, electric vehicles imported from outside the EU and free-trade partner countries require an import permit, which in turn requires at least 20 authorised service centres across 7 regions. In November 2025, additional taxes were introduced on cars from these countries. As a result, the number of alternatives is limited.

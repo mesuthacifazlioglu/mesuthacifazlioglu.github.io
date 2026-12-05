@@ -7,6 +7,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75329531099674910
 
 **Bugün Togg sipariş etsen, hangi vergiyle teslim alacağını bilmiyorsun.**
 
+![Bugün sipariş ver, ocakta teslim al. Peki hangi vergiyle? Elektrikli araçta sipariş ve teslim arasındaki vergi belirsizliğini gösteren infografik](/resimler/togg-otv-infografik.jpg)
+
 Türkiye'deki elektrikli araç pazarında ilginç bir tablo var:
 
 - **İthalat zor.** AB ve serbest ticaret anlaşması olan ülkeler dışından gelen elektrikli araçlar 2024'ten beri izin belgesine bağlı. Bu belge için 7 bölgede en az 20 yetkili servis şartı var. Kasım 2025'te bu ülkelerden gelen otomobillere ek vergiler de geldi. Sonuç olarak alternatif sayısı sınırlı.

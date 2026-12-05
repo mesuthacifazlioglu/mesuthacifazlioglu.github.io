@@ -8,6 +8,8 @@ sira: 2
 
 Same week, two data points, one lesson: **what you compare against changes the story.**
 
+![Same number, different benchmark: base-effect infographic with November 2026 car sales and CPI data (in Turkish)](/resimler/kiyas-noktasi-infografik.jpg)
+
 Two figures released this week made the point very clearly:
 
 - ODMD (Automotive Distributors' Association): the passenger car and light commercial vehicle market shrank 29.3% in November compared with the same month last year.

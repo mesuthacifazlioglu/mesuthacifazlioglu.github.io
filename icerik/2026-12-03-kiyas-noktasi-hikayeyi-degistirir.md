@@ -8,6 +8,8 @@ sira: 2
 
 Aynı hafta, iki veri, tek ders: **Neyle kıyasladığınız, hikâyeyi değiştiriyor.**
 
+![Rakam aynı, kıyas noktası farklı: Kasım 2026 araç satışları ve TÜFE verileriyle baz etkisi infografiği](/resimler/kiyas-noktasi-infografik.jpg)
+
 Bu hafta açıklanan iki rakam bunu çok net gösterdi:
 
 - ODMD: Kasımda otomobil ve hafif ticari araç pazarı geçen yılın aynı ayına göre %29,3 daraldı.

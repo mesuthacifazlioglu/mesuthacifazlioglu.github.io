@@ -8,6 +8,8 @@ sira: 2
 
 Yeni araç satışları 9 aydır düşüyor. **Hasar faturası ise hiç olmadığı kadar hızlı büyüyor.**
 
+![Araç satışları düşüyor, hasar faturası büyüyor: ODMD, TSB ve SEİK verileriyle infografik](/resimler/hasar-faturasi-infografik.jpg)
+
 Son verileri yan yana koyunca dikkat çekici bir tablo çıkıyor:
 
 - ODMD: Ocak-Ekim 2026'da otomobil ve hafif ticari pazarı %15,3 daraldı. Sadece Ekim'deki düşüş %30,8.
