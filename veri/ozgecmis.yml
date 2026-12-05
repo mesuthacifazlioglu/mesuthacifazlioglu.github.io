@@ -4,17 +4,17 @@ konum_tr: Türkiye
 konum_en: Türkiye
 
 unvan_tr: Hizmet ağı, tedarik ve performans yönetimi profesyoneli
-unvan_en: Vendor & Provider Management | Procurement Governance | Insurance Operations
+unvan_en: Vendor & Provider Management | Vendor Governance | Insurance Operations
 
 ozet_tr: >-
   Sigorta sektöründe 9 yılı aşkın, toplamda 10 yılı aşkın profesyonel deneyime sahibim.
   Tedarikçi ve hizmet sağlayıcı ağlarının yönetimi, performansa dayalı sözleşme modelleri,
-  satın alma yönetişimi ve operasyonel dönüşüm üzerine çalışıyorum. Uluslararası ekiplerle
+  tedarikçi yönetişimi ve operasyonel dönüşüm üzerine çalışıyorum. Uluslararası ekiplerle
   küresel projelerde aktif olarak yer alıyorum.
 ozet_en: >-
   Insurance professional with 10+ years of experience, 9+ of them in insurance. I lead
   vendor and service-provider networks, design performance-based contract models and
-  strengthen procurement governance to deliver measurable cost and quality outcomes.
+  strengthen vendor governance to deliver measurable cost and quality outcomes.
   Active contributor to global initiatives with international teams.
 
 deneyim:
@@ -96,8 +96,8 @@ egitim:
     bolum_en: B.Sc. Marine Science and Technology Engineering; Erasmus exchange, University of Warmia and Mazury, Poland (2011–2012)
     yil: 2009 – 2014
 
-yetkinlikler_tr: [Tedarikçi Yönetimi, Satın Alma Yönetişimi, İhale ve Hizmet Yönetimi, Sigorta Operasyonları ve Hasar, Hizmet Ağı Optimizasyonu, Operasyonel Mükemmellik ve Maliyet Azaltma, Tedarikçi İlişkileri Yönetimi, Çevik ve Veriye Dayalı Karar Verme]
-yetkinlikler_en: [Vendor Management, Procurement Governance, Service & Tender Management, Insurance Operations & Claims, Network Optimization, Operational Excellence & Cost Reduction, Supplier Relationship Management, Agile & Data-Driven Decision Making]
+yetkinlikler_tr: [Tedarikçi Yönetimi, Tedarikçi Yönetişimi, İhale ve Hizmet Yönetimi, Sigorta Operasyonları ve Hasar, Hizmet Ağı Optimizasyonu, Operasyonel Mükemmellik ve Maliyet Azaltma, Tedarikçi İlişkileri Yönetimi, Çevik ve Veriye Dayalı Karar Verme]
+yetkinlikler_en: [Vendor Management, Vendor Governance, Service & Tender Management, Insurance Operations & Claims, Network Optimization, Operational Excellence & Cost Reduction, Supplier Relationship Management, Agile & Data-Driven Decision Making]
 
 sertifikalar_tr: [Google Analytics Fundamentals]
 sertifikalar_en: [Google Analytics Fundamentals]
