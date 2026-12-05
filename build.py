@@ -356,7 +356,7 @@ def bas(baslik, aciklama, url, gorsel, dil, karsi_url=None, tur="website", ek=""
                    f'<link rel="alternate" hreflang="en" href="{en_u}">\n'
                    f'<link rel="alternate" hreflang="x-default" href="{tr_u}">\n')
     return f"""<!DOCTYPE html>
-<html lang="{dil}">
+<html lang="{dil}" data-tema="acik">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
