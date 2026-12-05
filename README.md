@@ -1,6 +1,6 @@
 # Mesut Hacıfazlıoğlu
 
-Sigorta, tedarik ve mobilite üzerine analizler.
+Tedarikçi yönetimi, sigorta ve mobilite üzerine analizler.
 
 Site: https://mesuthacifazlioglu.com
 
