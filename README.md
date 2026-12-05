@@ -20,6 +20,7 @@ Ana sayfadaki rakam kartları panelde **Rakam kartları** bölümünden güncell
 - İngilizce site: `/en/` (yazılar `/en/posts/<slug>/`, özgeçmiş `/en/cv/`).
 - Bir yazının İngilizce çevirisi `icerik/en/` klasörüne **aynı dosya adıyla** konur (panelde "Posts (English)").
 - Çevirisi olmayan yazılar yalnızca Türkçe sitede görünür; zamanlanmış görev her gece eksik çevirileri tamamlar.
+- Çeviriler `veri/ceviri-sozlugu.md` dosyasındaki terim sözlüğüne uyar (ör. "prim üretimi" → "gross written premiums (GWP)").
 - Diğer diller için menüdeki dil seçici sayfayı Google Çeviri ile açar.
 
 ## Özgeçmiş

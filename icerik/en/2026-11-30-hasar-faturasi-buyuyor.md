@@ -14,7 +14,7 @@ Putting the latest figures side by side reveals a striking picture:
 
 - ODMD (Automotive Distributors' Association): the passenger car and light commercial vehicle market shrank 15.3% in January–October 2026. The decline in October alone was 30.8%.
 - TSB (Insurance Association of Türkiye): claims paid in motor third-party liability and comprehensive insurance rose 43.8% in the first six months, exceeding 145 billion TRY. The number of claimants rose by only 7%.
-- TSB: total premium production grew 28% in nominal terms in the first nine months but fell 1.3% in real terms. Non-life shrank 3.3% in real terms.
+- TSB: total gross written premiums (GWP) grew 28% in nominal terms in the first nine months but fell 1.3% in real terms. Non-life shrank 3.3% in real terms.
 - SEİK (Insurance Loss Adjusters Executive Committee): more than 195,000 assignments were made under the new loss adjuster assignment system between 1 August and 9 October, 92% of them partial-damage motor TPL claims.
 
 ```grafik

@@ -1,24 +1,24 @@
 kartlar:
   - baslik: Toplam prim üretimi
-    baslik_en: Total premium production
+    baslik_en: Total GWP growth
     deger: "+27,83%"
     deger_en: "+27.83%"
     aciklama: Ocak–Ekim 2026, yıllık
     aciklama_en: Jan–Oct 2026, YoY
   - baslik: Toplam üretim
-    baslik_en: Total premiums
+    baslik_en: Total GWP
     deger: 1,22 trn ₺
     deger_en: TRY 1.22 trn
     aciklama: Ocak–Ekim 2026
     aciklama_en: Jan–Oct 2026
   - baslik: Hayat dışı branşlar
-    baslik_en: Non-life lines
+    baslik_en: Non-life GWP growth
     deger: "+25,18%"
     deger_en: "+25.18%"
     aciklama: Ocak–Ekim 2026, yıllık
     aciklama_en: Jan–Oct 2026, YoY
   - baslik: Hayat dışı üretim
-    baslik_en: Non-life premiums
+    baslik_en: Non-life GWP
     deger: 1,02 trn ₺
     deger_en: TRY 1.02 trn
     aciklama: Ocak–Ekim 2026
