@@ -382,10 +382,10 @@ def bas(baslik, aciklama, url, gorsel, dil, karsi_url=None, tur="website", ek=""
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="{YAZAR}">
 <link rel="alternate" type="application/rss+xml" title="{YAZAR}" href="{L[dil]['feed']}">
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=2">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 <link rel="stylesheet" href="/assets/fonts.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 <script>try{{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
@@ -654,7 +654,7 @@ def cv_sayfasi(cv, dil, yazilar):
 """
     baslik = T(f"Özgeçmiş | {YAZAR}", f"CV | {YAZAR}")
     karsi = L["en" if tr else "tr"]["cv"]
-    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/og.png?v=2", dil, SITE + karsi, "profile")
+    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/og.png?v=3", dil, SITE + karsi, "profile")
             + ust(dil, t["cv"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
 
 
@@ -703,7 +703,7 @@ def hakkimda_sayfasi(hk, dil, yazilar):
 """
     baslik = T(f"Hakkımda | {YAZAR}", f"About | {YAZAR}")
     karsi = L["en" if tr else "tr"]["hk"]
-    return (bas(baslik, hk.get("giris" + s, "").strip(), SITE + t["hk"], f"{SITE}/assets/og.png?v=2", dil, SITE + karsi, "profile")
+    return (bas(baslik, hk.get("giris" + s, "").strip(), SITE + t["hk"], f"{SITE}/assets/og.png?v=3", dil, SITE + karsi, "profile")
             + ust(dil, t["hk"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
 
 
@@ -922,7 +922,7 @@ const kategoriler = [...new Map(yazilar.map(y => [y.kategori, y.kategori_ad])).e
 ciz();
 </script>
 """
-    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/og.png?v=2", dil, SITE + karsi, ek=ld_html)
+    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/og.png?v=3", dil, SITE + karsi, ek=ld_html)
              + ust(dil, t["ana"], karsi) + govde + alt(dil) + script + "</body>\n</html>\n")
     hedef = os.path.join(ROOT, t["ana"].strip("/"), "index.html") if dil == "en" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
