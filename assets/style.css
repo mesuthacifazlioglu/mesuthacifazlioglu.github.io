@@ -398,3 +398,4 @@ img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)
 }
 @media (max-width:640px){.pa{white-space:normal;line-height:1.25}}
 [data-tema="acik"] .about img.avatar{box-shadow:0 4px 14px rgba(11,37,69,.16)}
+[data-tema="acik"] .about::before{display:none}
