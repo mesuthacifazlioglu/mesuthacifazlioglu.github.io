@@ -662,7 +662,7 @@ def kart_grubu(dosya, dil, baslik_tr, baslik_en, link):
 
 
 def rakamlar_html(dil):
-    tsb = kart_grubu("rakamlar.yml", dil, "Sigorta sektörü · TSB", "Insurance · TSB", "https://www.tsb.org.tr/tr/istatistik")
+    tsb = kart_grubu("rakamlar.yml", dil, "Sigorta sektörü · TSB", "Insurance · TSB", "https://www.tsb.org.tr/")
     odmd = kart_grubu("otomotiv.yml", dil, "Otomotiv pazarı · ODMD", "Auto market · ODMD", "https://www.odmd.org.tr/")
     if not (tsb or odmd):
         return ""
@@ -730,7 +730,10 @@ p.textContent=(c>0?"▲ ":c<0?"▼ ":"• ")+(tr?"%"+f(Math.abs(c),2):f(Math.abs
 function al(){fetch("%API%",{cache:"no-store"}).then(function(r){return r.json()}).then(yaz).catch(function(){})}
 al();setInterval(al,300000)})();
 </script>""".replace("%API%", PIYASA_API)
-    return f'<div class="piyasa" aria-label="{"Piyasa verileri" if tr else "Market data"}"><div class="wrap piyasa-ic">{html}</div></div>\n{js}\n'
+    baslik = "Piyasa verileri" if tr else "Market data"
+    alt = "Kurlar, altın ve BIST anlık güncellenir" if tr else "FX, gold and BIST update live"
+    return (f'<section class="piyasa-bolum" aria-label="{baslik}"><div class="wrap"><div class="pb-bas"><h2>{baslik}</h2><span>{alt}</span></div>'
+            f'<div class="piyasa"><div class="piyasa-ic">{html}</div></div></div></section>\n{js}\n')
 
 
 def ana_sayfa(yazilar, dil):
@@ -754,7 +757,7 @@ def ana_sayfa(yazilar, dil):
          "knowsAbout": list(t["chips"])}]}
     ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     govde = f"""<main>
-{piyasa_html(dil)}  <div class="wrap hero">
+  <div class="wrap hero">
     <div class="eyebrow">{t['eyebrow']}</div>
     <h1>{t['h1']}</h1>
     <p class="lead">{t['lead']}</p>
@@ -770,7 +773,7 @@ def ana_sayfa(yazilar, dil):
     </div>
   </section>
 
-  <section id="hakkimda">
+{piyasa_html(dil)}  <section id="hakkimda">
     <div class="wrap">
       <div class="about">
         <img class="avatar" src="/assets/mesut.jpg" alt="{YAZAR}" width="120" height="120">

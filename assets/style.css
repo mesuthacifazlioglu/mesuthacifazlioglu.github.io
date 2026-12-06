@@ -378,3 +378,22 @@ img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)
 @media (max-width:1000px){.kgruplar{grid-template-columns:1fr}}
 @media (max-width:640px){.kgrup .stats{grid-template-columns:repeat(2,1fr)}.kgrup .stat .v{font-size:19px}.kaynaklar{font-size:12px}}
 @media (max-width:640px){.kgrup[style*="--n:3"] .stats{grid-template-columns:repeat(3,1fr);gap:8px}.kgrup[style*="--n:3"] .stat{padding:9px 9px}.kgrup[style*="--n:3"] .stat .v{font-size:16px}.kgrup[style*="--n:3"] .stat .k,.kgrup[style*="--n:3"] .stat .s{font-size:10.5px}}
+
+/* Piyasa şeridi: analizler ile hakkımda arasında */
+.piyasa-bolum{padding:8px 0 36px}
+.pb-bas{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pb-bas h2{font-size:24px;letter-spacing:-.3px}
+.pb-bas span{font-size:13px;color:var(--muted)}
+.piyasa-bolum .piyasa{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);overflow:hidden}
+.piyasa-bolum .pk:first-child{padding-left:16px}
+[data-tema="acik"] .piyasa-bolum .piyasa{box-shadow:0 1px 2px rgba(11,37,69,.05)}
+@media (max-width:640px){.piyasa-bolum{padding:0 0 24px}.pb-bas h2{font-size:20px}.piyasa-bolum .pk:first-child{padding-left:10px}}
+.pv{flex-wrap:wrap;row-gap:0}
+@media (max-width:640px){
+  .hero{padding-top:16px}.hero h1{font-size:22px}.hero p.lead{font-size:14px;line-height:1.5}
+  .kgruplar{gap:12px;margin-top:14px}.kg-bas{margin-bottom:6px;font-size:10.5px}
+  .kgrup .stats{gap:8px}.kgrup .stat{padding:8px 10px}.kgrup .stat .v{font-size:17px}
+  .kgrup .stat .k,.kgrup .stat .s{font-size:10.5px}
+  .kaynaklar{margin-top:10px;gap:6px}.kaynaklar a{padding:3px 9px}
+}
+@media (max-width:640px){.pa{white-space:normal;line-height:1.25}}
