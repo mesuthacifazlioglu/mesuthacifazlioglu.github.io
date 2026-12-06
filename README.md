@@ -41,3 +41,11 @@ Ziyaretçi sayıları Cloudflare Web Analytics ile tutulur: Cloudflare paneli �
 - `build.py`: yazı sayfalarını, otomatik kapak görsellerini, özgeçmiş sayfalarını, site haritasını ve RSS'i üretir (`pip install markdown pyyaml pillow`)
 - `.github/workflows/yayinla.yml`: her gönderimde derleyip GitHub Pages'e yayımlar
 - `.pages.yml`: Pages CMS panel yapılandırması
+
+## E-posta bülteni (yeni yazı bildirimi)
+
+- Her sayfanın altındaki abonelik kutusu aboneleri **Buttondown** listesine ekler (kullanıcı adı `veri/bulten.yml` içinde; `aktif: false` kutuyu gizler).
+- Yeni bir Türkçe yazı yayımlandığında GitHub Actions'taki `bulten` adımı abonelere otomatik e-posta gönderir (`araclar/bulten_gonder.py`).
+- Bunun için GitHub deposunda **Settings → Secrets and variables → Actions → New repository secret** ile `BUTTONDOWN_API_KEY` tanımlı olmalı (Buttondown → Settings → API).
+- Gönderilen yazılar `veri/bulten-gonderilenler.txt` dosyasında tutulur; aynı yazı iki kez gönderilmez. 7 günden eski yazılar için e-posta atılmaz.
+- Aboneler İngilizce sayfadan gelirse `en`, Türkçe sayfadan gelirse `tr` etiketiyle kaydedilir.

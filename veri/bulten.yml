@@ -1,0 +1,7 @@
+# E-posta bülteni (Buttondown)
+# buttondown_kullanici: Buttondown'daki kullanıcı adın (buttondown.com/KULLANICI_ADI)
+# aktif: false yaparsan abonelik kutusu sitede gizlenir
+buttondown_kullanici: mesuthacifazlioglu
+aktif: true
+# Yeni yazı e-postaları yalnızca bu kadar gün içinde yayımlanmış yazılar için gönderilir
+en_fazla_gun: 7

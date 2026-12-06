@@ -61,3 +61,34 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  bulten:
+    needs: yayinla
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paketleri kur
+        run: pip install pyyaml
+
+      - name: Yeni yazilari abonelere e-postala
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python araclar/bulten_gonder.py
+
+      - name: Gonderilenler listesini kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri/bulten-gonderilenler.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Bulten gonderim listesi [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main || echo "Liste kaydedilemedi."
+          fi

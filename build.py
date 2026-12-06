@@ -427,12 +427,71 @@ def ust(dil, yol, karsi_yol):
 """
 
 
+BULTEN_METIN = {
+    "tr": {"baslik": "Yeni yazılardan haberdar ol",
+           "aciklama": "Yeni bir analiz yayımladığımda e-posta ile haber vereyim. Spam yok, istediğin zaman tek tıkla ayrılabilirsin.",
+           "yer": "E-posta adresin", "dugme": "Abone ol", "gonderiliyor": "Gönderiliyor…",
+           "tamam": "Teşekkürler! Aboneliğini onaylaman için bir e-posta gönderdim; gelen kutunu (ve spam klasörünü) kontrol et.",
+           "hata": "Bir sorun oldu, lütfen tekrar dene."},
+    "en": {"baslik": "Get new posts by email",
+           "aciklama": "I'll email you when I publish a new analysis. No spam, unsubscribe in one click any time.",
+           "yer": "Your email address", "dugme": "Subscribe", "gonderiliyor": "Sending…",
+           "tamam": "Thanks! I've sent you an email to confirm your subscription; please check your inbox (and spam folder).",
+           "hata": "Something went wrong, please try again."},
+}
+
+
+def bulten_ayar():
+    yol = os.path.join(ROOT, "veri", "bulten.yml")
+    if not os.path.exists(yol):
+        return {}
+    return yaml.safe_load(open(yol, encoding="utf-8")) or {}
+
+
+def bulten_kutusu(dil):
+    ayar = bulten_ayar()
+    kullanici = (ayar.get("buttondown_kullanici") or "").strip()
+    if not kullanici or ayar.get("aktif") is False:
+        return ""
+    b = BULTEN_METIN[dil]
+    adres = f"https://buttondown.com/api/emails/embed-subscribe/{up.quote(kullanici)}"
+    return f"""<section class="bulten" id="abone">
+  <div class="wrap">
+    <div class="bulten-kutu">
+      <div class="bulten-metin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
+        <div><h2>{b['baslik']}</h2><p>{b['aciklama']}</p></div>
+      </div>
+      <form class="bulten-form" action="{adres}" method="post" target="_blank" data-tamam="{e(b['tamam'])}" data-hata="{e(b['hata'])}" data-gonderiliyor="{e(b['gonderiliyor'])}">
+        <label class="gizli" for="bulten-eposta-{dil}">{b['yer']}</label>
+        <input id="bulten-eposta-{dil}" type="email" name="email" placeholder="{b['yer']}" autocomplete="email" required>
+        <input type="hidden" name="tag" value="{dil}">
+        <input type="hidden" name="embed" value="1">
+        <button type="submit">{b['dugme']}</button>
+      </form>
+      <p class="bulten-durum" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll(".bulten-form").forEach(f=>f.addEventListener("submit",ev=>{{
+  if(!window.fetch)return;ev.preventDefault();
+  const d=f.parentElement.querySelector(".bulten-durum"),btn=f.querySelector("button"),eski=btn.textContent;
+  btn.disabled=true;btn.textContent=f.dataset.gonderiliyor;
+  fetch(f.action,{{method:"POST",body:new FormData(f),mode:"no-cors"}})
+    .then(()=>{{f.style.display="none";d.textContent=f.dataset.tamam;d.classList.add("ok")}})
+    .catch(()=>{{d.textContent=f.dataset.hata;btn.disabled=false;btn.textContent=eski}});
+}}));
+</script>
+"""
+
+
 def alt(dil):
     t = L[dil]
-    return f"""<footer>
+    return bulten_kutusu(dil) + f"""<footer>
   <div class="wrap">
     <div>© {datetime.now().year} {YAZAR}</div>
-    <div class="footer-links"><a href="{t['feed']}">{t['rss']}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="footer-links">{'<a href="#abone">' + ('E-posta ile abone ol' if dil == 'tr' else 'Subscribe by email') + '</a>' if bulten_kutusu(dil) else ''}<a href="{t['feed']}">{t['rss']}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </footer>
 <script>

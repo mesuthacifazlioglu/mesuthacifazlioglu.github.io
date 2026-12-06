@@ -399,3 +399,23 @@ img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)
 @media (max-width:640px){.pa{white-space:normal;line-height:1.25}}
 [data-tema="acik"] .about img.avatar{box-shadow:0 4px 14px rgba(11,37,69,.16)}
 [data-tema="acik"] .about::before{display:none}
+
+/* E-posta bülteni */
+.bulten{padding:10px 0 46px}
+.bulten-kutu{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;display:grid;grid-template-columns:1fr minmax(300px,420px);gap:22px 32px;align-items:center}
+.bulten-metin{display:flex;gap:16px;align-items:flex-start}
+.bulten-metin svg{flex:0 0 42px;width:42px;height:42px;padding:9px;border-radius:12px;background:var(--accent);fill:none;stroke:var(--bg2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bulten-metin h2{font-size:20px;margin-bottom:4px;color:var(--text)}
+.bulten-metin p{color:var(--muted);font-size:15px}
+.bulten-form{display:flex;gap:10px}
+.bulten-form input[type=email]{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font:inherit;font-size:15px}
+.bulten-form input[type=email]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.bulten-form button{background:var(--accent);color:#04342c;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+[data-tema="acik"] .bulten-form button{color:#fff}
+[data-tema="acik"] .bulten-metin svg{stroke:#fff}
+.bulten-form button:disabled{opacity:.6;cursor:default}
+.bulten-durum{grid-column:1/-1;font-size:14px;color:var(--muted);margin:-8px 0 0}
+.bulten-durum:empty{display:none}
+.bulten-durum.ok{color:var(--text);margin:0;padding:12px 14px;border-radius:10px;border:1px solid var(--accent)}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){.bulten-kutu{grid-template-columns:1fr;padding:22px 20px}.bulten-form{flex-direction:column}}

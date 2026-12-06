@@ -24,8 +24,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/fonts.css?v=a176b9fa">
-<link rel="stylesheet" href="/assets/style.css?v=a176b9fa">
+<link rel="stylesheet" href="/assets/fonts.css?v=33944153">
+<link rel="stylesheet" href="/assets/style.css?v=33944153">
 <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9f554fee25284f44ae4c21429319a567"}'></script>
 <meta property="article:published_time" content="2026-11-30">
@@ -84,10 +84,38 @@
     <a class="back" href="/en/#yazilar" style="margin-top:18px">← All posts</a>
   </article>
 </main>
+<section class="bulten" id="abone">
+  <div class="wrap">
+    <div class="bulten-kutu">
+      <div class="bulten-metin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
+        <div><h2>Get new posts by email</h2><p>I'll email you when I publish a new analysis. No spam, unsubscribe in one click any time.</p></div>
+      </div>
+      <form class="bulten-form" action="https://buttondown.com/api/emails/embed-subscribe/mesuthacifazlioglu" method="post" target="_blank" data-tamam="Thanks! I&#x27;ve sent you an email to confirm your subscription; please check your inbox (and spam folder)." data-hata="Something went wrong, please try again." data-gonderiliyor="Sending…">
+        <label class="gizli" for="bulten-eposta-en">Your email address</label>
+        <input id="bulten-eposta-en" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <input type="hidden" name="tag" value="en">
+        <input type="hidden" name="embed" value="1">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="bulten-durum" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll(".bulten-form").forEach(f=>f.addEventListener("submit",ev=>{
+  if(!window.fetch)return;ev.preventDefault();
+  const d=f.parentElement.querySelector(".bulten-durum"),btn=f.querySelector("button"),eski=btn.textContent;
+  btn.disabled=true;btn.textContent=f.dataset.gonderiliyor;
+  fetch(f.action,{method:"POST",body:new FormData(f),mode:"no-cors"})
+    .then(()=>{f.style.display="none";d.textContent=f.dataset.tamam;d.classList.add("ok")})
+    .catch(()=>{d.textContent=f.dataset.hata;btn.disabled=false;btn.textContent=eski});
+}));
+</script>
 <footer>
   <div class="wrap">
     <div>© 2026 Mesut Hacıfazlıoğlu</div>
-    <div class="footer-links"><a href="/en/feed.xml">RSS feed</a><a href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="footer-links"><a href="#abone">Subscribe by email</a><a href="/en/feed.xml">RSS feed</a><a href="https://www.linkedin.com/in/mesuthacifazlioglu/" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </footer>
 <script>
