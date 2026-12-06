@@ -15,7 +15,7 @@ Ana sayfadaki her yazı kartının üst kısmında bir görsel bulunur. Önceli�
 
 - SVG olarak çiz, 1600x900. Örnekler: araclar/kapak-ornekleri/togg-kapak.svg ve ambalaj-kapak.svg. Aynı dili kullan:
   - Arka plan: lacivert gradyan (#0d3766 → #051c35), 40 px silik ızgara, kategori renginde yumuşak ışık halesi.
-  - Kategori renkleri: Sigorta #3fd0a0, Mobilite #a99ff0, Tedarik #f5b85c, Liderlik #f08aa8, Pazarlama #7cc0f5, Ekonomi #e3dd6a, Teknoloji #62d6e3.
+  - Kategori renkleri: Sigorta #3fd0a0, Otomotiv #a99ff0, Tedarik #f5b85c, Liderlik #f08aa8, Pazarlama #7cc0f5, Ekonomi #e3dd6a, Teknoloji #62d6e3.
   - Düz (flat) vektör nesneler, hafif gradyan ve gölge (feDropShadow), alt kısımda bir zemin/raf çizgisi.
   - Konuyu 1 ana nesne + 2-3 yardımcı öğeyle anlat (ör. araç + şarj ünitesi + "%?" etiketi + takvim).
 - Dil bağımsız olsun: kelime yazma; yalnızca rakam ve simge (%, ?, 31/12 gibi) kullan. Aynı görsel İngilizce sitede de kullanılır.

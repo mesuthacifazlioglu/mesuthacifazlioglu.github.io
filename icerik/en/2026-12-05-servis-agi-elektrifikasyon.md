@@ -1,6 +1,6 @@
 ---
 baslik: The market is shrinking, and the service network is changing shape
-kategori: Mobilite
+kategori: Otomotiv
 ozet: "Türkiye's car market shrank 16.9% in 11 months, yet one in every two cars sold is electrified. The question for service network planning is no longer \"how many vehicles?\" but \"which vehicles, with which capabilities?\""
 linkedin:
 rakam: "1 in 2"

@@ -1,6 +1,6 @@
 ---
 baslik: Pazar küçülüyor, servis ağı şekil değiştiriyor
-kategori: Mobilite
+kategori: Otomotiv
 ozet: Otomobil pazarı 11 ayda %16,9 daralırken satılan her iki otomobilden biri elektrifiye. Servis ağı planlamasının sorusu artık "kaç araç?" değil, "hangi araç, hangi yetkinlikle?"
 linkedin:
 rakam: "2'de 1"

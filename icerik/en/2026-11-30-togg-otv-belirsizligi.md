@@ -1,6 +1,6 @@
 ---
 baslik: Order a Togg today, and which tax will you pay on delivery?
-kategori: Mobilite
+kategori: Otomotiv
 ozet: "In Türkiye's EV market, imports are restricted, long-term financing benefits effectively apply to one brand, and demand exceeds supply. With deliveries falling around the new year, the final cost remains uncertain."
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/
 kapak: /resimler/togg-kapak.jpg

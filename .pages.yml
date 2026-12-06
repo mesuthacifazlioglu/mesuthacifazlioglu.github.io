@@ -21,7 +21,7 @@ content:
         type: select
         required: true
         options:
-          values: [Tedarik, Sigorta, Mobilite, Liderlik, Pazarlama, Ekonomi, Teknoloji]
+          values: [Tedarik, Sigorta, Otomotiv, Liderlik, Pazarlama, Ekonomi, Teknoloji]
       - name: ozet
         label: Özet (ana sayfadaki kartta görünür, 1-2 cümle)
         type: text
@@ -66,8 +66,8 @@ content:
           values:
             - value: Sigorta
               label: Insurance
-            - value: Mobilite
-              label: Mobility
+            - value: Otomotiv
+              label: Automotive
             - value: Tedarik
               label: Vendor Management
             - value: Liderlik

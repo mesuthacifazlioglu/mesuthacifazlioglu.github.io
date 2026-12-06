@@ -16,7 +16,7 @@ YAZI EKLEMENİN İKİ YOLU
 
     ---
     baslik: Yazının başlığı
-    kategori: Sigorta               (Sigorta, Mobilite, Tedarik, Liderlik, Pazarlama, Ekonomi, Teknoloji)
+    kategori: Sigorta               (Sigorta, Otomotiv, Tedarik, Liderlik, Pazarlama, Ekonomi, Teknoloji)
     ozet: Ana sayfadaki kartta görünecek 1-2 cümle.
     linkedin: https://www.linkedin.com/feed/update/urn:li:activity:.../   (boş bırakılabilir)
     kapak: /resimler/gorsel.jpg     (isteğe bağlı; kartta ve paylaşım önizlemesinde bu görsel kullanılır)
@@ -68,12 +68,12 @@ CF_ANALYTICS_TOKEN = "9f554fee25284f44ae4c21429319a567"  # Cloudflare Web Analyt
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CSS_V = ""
 
-ETIKET = {"Sigorta": "t-sigorta", "Mobilite": "t-mobilite", "Tedarik": "t-tedarik",
+ETIKET = {"Sigorta": "t-sigorta", "Otomotiv": "t-mobilite", "Tedarik": "t-tedarik",
           "Liderlik": "t-liderlik", "Pazarlama": "t-pazarlama", "Ekonomi": "t-ekonomi",
           "Teknoloji": "t-teknoloji"}
-RENK = {"Sigorta": "#3fd0a0", "Mobilite": "#a99ff0", "Tedarik": "#f5b85c", "Liderlik": "#f08aa8",
+RENK = {"Sigorta": "#3fd0a0", "Otomotiv": "#a99ff0", "Tedarik": "#f5b85c", "Liderlik": "#f08aa8",
         "Pazarlama": "#7cc0f5", "Ekonomi": "#e3dd6a", "Teknoloji": "#62d6e3"}
-KATEGORI_EN = {"Sigorta": "Insurance", "Mobilite": "Mobility", "Tedarik": "Vendor Management",
+KATEGORI_EN = {"Sigorta": "Insurance", "Otomotiv": "Automotive", "Tedarik": "Vendor Management",
                "Liderlik": "Leadership", "Pazarlama": "Marketing", "Ekonomi": "Economy",
                "Teknoloji": "Technology"}
 DIGER_DILLER = [("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("it", "Italiano"),
@@ -85,8 +85,8 @@ L = {
         "ana": "/", "yazi_kok": "/yazilar/", "cv": "/ozgecmis/", "hk": "/hakkimda/", "feed": "/feed.xml",
         "menu_yazilar": "Yazılar", "menu_cv": "Özgeçmiş", "menu_hakkimda": "Hakkımda", "dil_menu": "Dil",
         "diger_diller": "Diğer diller (Google Çeviri)", "tema": "Açık/koyu tema", "one_cikan": "Öne çıkan",
-        "eyebrow": "Tedarik Yönetimi · Otomotiv · Sigorta", "h1": "Sektörü verilerle okuyan kısa analizler",
-        "lead": "Tedarikçi ve hizmet ağı yönetimini, sigorta ve mobilite sahasından gerçek verilerle yorumluyorum.",
+        "eyebrow": "Tedarik Yönetimi · Otomotiv · Sigorta", "h1": "Rakamlar bize ne anlatıyor?",
+        "lead": "Tedarik yönetimi, otomotiv ve sigorta kesişiminde gördüklerimi, öğrendiklerimi ve çıkardığım dersleri burada topluyorum.",
         "son": "Son analizler", "tumu": "Tümü", "devam": "Devamını oku →", "dk": "dk okuma", "dk_kisa": "dk",
         "kaynak": "Kaynak", "tum_yazilar": "← Tüm yazılar", "paylas": "Paylaş:", "kopyala": "Linki kopyala",
         "kopyalandi": "Kopyalandı", "diger": "Diğer yazılar",
@@ -105,8 +105,8 @@ L = {
         "ana": "/en/", "yazi_kok": "/en/posts/", "cv": "/en/cv/", "hk": "/en/about/", "feed": "/en/feed.xml",
         "menu_yazilar": "Posts", "menu_cv": "CV", "menu_hakkimda": "About", "dil_menu": "Language",
         "diger_diller": "Other languages (Google Translate)", "tema": "Light/dark theme", "one_cikan": "Featured",
-        "eyebrow": "Vendor Management · Automotive · Insurance", "h1": "Short, data-driven takes on the industry",
-        "lead": "I analyse vendor and service network management through real data from the insurance and mobility field.",
+        "eyebrow": "Vendor Management · Automotive · Insurance", "h1": "What are the numbers telling us?",
+        "lead": "This is where I collect what I see, learn and take away at the intersection of vendor management, automotive and insurance.",
         "son": "Latest analyses", "tumu": "All", "devam": "Read more →", "dk": "min read", "dk_kisa": "min",
         "kaynak": "Source", "tum_yazilar": "← All posts", "paylas": "Share:", "kopyala": "Copy link",
         "kopyalandi": "Copied", "diger": "More posts",
@@ -131,7 +131,7 @@ GUNES_SVG = '<svg class="i-gunes" viewBox="0 0 24 24" aria-hidden="true" fill="n
 # Kategori ikonları (kart görselinde rakam yoksa kullanılır)
 IKON = {
     "Sigorta": '<path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-    "Mobilite": '<path d="M5 16.5h14M3.5 16.5v-4l2-5h13l2 5v4"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M5 12h14"/>',
+    "Otomotiv": '<path d="M5 16.5h14M3.5 16.5v-4l2-5h13l2 5v4"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M5 12h14"/>',
     "Tedarik": '<circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="19" cy="18" r="2.3"/><circle cx="12" cy="13" r="2.3"/><path d="M12 7.3v3.4M10.3 14.6l-3.6 2M13.7 14.6l3.6 2"/>',
     "Liderlik": '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
     "Pazarlama": '<path d="M3 10v4h3l7 4V6l-7 4z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/>',
@@ -218,6 +218,8 @@ def oku(yol, dil):
     meta = {k: ("" if v is None else v) for k, v in meta.items()}
     for k in ("baslik", "kategori", "ozet", "linkedin", "kapak", "rakam", "rakam_aciklama"):
         meta[k] = str(meta.get(k, "")).strip()
+    if meta["kategori"] in ("Mobilite", "Mobility"):  # eski kategori adı: Otomotiv'e çevrilir
+        meta["kategori"] = "Otomotiv"
     ad = os.path.basename(yol)[:-3]
     if not re.match(r"\d{4}-\d{2}-\d{2}-", ad):
         raise SystemExit(f"Dosya adı YYYY-AA-GG-... ile başlamalı: {yol}")
