@@ -64,6 +64,14 @@ def gonder(anahtar, y):
         return r.status
 
 
+def baglanti_kontrol(anahtar):
+    istek = urllib.request.Request("https://api.buttondown.com/v1/subscribers?page_size=1",
+                                   headers={"Authorization": f"Token {anahtar}"})
+    with urllib.request.urlopen(istek, timeout=30) as r:
+        veri = json.load(r)
+    print(f"Buttondown bağlantısı tamam. Abone sayısı: {veri.get('count', '?')}")
+
+
 def main():
     ayar = yaml.safe_load(open(os.path.join(ROOT, "veri", "bulten.yml"), encoding="utf-8")) or {}
     if ayar.get("aktif") is False:
@@ -84,6 +92,14 @@ def main():
     simdi = datetime.now(timezone.utc)
     yeni = [y for y in hepsi if y["url"] not in gonderilen and sinir <= y["tarih"] <= simdi + timedelta(hours=15)]
     eski = [y for y in hepsi if y["url"] not in gonderilen and y not in yeni and y["tarih"] < sinir]
+    if anahtar:
+        try:
+            baglanti_kontrol(anahtar)
+        except Exception as hata:
+            print(f"HATA: Buttondown API anahtarı çalışmıyor: {hata}", file=sys.stderr)
+            sys.exit(1)
+    if not yeni:
+        print("Gönderilecek yeni yazı yok.")
     for y in reversed(yeni):  # eskiden yeniye
         if kuru:
             print(f"[KURU] Gönderilecek: {y['baslik']}\n{govde(y)}\n")
