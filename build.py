@@ -494,7 +494,7 @@ def alt(dil):
     return bulten_kutusu(dil) + f"""<footer>
   <div class="wrap">
     <div>© {datetime.now().year} {YAZAR}</div>
-    <div class="footer-links">{'<a href="#abone">' + ('E-posta ile abone ol' if dil == 'tr' else 'Subscribe by email') + '</a>' if bulten_kutusu(dil) else ''}<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;{EPOSTA_KODLU}">{EPOSTA_KODLU}</a><a href="{t['feed']}">{t['rss']}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="footer-links"><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;{EPOSTA_KODLU}">{EPOSTA_KODLU}</a><a href="{t['feed']}">{t['rss']}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
 </footer>
 <script>
