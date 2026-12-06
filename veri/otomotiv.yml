@@ -1,0 +1,22 @@
+# Ana sayfadaki ODMD (Otomotiv Distribütörleri ve Mobilite Derneği) kartları. ODMD veriyi her ayın ilk günlerinde açıklar.
+kartlar:
+  - baslik: Kasım satışları
+    baslik_en: November sales
+    deger: "-%29,30"
+    deger_en: "-29.30%"
+    aciklama: 94.019 adet, yıllık
+    aciklama_en: 94,019 units, YoY
+  - baslik: Ocak–Kasım satışları
+    baslik_en: Jan–Nov sales
+    deger: "977.818"
+    deger_en: "977,818"
+    aciklama: adet, yıllık -%16,91
+    aciklama_en: units, YoY -16.91%
+  - baslik: Elektrifiye payı
+    baslik_en: Electrified share
+    deger: "%53,4"
+    deger_en: "53.4%"
+    aciklama: Otomobil, Ocak–Kasım
+    aciklama_en: Cars, Jan–Nov
+kaynak: Otomotiv Distribütörleri ve Mobilite Derneği (ODMD)
+kaynak_en: Automotive Distributors' and Mobility Association (ODMD)

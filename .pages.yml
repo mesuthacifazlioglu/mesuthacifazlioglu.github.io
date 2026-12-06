@@ -157,3 +157,38 @@ content:
           - name: donem_en
             label: Dönem İngilizce (ör. Nov 2026)
             type: string
+
+  - name: otomotiv
+    label: Otomotiv kartları (ODMD)
+    type: file
+    path: veri/otomotiv.yml
+    fields:
+      - name: kartlar
+        label: Kartlar
+        type: object
+        list: true
+        fields:
+          - name: baslik
+            label: Başlık
+            type: string
+          - name: baslik_en
+            label: Başlık (İngilizce)
+            type: string
+          - name: deger
+            label: Değer
+            type: string
+          - name: deger_en
+            label: Değer (İngilizce, örn. +27.83%)
+            type: string
+          - name: aciklama
+            label: Açıklama
+            type: string
+          - name: aciklama_en
+            label: Açıklama (İngilizce)
+            type: string
+      - name: kaynak
+        label: Kaynak
+        type: string
+      - name: kaynak_en
+        label: Kaynak (İngilizce)
+        type: string

@@ -640,8 +640,8 @@ def hakkimda_sayfasi(hk, dil, yazilar):
 
 # ---------------------------------------------------------------- Ana sayfa
 
-def rakamlar_html(dil):
-    yol = os.path.join(ROOT, "veri", "rakamlar.yml")
+def kart_grubu(dosya, dil, baslik_tr, baslik_en, link):
+    yol = os.path.join(ROOT, "veri", dosya)
     if not os.path.exists(yol):
         return ""
     veri = yaml.safe_load(open(yol, encoding="utf-8")) or {}
@@ -651,14 +651,30 @@ def rakamlar_html(dil):
         v = d.get(k + s) if s else None
         return e(v if v not in (None, "") else d.get(k, ""))
     kartlar = "".join(
-        f'      <div class="stat"><div class="k">{al(k, "baslik")}</div><div class="v">{al(k, "deger")}</div>'
-        f'<div class="s">{al(k, "aciklama")}</div></div>\n' for k in (veri.get("kartlar") or []))
+        f'<div class="stat"><div class="k">{al(k, "baslik")}</div><div class="v">{al(k, "deger")}</div>'
+        f'<div class="s">{al(k, "aciklama")}</div></div>' for k in (veri.get("kartlar") or []))
     if not kartlar:
         return ""
-    blok = f'    <div class="stats">\n{kartlar}    </div>\n'
-    if veri.get("kaynak"):
-        blok += f'    <div class="src">{L[dil]["kaynak"]}: {al(veri, "kaynak")}</div>\n'
-    return blok
+    n = len(veri.get("kartlar") or [])
+    kaynak = al(veri, "kaynak")
+    return (f'<div class="kgrup" style="--n:{n}"><a class="kg-bas" href="{link}" target="_blank" rel="noopener" title="{kaynak}">'
+            f'{baslik_tr if dil == "tr" else baslik_en} <span>↗</span></a><div class="stats">{kartlar}</div></div>')
+
+
+def rakamlar_html(dil):
+    tsb = kart_grubu("rakamlar.yml", dil, "Sigorta sektörü · TSB", "Insurance · TSB", "https://www.tsb.org.tr/tr/istatistik")
+    odmd = kart_grubu("otomotiv.yml", dil, "Otomotiv pazarı · ODMD", "Auto market · ODMD", "https://www.odmd.org.tr/")
+    if not (tsb or odmd):
+        return ""
+    kyol = os.path.join(ROOT, "veri", "kaynaklar.yml")
+    linkler = ""
+    if os.path.exists(kyol):
+        ks = yaml.safe_load(open(kyol, encoding="utf-8")) or []
+        linkler = "".join(
+            f'<a href="{e(k["url"])}" target="_blank" rel="noopener" title="{e(k.get("aciklama_en" if dil == "en" else "aciklama", ""))}"><b>{e(k["ad"])}</b> ↗</a>'
+            for k in ks)
+        linkler = (f'<div class="kaynaklar"><span class="kay-bas">{"Veri kaynakları" if dil == "tr" else "Data sources"}</span>{linkler}</div>')
+    return f'    <div class="kgruplar">{tsb}{odmd}</div>\n    {linkler}\n'
 
 
 PIYASA_API = "https://finans.truncgil.com/v4/today.json"
