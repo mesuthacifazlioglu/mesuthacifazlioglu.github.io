@@ -96,9 +96,9 @@ L = {
         "hakkinda2": "Bu sayfada tedarik yönetimini merkeze alarak otomotiv pazarındaki değişimleri ve sigorta verilerini kendi penceremden yorumladığım kısa notlar paylaşıyorum. Buradaki görüşler kişiseldir ve çalıştığım kurumu temsil etmez.",
         "chips": ["Tedarik Yönetimi", "Hizmet Ağı Optimizasyonu", "Performans Yönetişimi", "Otomotiv Pazarı", "Sigorta Operasyonları"],
         "li_baglan": "LinkedIn'de bağlantı kur →", "cv_gor": "Özgeçmişimi gör", "rss": "RSS ile takip et",
-        "site_baslik": f"{YAZAR} | Tedarikçi Yönetimi & Sigorta",
-        "site_aciklama": "Tedarikçi yönetimi, sigorta ve mobilite üzerine veri odaklı analizler ve notlar.",
-        "rss_aciklama": "Tedarikçi yönetimi, sigorta ve mobilite üzerine analizler", "sayi": "tr-TR",
+        "site_baslik": f"{YAZAR} | Tedarik, Otomotiv, Sigorta, Liderlik",
+        "site_aciklama": "Tedarik yönetimi, otomotiv, sigorta ve liderlik üzerine veriye dayalı analizler ve notlar.",
+        "rss_aciklama": "Tedarik yönetimi, otomotiv, sigorta ve liderlik üzerine analizler", "sayi": "tr-TR",
     },
     "en": {
         "aylar": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -116,9 +116,9 @@ L = {
         "hakkinda2": "Here I share short notes, with vendor management at the centre, interpreting shifts in the automotive market and insurance data from my own vantage point. Views are my own and do not represent my employer.",
         "chips": ["Vendor Management", "Service Network Optimization", "Performance Governance", "Automotive Market", "Insurance Operations"],
         "li_baglan": "Connect on LinkedIn →", "cv_gor": "View my CV", "rss": "RSS feed",
-        "site_baslik": f"{YAZAR} | Vendor Management & Insurance",
-        "site_aciklama": "Data-driven analyses and notes on vendor management, insurance and mobility.",
-        "rss_aciklama": "Analyses on vendor management, insurance and mobility", "sayi": "en-US",
+        "site_baslik": f"{YAZAR} | Vendor Management, Automotive, Insurance, Leadership",
+        "site_aciklama": "Data-driven analyses and notes on vendor management, automotive, insurance and leadership.",
+        "rss_aciklama": "Analyses on vendor management, automotive, insurance and leadership", "sayi": "en-US",
     },
 }
 
@@ -587,7 +587,7 @@ def cv_sayfasi(cv, dil, yazilar):
 """
     baslik = T(f"Özgeçmiş | {YAZAR}", f"CV | {YAZAR}")
     karsi = L["en" if tr else "tr"]["cv"]
-    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/og.png", dil, SITE + karsi, "profile")
+    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/og.png?v=2", dil, SITE + karsi, "profile")
             + ust(dil, t["cv"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
 
 
@@ -636,7 +636,7 @@ def hakkimda_sayfasi(hk, dil, yazilar):
 """
     baslik = T(f"Hakkımda | {YAZAR}", f"About | {YAZAR}")
     karsi = L["en" if tr else "tr"]["hk"]
-    return (bas(baslik, hk.get("giris" + s, "").strip(), SITE + t["hk"], f"{SITE}/assets/og.png", dil, SITE + karsi, "profile")
+    return (bas(baslik, hk.get("giris" + s, "").strip(), SITE + t["hk"], f"{SITE}/assets/og.png?v=2", dil, SITE + karsi, "profile")
             + ust(dil, t["hk"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
 
 
@@ -856,7 +856,7 @@ const kategoriler = [...new Map(yazilar.map(y => [y.kategori, y.kategori_ad])).e
 ciz();
 </script>
 """
-    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/og.png", dil, SITE + karsi, ek=ld_html)
+    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/og.png?v=2", dil, SITE + karsi, ek=ld_html)
              + ust(dil, t["ana"], karsi) + govde + alt(dil) + script + "</body>\n</html>\n")
     hedef = os.path.join(ROOT, t["ana"].strip("/"), "index.html") if dil == "en" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
