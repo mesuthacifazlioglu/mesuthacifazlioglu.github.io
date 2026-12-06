@@ -661,6 +661,62 @@ def rakamlar_html(dil):
     return blok
 
 
+PIYASA_API = "https://finans.truncgil.com/v4/today.json"
+
+
+def piyasa_html(dil):
+    """Ana sayfanın üstündeki piyasa şeridi (kurlar canlı, enflasyon veri/piyasa.yml)."""
+    yol = os.path.join(ROOT, "veri", "piyasa.yml")
+    veri = yaml.safe_load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
+    enf = (veri or {}).get("enflasyon") or {}
+    tr = dil == "tr"
+    anlik = {}
+    try:  # derleme anındaki değerler; sayfa açılınca JS canlı değerle günceller
+        import urllib.request
+        with urllib.request.urlopen(PIYASA_API, timeout=8) as r:
+            anlik = json.loads(r.read().decode("utf-8"))
+    except Exception:
+        anlik = {}
+
+    def sayi(v, ond):
+        if v in (None, ""):
+            return "—"
+        m = f"{float(v):,.{ond}f}"
+        return m.replace(",", "X").replace(".", ",").replace("X", ".") if tr else m
+
+    def degisim(c):
+        if c in (None, ""):
+            return '<span class="pd"></span>'
+        c = float(c)
+        yon = "up" if c > 0 else ("down" if c < 0 else "")
+        ok = "▲" if c > 0 else ("▼" if c < 0 else "•")
+        return f'<span class="pd {yon}">{ok} %{sayi(abs(c), 2)}</span>' if tr else f'<span class="pd {yon}">{ok} {sayi(abs(c), 2)}%</span>'
+    kalemler = [("USD", "DOLAR", "USD/TRY", 4), ("EUR", "EURO", "EUR/TRY", 4),
+                ("GRA", "GRAM ALTIN", "GOLD (g, TRY)", 2), ("XU100", "BIST 100", "BIST 100", 0)]
+    html = ""
+    for k, ad_tr, ad_en, ond in kalemler:
+        d = anlik.get(k) or {}
+        html += (f'<div class="pk" data-k="{k}" data-o="{ond}"><div class="pa">{ad_tr if tr else ad_en}</div>'
+                 f'<div class="pv"><b>{sayi(d.get("Selling"), ond)}</b>{degisim(d.get("Change"))}</div></div>')
+    if enf:
+        donem = enf.get("donem" if tr else "donem_en") or enf.get("donem", "")
+        for ad_tr, ad_en, kk in (("ENFLASYON (AYLIK)", "CPI (MoM)", "aylik"), ("ENFLASYON (YILLIK)", "CPI (YoY)", "yillik")):
+            v = str(enf.get(kk, ""))
+            deger = f"%{v}" if tr else v.replace(",", ".") + "%"
+            html += (f'<div class="pk enf"><div class="pa">{ad_tr if tr else ad_en}</div>'
+                     f'<div class="pv"><b>{e(deger)}</b><span class="pd not">{e(donem)} · {"TÜİK" if tr else "TurkStat"}</span></div></div>')
+    js = """<script>
+(function(){var tr=document.documentElement.lang==="tr";
+function f(v,o){return Number(v).toLocaleString(tr?"tr-TR":"en-US",{minimumFractionDigits:o,maximumFractionDigits:o})}
+function yaz(d){document.querySelectorAll(".pk[data-k]").forEach(function(el){var x=d[el.dataset.k];if(!x||x.Selling==null)return;var o=+el.dataset.o,c=+x.Change||0;
+el.querySelector("b").textContent=f(x.Selling,o);var p=el.querySelector(".pd");p.className="pd "+(c>0?"up":c<0?"down":"");
+p.textContent=(c>0?"▲ ":c<0?"▼ ":"• ")+(tr?"%"+f(Math.abs(c),2):f(Math.abs(c),2)+"%")})}
+function al(){fetch("%API%",{cache:"no-store"}).then(function(r){return r.json()}).then(yaz).catch(function(){})}
+al();setInterval(al,300000)})();
+</script>""".replace("%API%", PIYASA_API)
+    return f'<div class="piyasa" aria-label="{"Piyasa verileri" if tr else "Market data"}"><div class="wrap piyasa-ic">{html}</div></div>\n{js}\n'
+
+
 def ana_sayfa(yazilar, dil):
     t = L[dil]
     karsi = L["en" if dil == "tr" else "tr"]["ana"]
@@ -682,7 +738,7 @@ def ana_sayfa(yazilar, dil):
          "knowsAbout": list(t["chips"])}]}
     ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     govde = f"""<main>
-  <div class="wrap hero">
+{piyasa_html(dil)}  <div class="wrap hero">
     <div class="eyebrow">{t['eyebrow']}</div>
     <h1>{t['h1']}</h1>
     <p class="lead">{t['lead']}</p>

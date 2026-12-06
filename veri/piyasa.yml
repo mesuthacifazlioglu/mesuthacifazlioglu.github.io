@@ -1,0 +1,7 @@
+# Ana sayfadaki piyasa şeridi. Kurlar, altın ve BIST sayfa açılınca canlı çekilir (finans.truncgil.com).
+# Enflasyon TÜİK'in her ayın 3'ünde açıkladığı TÜFE verisidir; her ay güncellenir.
+enflasyon:
+  aylik: "1,11"
+  yillik: "30,08"
+  donem: Kasım 2026
+  donem_en: Nov 2026

@@ -135,3 +135,25 @@ content:
       - name: kaynak_en
         label: Kaynak (İngilizce)
         type: string
+
+  - name: piyasa
+    label: Piyasa şeridi (enflasyon)
+    type: file
+    path: veri/piyasa.yml
+    fields:
+      - name: enflasyon
+        label: Enflasyon (TÜİK TÜFE; her ayın 3'ünde açıklanır)
+        type: object
+        fields:
+          - name: aylik
+            label: Aylık değişim (ör. 1,11)
+            type: string
+          - name: yillik
+            label: Yıllık değişim (ör. 30,08)
+            type: string
+          - name: donem
+            label: Dönem (ör. Kasım 2026)
+            type: string
+          - name: donem_en
+            label: Dönem İngilizce (ör. Nov 2026)
+            type: string
