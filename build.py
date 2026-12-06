@@ -382,9 +382,10 @@ def bas(baslik, aciklama, url, gorsel, dil, karsi_url=None, tur="website", ek=""
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="{YAZAR}">
 <link rel="alternate" type="application/rss+xml" title="{YAZAR}" href="{L[dil]['feed']}">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="/assets/fonts.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 <script>try{{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
