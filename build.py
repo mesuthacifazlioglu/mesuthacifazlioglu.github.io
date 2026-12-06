@@ -88,7 +88,7 @@ L = {
         "ana": "/", "yazi_kok": "/yazilar/", "cv": "/ozgecmis/", "hk": "/hakkimda/", "feed": "/feed.xml",
         "menu_yazilar": "Yazılar", "menu_cv": "Özgeçmiş", "menu_hakkimda": "Hakkımda", "dil_menu": "Dil",
         "diger_diller": "Diğer diller (Google Çeviri)", "tema": "Açık/koyu tema", "one_cikan": "Öne çıkan",
-        "eyebrow": "Tedarik Yönetimi · Otomotiv · Sigorta · Liderlik", "h1": "Rakamlar bize ne anlatıyor?",
+        "eyebrow": "Tedarik Yönetimi · Otomotiv · Sigorta · Liderlik", "h1": "Sigorta ve otomotiv verilerini sahadan okuyorum",
         "lead": "Tedarik yönetimi, otomotiv ve sigorta kesişiminde gördüklerimi, öğrendiklerimi ve çıkardığım dersleri burada topluyorum.",
         "hero_lead": "Sigorta ve otomotiv verilerini, sahada tedarikçi ağı yöneten birinin gözüyle okuyorum.",
         "son": "Son analizler", "tumu": "Tümü", "devam": "Devamını oku →", "dk": "dk okuma", "dk_kisa": "dk",
@@ -109,7 +109,7 @@ L = {
         "ana": "/en/", "yazi_kok": "/en/posts/", "cv": "/en/cv/", "hk": "/en/about/", "feed": "/en/feed.xml",
         "menu_yazilar": "Posts", "menu_cv": "CV", "menu_hakkimda": "About", "dil_menu": "Language",
         "diger_diller": "Other languages (Google Translate)", "tema": "Light/dark theme", "one_cikan": "Featured",
-        "eyebrow": "Vendor Management · Automotive · Insurance · Leadership", "h1": "What are the numbers telling us?",
+        "eyebrow": "Vendor Management · Automotive · Insurance · Leadership", "h1": "Reading insurance and automotive data from the field",
         "lead": "This is where I collect what I see, learn and take away at the intersection of vendor management, automotive and insurance.",
         "hero_lead": "Reading insurance and automotive data through the eyes of someone who manages a vendor network in the field.",
         "son": "Latest analyses", "tumu": "All", "devam": "Read more →", "dk": "min read", "dk_kisa": "min",
@@ -828,7 +828,6 @@ def ana_sayfa(yazilar, dil):
   <div class="wrap hero">
     <div class="eyebrow">{t['eyebrow']}</div>
     <h1>{t['h1']}</h1>
-    <p class="lead">{t['hero_lead']}</p>
 {rakamlar_html(dil)}  </div>
 
   <section id="yazilar">
