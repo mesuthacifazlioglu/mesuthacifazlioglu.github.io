@@ -397,3 +397,4 @@ img.avatar{object-fit:cover;border:3px solid var(--accent);background:var(--bg2)
   .kaynaklar{margin-top:10px;gap:6px}.kaynaklar a{padding:3px 9px}
 }
 @media (max-width:640px){.pa{white-space:normal;line-height:1.25}}
+[data-tema="acik"] .about img.avatar{box-shadow:0 4px 14px rgba(11,37,69,.16)}
