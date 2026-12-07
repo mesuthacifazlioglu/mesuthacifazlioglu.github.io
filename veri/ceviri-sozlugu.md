@@ -22,5 +22,16 @@ Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılı
 | anlaşmalı kurum / anlaşmalı servis | contracted provider / network repairer |
 | Türkiye Sigorta Birliği (TSB) | Insurance Association of Türkiye (TSB) |
 | yıllık (değişim) | YoY |
+| sigorta eksperi / eksper | loss adjuster |
+| eksper atama | loss adjuster appointment |
+| ekspertiz | inspection (loss assessment) |
+| değer kaybı | diminished value |
+| ön rapor | preliminary report |
+| sigortalı | the insured |
+| sigorta ettiren | policyholder |
+| servis (onarım) | repairer |
+| SEDDK | SEDDK (Insurance and Private Pension Regulation and Supervision Agency) |
+| SBM (Sigorta Bilgi ve Gözetim Merkezi) | SBM (Insurance Information and Monitoring Center) |
+| EKSİST | EKSİST (central loss adjuster appointment system) |
 
 Not: İlk geçtiği yerde kısaltma açık yazılır, ör. "gross written premiums (GWP)".
