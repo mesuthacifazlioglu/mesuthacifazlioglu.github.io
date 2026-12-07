@@ -1,12 +1,13 @@
 ---
 baslik: "Eksper atamasında yeni süreler: Regülatör hasar sürecine SLA yazdı"
 kategori: Sigorta
-ozet: "SEDDK'nın 1 Aralık'ta yürürlüğe giren genelgesiyle eksper atama, ekspertiz ve değer kaybı tespitine net süreler geldi. Hasar sürecine SLA mantığı yerleşiyor."
-linkedin:
-rakam: "1 iş günü"
-rakam_aciklama: "Belgeler tamamlanınca eksper atama talebi için süre"
+ozet: >-
+  SEDDK'nın 1 Aralık'ta yürürlüğe giren genelgesiyle eksper atama, ekspertiz ve
+  değer kaybı tespitine net süreler geldi. Hasar sürecine SLA mantığı
+  yerleşiyor.
+rakam: 1 iş günü
+rakam_aciklama: Belgeler tamamlanınca eksper atama talebi için süre
 ---
-
 Bir hasar dosyasında müşterinin en çok sorduğu soru **"Ne zaman?"** sorusudur. Eksper ne zaman gelecek, araç ne zaman incelenecek, değer kaybı ne zaman belli olacak? 1 Aralık 2026 itibarıyla **eksper atama sürelerinin** cevabı artık şirketlerin ya da eksperlerin iç planlamasına bırakılmış değil. SEDDK, Sigorta Eksperleri Atama Yönetmeliğinin uygulanmasına ilişkin genelgede yaptığı değişiklikle **eksper atama, ekspertiz ve değer kaybı tespiti için net süreler** tanımladı. Tedarikçi ağı yöneten biri olarak baktığımda gördüğüm şey şu: **regülatör, hasar sürecine bir SLA (hizmet seviyesi taahhüdü) yazdı.**
 
 ## Yeni süreler neler?
@@ -48,5 +49,3 @@ Bir zincirin tek halkası hızlandığında darboğaz ortadan kalkmaz, **bir son
 İkinci çıkarım şu: Süreye odaklanan her sistemin kaliteyi koruyan bir karşı göstergeye ihtiyacı var. İtiraz oranı, rapor revizyonu, tekrar onarım gibi. **Hızlı ama yanlış bir rapor, sonunda süreci daha da uzatır.** Hız ve doğruluk birlikte ölçülmediğinde, iyi niyetle konan süre hedefleri istenmeyen davranışları teşvik edebilir.
 
 Genel tablo bence olumlu: belirsizliği azaltan, ölçülebilir ve kapasiteyi gözeten bir düzenleme. Asıl sınav önümüzdeki aylarda, süreler sahada nasıl işleyecek ve darboğaz nereye kayacak.
-
-**Sizce hasar sürecinde asıl darboğaz nerede: eksper ataması mı, yoksa parça ve servis kapasitesi mi?**
