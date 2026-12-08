@@ -33,5 +33,9 @@ Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılı
 | SEDDK | SEDDK (Insurance and Private Pension Regulation and Supervision Agency) |
 | SBM (Sigorta Bilgi ve Gözetim Merkezi) | SBM (Insurance Information and Monitoring Center) |
 | EKSİST | EKSİST (central loss adjuster appointment system) |
+| hasar yönetimi | claims management |
+| kaporta ustası | body shop technician |
+| boya kabini | paint booth |
+| tedarikçi ağı | supplier network |
 
 Not: İlk geçtiği yerde kısaltma açık yazılır, ör. "gross written premiums (GWP)".
