@@ -37,5 +37,9 @@ Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılı
 | kaporta ustası | body shop technician |
 | boya kabini | paint booth |
 | tedarikçi ağı | supplier network |
+| bireysel katkı / bireysel katkıcı | individual contributor (IC) work / individual contributor (IC) |
+| parça tedarikçisi | parts supplier |
+| iş ortağı | business partner |
+| sorumluluğu üstlenmek | taking ownership |
 
 Not: İlk geçtiği yerde kısaltma açık yazılır, ör. "gross written premiums (GWP)".
