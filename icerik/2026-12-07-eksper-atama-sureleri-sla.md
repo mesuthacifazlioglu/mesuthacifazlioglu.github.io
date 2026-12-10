@@ -10,6 +10,8 @@ rakam_aciklama: Belgeler tamamlanınca eksper atama talebi için süre
 ---
 Bir hasar dosyasında müşterinin en çok sorduğu soru **"Ne zaman?"** sorusudur. Eksper ne zaman gelecek, araç ne zaman incelenecek, değer kaybı ne zaman belli olacak? 1 Aralık 2026 itibarıyla **eksper atama sürelerinin** cevabı artık şirketlerin ya da eksperlerin iç planlamasına bırakılmış değil. SEDDK, Sigorta Eksperleri Atama Yönetmeliğinin uygulanmasına ilişkin genelgede yaptığı değişiklikle **eksper atama, ekspertiz ve değer kaybı tespiti için net süreler** tanımladı. Tedarikçi ağı yöneten biri olarak baktığımda gördüğüm şey şu: **regülatör, hasar sürecine bir SLA (hizmet seviyesi taahhüdü) yazdı.**
 
+![Hasar dosyasında tek soru: Ne zaman?](/resimler/eksper-atama-sureleri-sla-linkedin.jpg)
+
 ## Yeni süreler neler?
 
 Basına yansıyan haliyle ([Memurlar.net / Anadolu Ajansı](https://www.memurlar.net/haber/1185837/seddk-dan-yeni-duzenleme-deger-kaybi-tespitleri-10-gunde-bitecek.html), [Ekonomi Gazetesi](https://www.ekonomigazetesi.com/sektor-haberleri/sigorta-eksperlerinin-atama-ve-raporlama-surelerine-duzenleme-93570)) genelgenin öne çıkan maddeleri şöyle:
