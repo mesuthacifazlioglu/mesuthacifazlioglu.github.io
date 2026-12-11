@@ -41,5 +41,13 @@ Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılı
 | parça tedarikçisi | parts supplier |
 | iş ortağı | business partner |
 | sorumluluğu üstlenmek | taking ownership |
+| iç pazar | domestic market |
+| binek otomobil | passenger car |
+| hafif ticari araç | light commercial vehicle (LCV) |
+| tedarik sanayi (otomotiv) | automotive supplier industry |
+| OİB (Uludağ Otomotiv Endüstrisi İhracatçıları Birliği) | OİB (Uludağ Automotive Industry Exporters' Association) |
+| Sanayiyi Hızlandırma Yasası (AB) | Industrial Accelerator Act |
+| kamu alımları | public procurement |
+| Avrupa içeriği | European content |
 
 Not: İlk geçtiği yerde kısaltma açık yazılır, ör. "gross written premiums (GWP)".
