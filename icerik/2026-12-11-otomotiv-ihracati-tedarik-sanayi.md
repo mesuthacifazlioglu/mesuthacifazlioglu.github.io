@@ -1,0 +1,27 @@
+---
+baslik: Kasımda iç pazarda otomobil ve hafif ticari araç satışları %29,3 düştü
+kategori: Otomotiv
+ozet: "İç pazar %29,3 daralırken otomotiv yine 1 numaralı ihracatçı oldu. İhracatın en büyük kalemi tedarik sanayi ve Made in Europe bu denklemi değiştiriyor."
+linkedin:
+rakam: "%38,5"
+rakam_aciklama: 11 ayda otomotiv ihracatında tedarik sanayinin payı
+sira: 2
+---
+
+Kasımda iç pazarda otomobil ve hafif ticari araç satışları %29,3 düştü. **Otomotiv ise yine Türkiye'nin 1 numaralı ihracatçı sektörü oldu.** Asıl dikkat çeken, ihracatın en büyük kalemi.
+
+![Türk parçası Made in Europe dışında kalırsa?](/resimler/otomotiv-ihracati-tedarik-sanayi-linkedin.jpg)
+
+OİB'in kasım verilerine göre:
+
+- Sektör **3,42 milyar dolar** ihracat yaptı. Bu rakam geçen yılın aynı ayına göre %8,8 düşük, ama sektör ilk sırayı korudu.
+- **Tedarik sanayi 1,30 milyar dolarla** en büyük ürün grubu oldu. Binek otomobil ihracatı 958 milyon dolar.
+- İlk 11 ayda gerçekleşen 38,59 milyar dolarlık ihracatın **%38,5'i tedarik sanayinden** geldi. Kasımda ihracatın %73,2'si AB ülkelerine yapıldı.
+
+Bu rakamların sahada önemli bir karşılığı var: Türkiye'de üretilen otomotiv parçasının geleceği büyük ölçüde Avrupa talebine, euro/TL dengesine ve Avrupa'nın şekillendireceği yeni ticaret politikalarına bağlı. Gündemdeki Made in Europe tartışması tam bu noktada önem kazanıyor.
+
+AB'nin Sanayiyi Hızlandırma Yasası, kamu alımlarında ve teşviklerde Avrupa'da üretilen araç ve bileşenlere öncelik verilmesini öngörüyor. 7-8 Aralık'ta Avrupa Parlamentosu müzakerecileri arasında oluşan geçici uzlaşmada Türkiye'nin kapsam dışında bırakılması öngörülüyor. Konsey ise henüz ortak tutum belirlemedi, yani süreç nihai değil. Haberlere göre Japonya ve Güney Kore'de üretilen parçalar Avrupa içeriği hesabına dahil edilebilecek.
+
+Mesele yalnızca Türkiye'nin Avrupa'ya ne kadar ihracat yaptığı değil. Avrupalı üreticilerin Türkiye'den parça almaya devam etme motivasyonu, yeni yatırımların hangi ülkelerde konumlanacağı ve mevcut tedarik zincirlerinin nasıl şekilleneceği de bu sürecin parçası. **Türk otomotiv tedarik sanayisinin denklemi artık sadece kur ve maliyet yönetiminden ibaret değil.**
+
+Sizce Made in Europe düzenlemesinde Türkiye'nin kapsam dışında kalması, Avrupa otomotiv tedarik zincirindeki mevcut konumunu uzun vadede nasıl etkiler?
