@@ -7,10 +7,9 @@ ozet: >-
   yerleşiyor.
 rakam: 1 iş günü
 rakam_aciklama: Belgeler tamamlanınca eksper atama talebi için süre
+kapak: /resimler/eksper-atama-sureleri-sla-kapak.jpg
 ---
 Bir hasar dosyasında müşterinin en çok sorduğu soru **"Ne zaman?"** sorusudur. Eksper ne zaman gelecek, araç ne zaman incelenecek, değer kaybı ne zaman belli olacak? 1 Aralık 2026 itibarıyla **eksper atama sürelerinin** cevabı artık şirketlerin ya da eksperlerin iç planlamasına bırakılmış değil. SEDDK, Sigorta Eksperleri Atama Yönetmeliğinin uygulanmasına ilişkin genelgede yaptığı değişiklikle **eksper atama, ekspertiz ve değer kaybı tespiti için net süreler** tanımladı. Tedarikçi ağı yöneten biri olarak baktığımda gördüğüm şey şu: **regülatör, hasar sürecine bir SLA (hizmet seviyesi taahhüdü) yazdı.**
-
-![Hasar dosyasında tek soru: Ne zaman?](/resimler/eksper-atama-sureleri-sla-linkedin.jpg)
 
 ## Yeni süreler neler?
 

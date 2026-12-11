@@ -5,6 +5,7 @@ ozet: Buffett turned a struggling textile company into a trillion-dollar conglom
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/
 rakam: "$1 trillion"
 rakam_aciklama: Value of the holding built over sixty years
+kapak: /resimler/warren-buffett-halef-planlamasi-kapak-en.jpg
 ---
 
 He bought his first stock at 11. He passed away at 96, leaving behind a company built to keep running without him.

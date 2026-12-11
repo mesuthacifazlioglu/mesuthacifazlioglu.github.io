@@ -5,6 +5,7 @@ ozet: According to Randstad's HR Trends 2026, 69% of companies see labour costs 
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/
 rakam: "69%"
 rakam_aciklama: of companies see labour cost as their biggest threat
+kapak: /resimler/isgucu-maliyeti-tedarikci-masasi-kapak-en.jpg
 ---
 
 69% of companies see labour costs as their biggest threat. **So how many of your suppliers think the same?**

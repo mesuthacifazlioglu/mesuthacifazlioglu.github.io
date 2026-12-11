@@ -5,6 +5,7 @@ ozet: Buffett, zor durumdaki bir tekstil şirketini altmış yılda 1 trilyon do
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534527014100328449/
 rakam: "1 trilyon $"
 rakam_aciklama: Altmış yılda kurulan holdingin değeri
+kapak: /resimler/warren-buffett-halef-planlamasi-kapak.jpg
 ---
 
 11 yaşında ilk hissesini aldı. 96 yaşında, yokluğunda da işleyecek bir şirket bırakarak aramızdan ayrıldı.

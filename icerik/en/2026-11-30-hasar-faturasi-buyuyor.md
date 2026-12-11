@@ -6,6 +6,7 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75330481106552012
 sira: 2
 rakam: "+43.8%"
 rakam_aciklama: Motor TPL and casco claims paid, H1
+kapak: /resimler/hasar-faturasi-buyuyor-kapak-en.jpg
 ---
 
 New car sales in Türkiye have been falling for 9 months. **The claims bill, however, is growing faster than ever.**

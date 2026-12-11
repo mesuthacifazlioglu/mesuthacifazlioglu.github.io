@@ -6,6 +6,7 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75342479388485140
 sira: 2
 rakam: "-%29,3"
 rakam_aciklama: Kasımda otomobil pazarı, yıllık
+kapak: /resimler/kiyas-noktasi-hikayeyi-degistirir-kapak.jpg
 ---
 
 Aynı hafta, iki veri, tek ders: **Neyle kıyasladığınız, hikâyeyi değiştiriyor.**

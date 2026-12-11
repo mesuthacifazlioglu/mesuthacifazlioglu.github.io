@@ -18,6 +18,13 @@ Spec (YAML) alanları:
   sonuc:    (rakamlar/maddeler, isteğe bağlı) kartların altındaki italik vurgu cümlesi
   kaynak:   sağ alttaki kaynak notu (isteğe bağlı; satır kırmak için \\n)
 Kapak şablonunda altta büyük fotoğraf, diğerlerinde küçük fotoğraf + imza + kaynak bulunur.
+
+SİTE KAPAĞI (Mesut, 11 Aralık 2026): sitede LinkedIn görseli yazının içine konmaz; aynı spec'ten
+fotoğrafsız, imzasız, yatay bir kapak üretilir ve yazının ön bilgisine kapak: olarak yazılır.
+  python3 araclar/gorsel.py --site spec.yml resimler/<slug>-kapak.jpg
+Yalnızca ust, baslik ve alt kullanılır (her şablonun spec'i çalışır). 1600x900; metin, ana sayfadaki
+21:9 öne çıkan kartta da kesilmeyecek şekilde dikey ortalanır. İngilizce kapak için spec'e "dil": "en" ekle.
+Spec'ler araclar/kapak-spec/<slug>.yml (Türkçe) ve <slug>.en.yml (İngilizce) olarak saklanır.
 """
 import os, re, sys
 import yaml
@@ -248,7 +255,37 @@ def uret(spec, cikti):
     im.save(cikti, optimize=True)
 
 
+def site_kapak(spec, cikti):
+    SW, SH, SM = 1600, 900, 130
+    gen = SW - 2 * SM
+    buyut = (lambda t: t.upper()) if spec.get("dil") == "en" else tr_upper
+
+    def ciz(d, y0):
+        y = y0
+        if spec.get("ust"):
+            d.line((SM, y + 15, SM + 64, y + 15), fill=TURUNCU, width=4)
+            aralikli(d, (SM + 86, y), buyut(str(spec["ust"])), F("sans-b", 24), BEYAZ, 3.8)
+            y += 84
+        y = zengin_yaz(d, SM, y, spec.get("baslik", ""), "serif", 116, 70, gen, 3, ara=1.08)
+        if spec.get("alt"):
+            y += 40
+            y = satirlar_yaz(d, SM, y, " ".join(str(spec["alt"]).split()), F("serif-i", 44), BEYAZ, gen * 0.8, 1.28)
+        return y
+
+    olcu = Image.new("RGB", (SW, SH * 2), BG)
+    yukseklik = ciz(ImageDraw.Draw(olcu), 0)
+    im = Image.new("RGB", (SW, SH), BG)
+    ciz(ImageDraw.Draw(im), max(60, (SH - yukseklik) // 2 + 8))
+    if cikti.lower().endswith((".jpg", ".jpeg")):
+        im.save(cikti, quality=90, optimize=True)
+    else:
+        im.save(cikti, optimize=True)
+
+
 if __name__ == "__main__":
-    spec = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))
-    uret(spec, sys.argv[2])
-    print(sys.argv[2])
+    args = sys.argv[1:]
+    site = "--site" in args
+    args = [a for a in args if a != "--site"]
+    spec = yaml.safe_load(open(args[0], encoding="utf-8"))
+    (site_kapak if site else uret)(spec, args[1])
+    print(args[1])

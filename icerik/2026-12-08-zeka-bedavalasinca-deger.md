@@ -8,8 +8,6 @@ kapak: /resimler/zeka-bedavalasinca-deger-kapak.jpg
 
 Yapay zekâ bugün bir analizi saniyeler içinde yapıyor, bir raporu dakikalar içinde yazıyor, bir hasar fotoğrafını anında yorumluyor. Yani "bilmek" ve "hesaplamak" hızla ucuzluyor. Ben ise her gün sahada çok net bir şey görüyorum: Zekâ ucuzluyor, ama kaporta ustası ucuzlamıyor.
 
-![Zekâ bedavalaşınca değer nereye kayacak?](/resimler/zeka-bedavalasinca-deger-linkedin.jpg)
-
 Sigortacılıkta hasar yönetiminin ve anlaşmalı kurum ağlarının geleceğine bu gözle baktığımda, yapay zekâ çağında değerin dört alanda yoğunlaşacağını düşünüyorum:
 
 - Veri: Model herkesin elinde olacak. Ama yıllar boyunca biriken hasar, onarım süresi, parça ve işçilik verisi kimsede yok. Rekabet avantajı algoritmada değil, onu besleyen veride olacak.

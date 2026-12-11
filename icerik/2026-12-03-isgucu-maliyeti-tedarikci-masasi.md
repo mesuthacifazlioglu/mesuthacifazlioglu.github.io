@@ -5,6 +5,7 @@ ozet: Randstad HR Trends 2026'ya göre şirketlerin %69'u işgücü maliyetini e
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7534136554424856576/
 rakam: "%69"
 rakam_aciklama: İşgücü maliyetini en büyük tehdit gören şirketler
+kapak: /resimler/isgucu-maliyeti-tedarikci-masasi-kapak.jpg
 ---
 
 Şirketlerin %69'u işgücü maliyetini en büyük tehdit olarak görüyor. **Peki tedarikçilerinizin kaçı aynı şeyi düşünüyor?**

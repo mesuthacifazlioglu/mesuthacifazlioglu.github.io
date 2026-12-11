@@ -6,6 +6,7 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75342479388485140
 sira: 2
 rakam: "-29.3%"
 rakam_aciklama: Car market in November, year on year
+kapak: /resimler/kiyas-noktasi-hikayeyi-degistirir-kapak-en.jpg
 ---
 
 Same week, two data points, one lesson: **what you compare against changes the story.**

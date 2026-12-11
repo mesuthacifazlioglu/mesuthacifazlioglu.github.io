@@ -6,6 +6,7 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75330481106552012
 sira: 2
 rakam: "+%43,8"
 rakam_aciklama: Trafik ve kaskoda ödenen tazminat, ilk 6 ay
+kapak: /resimler/hasar-faturasi-buyuyor-kapak.jpg
 ---
 
 Yeni araç satışları 9 aydır düşüyor. **Hasar faturası ise hiç olmadığı kadar hızlı büyüyor.**

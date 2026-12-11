@@ -6,11 +6,10 @@ linkedin:
 rakam: "%43"
 rakam_aciklama: Yapay zekâyı fazla kullanıyor görünme baskısı
 sira: 1
+kapak: /resimler/lider-ekip-algi-farki-kapak.jpg
 ---
 
 DHR Global'in 3 Aralık'ta yayımladığı araştırma, 7 ülkede 1.506 bilgi çalışanına bunu sordu. Cevap düşündürücü: Kazanılan zaman çoğu zaman kapasiteye değil, **yeni işe** dönüşüyor.
-
-![Yapay zekâ zaman kazandırdı. O zaman nereye gitti?](/resimler/lider-ekip-algi-farki-linkedin.jpg)
 
 - Çalışanların **%56**'sı yapay zekânın işine olumlu katkı sağladığını söylüyor.
 - Yöneticilerin **%43**'ü, yapay zekâyı gerektiğinden fazla kullanıyormuş gibi görünme baskısı hissediyor. Rapor buna "AI tiyatrosu" diyor.

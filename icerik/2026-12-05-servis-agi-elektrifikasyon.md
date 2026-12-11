@@ -5,6 +5,7 @@ ozet: Otomobil pazarı 11 ayda %16,9 daralırken satılan her iki otomobilden bi
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7535640551241539585/
 rakam: "2'de 1"
 rakam_aciklama: Satılan her iki yeni otomobilden biri elektrifiye
+kapak: /resimler/servis-agi-elektrifikasyon-kapak.jpg
 ---
 
 Otomotiv pazarı küçülüyor ama servis ağlarının işi kolaylaşmıyor. **Aksine, şekil değiştiriyor.** Satılan araç sayısı düşerken satılan araçların ne olduğu hızla değişiyor. Bu da servis ağı planlamasının temel sorusunu değiştiriyor.

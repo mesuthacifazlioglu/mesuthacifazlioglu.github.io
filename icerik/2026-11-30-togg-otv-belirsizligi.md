@@ -3,7 +3,7 @@ baslik: Bugün Togg sipariş etsen, hangi vergiyle teslim alırsın?
 kategori: Otomotiv
 ozet: Elektrikli araçta ithalat kısıtlı, uzun vadeli kredi avantajı fiilen tek markada ve talep arzı aşıyor. Teslimatın yılbaşına denk gelmesi nihai maliyeti belirsiz kılıyor.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/
-kapak: /resimler/togg-kapak.jpg
+kapak: /resimler/togg-otv-belirsizligi-kapak.jpg
 ---
 
 **Bugün Togg sipariş etsen, hangi vergiyle teslim alacağını bilmiyorsun.**

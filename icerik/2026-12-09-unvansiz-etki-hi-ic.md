@@ -8,8 +8,6 @@ kapak: /resimler/unvansiz-etki-hi-ic-kapak.jpg
 
 Lenny's Podcast'te Elena Verna'nın anlattığı bir kariyer tercihi beni düşündürdü. Yüzlerce kişilik bir ekibi yönetmeyi bırakıp yeniden bireysel katkıya dönmüş ve bunu kariyerinin en iyi hamlesi olarak tanımlıyor. Yaptığı küçük bir ankette 51 yöneticiden 42'si de aynı yola dönmek istediğini söylemiş. Ona göre yapay zekâ işi üretmeyi koordine etmekten ucuz hale getirdikçe etki, bağlı çalışan sayısıyla ölçülemez hale geliyor.
 
-![Ekibin yoksa, etkin de yok mu?](/resimler/unvansiz-etki-hi-ic-linkedin.jpg)
-
 Sahadan baktığımda bu yeni bir şey değil. Tedarikçi ağında sahadaki servis, parça tedarikçisi ya da iş ortağı size bağlı değildir ama kararların sonucunu birlikte yaşarsınız. Orada liderliği belirleyen şey unvan değil:
 
 - Bilgiyi paylaşmak: Herkes aynı KPI tablosuna bakıyorsa tartışma kişilerden veriye kayar.
