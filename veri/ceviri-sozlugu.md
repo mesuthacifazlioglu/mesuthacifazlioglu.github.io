@@ -49,5 +49,13 @@ Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılı
 | Sanayiyi Hızlandırma Yasası (AB) | Industrial Accelerator Act |
 | kamu alımları | public procurement |
 | Avrupa içeriği | European content |
+| ağ yönetimi | network management |
+| ağ standardı | network standard |
+| franchise işletmeci | franchise operator |
+| tedarikçi karnesi | supplier scorecard |
+| pert araç tazminatı | total-loss vehicle compensation |
+| Resmî Gazete | Official Gazette |
+| müşteri deneyimi | customer experience |
+| MDYD (Müşteri Deneyimi Yönetimi Derneği) | MDYD (Customer Experience Management Association) |
 
 Not: İlk geçtiği yerde kısaltma açık yazılır, ör. "gross written premiums (GWP)".
