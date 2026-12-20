@@ -6,6 +6,7 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75356405512415395
 rakam: "1 in 2"
 rakam_aciklama: new cars sold is electrified
 kapak: /resimler/servis-agi-elektrifikasyon-kapak-en.jpg
+konular: [servis-agi]
 ---
 
 The automotive market is shrinking, but the job of service networks is not getting any easier. **On the contrary, it is changing shape.** While the number of vehicles sold is falling, what those vehicles are is changing fast. And that changes the core question of service network planning.

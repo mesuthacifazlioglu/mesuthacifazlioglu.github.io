@@ -7,6 +7,7 @@ rakam: "43%"
 rakam_aciklama: "Feel pressure to appear to overuse AI"
 sira: 1
 kapak: /resimler/lider-ekip-algi-farki-kapak-en.jpg
+konular: [teknoloji]
 ---
 
 A study published by DHR Global on 3 December put exactly this question to 1,506 knowledge workers across 7 countries. The answer is thought-provoking: the time saved often turns not into capacity, but into **new work**.

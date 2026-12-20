@@ -8,6 +8,7 @@ ozet: >-
 rakam: "1 business day"
 rakam_aciklama: to request a loss adjuster once all documents are complete
 kapak: /resimler/eksper-atama-sureleri-sla-kapak-en.jpg
+konular: [servis-agi]
 ---
 In any claim file, the question customers ask most is **"When?"** When will the loss adjuster come, when will the vehicle be inspected, when will the diminished value be known? As of 1 December 2026, the answer on **loss adjuster appointment times** is no longer left to the internal planning of insurers or adjusters. SEDDK (Insurance and Private Pension Regulation and Supervision Agency) amended its circular on the implementation of the Regulation on the Appointment of Insurance Loss Adjusters and defined **clear deadlines for adjuster appointment, inspection and diminished value assessment**. Looking at it as someone who manages a vendor network, what I see is this: **the regulator has written an SLA (service level agreement) for the claims process.**
 

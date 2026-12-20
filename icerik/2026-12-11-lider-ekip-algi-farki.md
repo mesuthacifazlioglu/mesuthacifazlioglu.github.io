@@ -7,6 +7,7 @@ rakam: "%43"
 rakam_aciklama: Yapay zekâyı fazla kullanıyor görünme baskısı
 sira: 1
 kapak: /resimler/lider-ekip-algi-farki-kapak.jpg
+konular: [teknoloji]
 ---
 
 DHR Global'in 3 Aralık'ta yayımladığı araştırma, 7 ülkede 1.506 bilgi çalışanına bunu sordu. Cevap düşündürücü: Kazanılan zaman çoğu zaman kapasiteye değil, **yeni işe** dönüşüyor.

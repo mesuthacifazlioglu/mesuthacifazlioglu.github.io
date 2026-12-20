@@ -6,6 +6,7 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75356405512415395
 rakam: "2'de 1"
 rakam_aciklama: Satılan her iki yeni otomobilden biri elektrifiye
 kapak: /resimler/servis-agi-elektrifikasyon-kapak.jpg
+konular: [servis-agi]
 ---
 
 Otomotiv pazarı küçülüyor ama servis ağlarının işi kolaylaşmıyor. **Aksine, şekil değiştiriyor.** Satılan araç sayısı düşerken satılan araçların ne olduğu hızla değişiyor. Bu da servis ağı planlamasının temel sorusunu değiştiriyor.

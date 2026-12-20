@@ -23,6 +23,7 @@ YAZI EKLEMENİN İKİ YOLU
     rakam: "+%43,8"                 (isteğe bağlı; kartın görselinde büyük puntoyla görünen anahtar rakam)
     rakam_aciklama: Kısa açıklama   (isteğe bağlı; rakamın altındaki tek satırlık açıklama)
     sira: 1                         (isteğe bağlı: aynı gün birden fazla yazı varsa büyük sayı üstte)
+    konular: [servis-agi]           (isteğe bağlı: kategori dışında görüneceği konu sayfaları; KONULAR listesine bak)
     ---
 
     İngilizce çevirisi icerik/en/ klasörüne AYNI DOSYA ADIYLA konur (kategori Türkçe anahtar olarak
@@ -228,6 +229,8 @@ def oku(yol, dil):
     ad = os.path.basename(yol)[:-3]
     if not re.match(r"\d{4}-\d{2}-\d{2}-", ad):
         raise SystemExit(f"Dosya adı YYYY-AA-GG-... ile başlamalı: {yol}")
+    kon = meta.get("konular") or []
+    meta["konular"] = [str(k).strip() for k in (kon if isinstance(kon, list) else str(kon).split(",")) if str(k).strip()]
     meta["dosya"] = ad
     meta["dil"] = dil
     meta["tarih"] = ad[:10]
@@ -300,28 +303,26 @@ def kapak_uret(y):
     """1200x627 otomatik kapak görseli (LinkedIn / sosyal medya önizlemesi)."""
     dil = y["dil"]
     W, H = 1200, 627
-    im = Image.new("RGB", (W, H), "#06223f")
+    im = Image.new("RGB", (W, H), "#12244A")
     d = ImageDraw.Draw(im)
-    renk = RENK.get(y["kategori"], "#3fd0a0")
-    d.ellipse([W - 330, -170, W + 170, 330], fill="#0a3260")
-    d.ellipse([W - 220, H - 160, W + 120, H + 180], fill="#0a3260")
-    d.rectangle([0, 0, W, 12], fill=renk)
+    renk = "#F2A541"
+    d.rectangle([0, 0, W, 10], fill=renk)
     kat = kategori_adi(y["kategori"], dil)
     kat = kat.replace("i", "İ").upper() if dil == "tr" else kat.upper()
     fk = font("Inter-SemiBold.otf", 24)
     kw = d.textlength(kat, font=fk)
-    d.rounded_rectangle([72, 70, 72 + kw + 36, 114], radius=10, fill=renk)
-    d.text((90, 78), kat, font=fk, fill="#06223f")
+    d.rectangle([72, 84, 86, 98], fill=renk)
+    d.text((98, 76), kat, font=fk, fill="#F2A541")
     boyut = 66
     while True:
-        fb = font("Inter-Bold.otf", boyut)
+        fb = font("DMSerifDisplay-Regular.ttf", boyut)
         satirlar = satirlara_bol(d, y["baslik"], fb, W - 170)
         if len(satirlar) <= 3 or boyut <= 44:
             break
         boyut -= 4
     yy = 150
     for s in satirlar[:4]:
-        d.text((72, yy), s, font=fb, fill="#e8f1fb")
+        d.text((72, yy), s, font=fb, fill="#EEF1F6")
         yy += int(boyut * 1.2)
     if len(satirlar) <= 2:
         fo = font("Inter-Regular.otf", 28)
@@ -331,7 +332,7 @@ def kapak_uret(y):
             oz[-1] = oz[-1].rstrip(".,;: ") + "…"
         yy += 14
         for s in oz:
-            d.text((72, yy), s, font=fo, fill="#9cbde3")
+            d.text((72, yy), s, font=fo, fill="#A9B8D2")
             yy += 40
     try:
         foto = Image.open(os.path.join(ROOT, "assets", "mesut.jpg")).convert("RGB").resize((64, 64), Image.LANCZOS)
@@ -341,16 +342,153 @@ def kapak_uret(y):
         ad_x = 152
     except Exception:
         ad_x = 72
-    d.line([72, H - 122, W - 72, H - 122], fill="#1a4d86", width=2)
-    d.text((ad_x, H - 92), YAZAR, font=font("Inter-SemiBold.otf", 30), fill="#e8f1fb")
+    d.line([72, H - 122, W - 72, H - 122], fill="#2A4170", width=2)
+    d.text((ad_x, H - 92), YAZAR, font=font("Inter-SemiBold.otf", 30), fill="#EEF1F6")
     ft = font("Inter-Regular.otf", 24)
     alt_yazi = f"{tarih_metni(y['tarih'], dil)}  ·  mesuthacifazlioglu.com"
-    d.text((W - 72 - d.textlength(alt_yazi, font=ft), H - 86), alt_yazi, font=ft, fill="#9cbde3")
+    d.text((W - 72 - d.textlength(alt_yazi, font=ft), H - 86), alt_yazi, font=ft, fill="#A9B8D2")
     alt_klasor = "kapak" if dil == "tr" else os.path.join("kapak", "en")
     klasor = os.path.join(ROOT, "assets", alt_klasor)
     os.makedirs(klasor, exist_ok=True)
     im.save(os.path.join(klasor, f"{y['slug']}.png"), "PNG", optimize=True)
     return f"/assets/{alt_klasor.replace(os.sep, '/')}/{y['slug']}.png"
+
+
+# ---------------------------------------------------------------- Konular (ana sayfa, konu sayfaları)
+# Her konu bir veya birden fazla kategoriyi ve/veya ön bilgideki "konular:" etiketini kapsar.
+KONULAR = [
+    {"id": "sigorta", "en": "insurance", "kat": ["Sigorta"],
+     "ad_tr": "Sigorta sektörü", "ad_en": "Insurance industry",
+     "acik_tr": "Prim üretimi, hasar maliyetleri ve düzenlemeler: sektör verilerinin operasyona ne söylediği.",
+     "acik_en": "Premium production, claims costs and regulation, and what the sector's data means for operations."},
+    {"id": "otomotiv", "en": "automotive", "kat": ["Otomotiv"],
+     "ad_tr": "Otomotiv pazarı", "ad_en": "Automotive market",
+     "acik_tr": "Satış verileri, vergi ve elektrifikasyon: pazardaki değişimin servis ve hasar tarafına yansıması.",
+     "acik_en": "Sales data, taxation and electrification, and how market shifts reach repair and claims."},
+    {"id": "tedarik", "en": "procurement", "kat": ["Tedarik"],
+     "ad_tr": "Satın alma ve tedarikçi yönetimi", "ad_en": "Procurement and supplier management",
+     "acik_tr": "Tedarikçi seçimi, maliyet baskısı, sözleşme ve kıyaslama: satın almanın masadaki gerçekleri.",
+     "acik_en": "Supplier selection, cost pressure, contracts and benchmarks: procurement as it happens at the table."},
+    {"id": "servis-agi", "en": "service-networks", "kat": [],
+     "ad_tr": "Hizmet ağı optimizasyonu", "ad_en": "Service network optimization",
+     "acik_tr": "Anlaşmalı servis ve hizmet sağlayıcı ağlarının kapasitesi, standardı ve performansı.",
+     "acik_en": "Capacity, standards and performance of contracted repair and service-provider networks."},
+    {"id": "liderlik", "en": "leadership", "kat": ["Liderlik", "Pazarlama", "Ekonomi"],
+     "ad_tr": "İş dünyası ve liderlik", "ad_en": "Business and leadership",
+     "acik_tr": "Ekip, gösterge sahipliği, halef planlaması ve şirketlerin değişime hazırlığı.",
+     "acik_en": "Teams, KPI ownership, succession and how ready companies are for change."},
+    {"id": "teknoloji", "en": "technology", "kat": ["Teknoloji"],
+     "ad_tr": "Teknoloji ve yapay zekâ", "ad_en": "Technology and AI",
+     "acik_tr": "Yapay zekânın işe, zamana ve değere etkisi: teknolojiyi operasyon gözüyle okumak.",
+     "acik_en": "How AI changes work, time and value, read from an operations perspective."},
+]
+KAT_KONU = {"Sigorta": "sigorta", "Otomotiv": "otomotiv", "Tedarik": "tedarik", "Liderlik": "liderlik",
+            "Pazarlama": "liderlik", "Ekonomi": "liderlik", "Teknoloji": "teknoloji"}
+
+
+def konu_url(k, dil):
+    return f"/yazilar/konu/{k['id']}/" if dil == "tr" else f"/en/posts/topic/{k['en']}/"
+
+
+def konu_ad(k, dil):
+    return k["ad_" + dil]
+
+
+def konu_yazilari(k, yazilar):
+    return [y for y in yazilar if y["kategori"] in k["kat"] or k["id"] in y.get("konular", [])]
+
+
+def yazi_konulari(y):
+    """Yazının ait olduğu konu id'leri (filtre için, boşlukla ayrılmış)."""
+    return " ".join(k["id"] for k in KONULAR if y["kategori"] in k["kat"] or k["id"] in y.get("konular", []))
+
+
+def _motif_ic(kid):
+    if kid == "sigorta":
+        return ''.join(f'<path class="ciz" pathLength="100" d="M10 {y} L48 {y + 16} L86 {y} L48 {y - 16}Z"/>' for y in (66, 48, 30))
+    if kid == "otomotiv":
+        ticks = ""
+        for i in range(9):
+            a = math.radians(210 - i * 30)
+            x1, y1 = 48 + 34 * math.cos(a), 58 - 34 * math.sin(a)
+            x2, y2 = 48 + 27 * math.cos(a), 58 - 27 * math.sin(a)
+            ticks += f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}"/>'
+        return (f'<path class="ciz" pathLength="100" d="M18.6 75 A34 34 0 1 1 77.4 75"/>{ticks}'
+                '<path class="ciz" pathLength="100" d="M48 58 L68 36"/><circle class="dolu" cx="48" cy="58" r="4"/>')
+    if kid == "tedarik":
+        s = '<circle class="dolu" cx="48" cy="48" r="6"/>'
+        for i in range(6):
+            a = math.radians(90 + i * 60)
+            x, y = 48 + 34 * math.cos(a), 48 - 34 * math.sin(a)
+            s += f'<path class="ciz" pathLength="100" d="M48 48 L{x:.1f} {y:.1f}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="5"/>'
+        return s
+    if kid == "servis-agi":
+        s = "".join(f'<circle class="dolu" cx="{12 + c * 18}" cy="{12 + r * 18}" r="2"/>' for r in range(5) for c in range(5))
+        return s + '<path class="ciz" pathLength="100" d="M12 84 L30 66 L48 66 L48 48 L66 30 L84 30 L84 12"/><circle cx="12" cy="84" r="5"/><circle cx="84" cy="12" r="5"/>'
+    if kid == "liderlik":
+        return '<path d="M8 88 H88"/><path class="ciz" pathLength="100" d="M8 80 H28 V62 H46 V44 H64 V26 H84 V10"/>'
+    if kid == "teknoloji":
+        lit = {1, 4, 6, 7, 9, 14}
+        return "".join(f'<rect class="{"dolu" if (r * 4 + c) in lit else ""}" x="{8 + c * 21}" y="{8 + r * 21}" width="17" height="17"/>'
+                       for r in range(4) for c in range(4))
+    return ""
+
+
+def motif(kid):
+    return f'<svg class="motif" viewBox="0 0 96 96" aria-hidden="true" focusable="false">{_motif_ic(kid)}</svg>'
+
+
+# ---------------------------------------------------------------- Arayüz metinleri (yeni tasarım)
+M = {
+    "tr": {
+        "atla": "İçeriğe geç", "menu": "Menü", "m_analiz": "Analizler", "m_konu": "Konular", "m_veri": "Veriler",
+        "analizler": "Analizler", "tum_analizler": "Tüm analizler", "dizin": "Tüm yazılar", "hepsi": "Hepsi",
+        "bos": "Bu konuda henüz yazı yok.", "son_analiz": "Son analiz:",
+        "endeks": "Bu ayın rakamları", "endeks_alt": "Kaynaklar ve hesaplama", "veriler": "Sektör verileri",
+        "veri_acik": "Sigorta ve otomotiv derneklerinin aylık bültenleri, TÜİK enflasyonu ve canlı piyasa verisi. Her rakamın kaynağı ve dönemi yanında.",
+        "canli": "Canlı: sayfa açıldığında alınır", "aylik": "Aylık: resmi bültenden, elle güncellenir",
+        "konular": "Konular", "konu_acik": "Altı alan, tek bakış açısı: sahada tedarikçi ve hizmet ağı yöneten birinin gözü.",
+        "yazi_sayisi": "{n} yazı", "son": "Son yazı", "hakkinda": "Hakkımda",
+        "linkedin": "LinkedIn profili", "cv_sayfa": "Özgeçmiş", "cv_pdf": "Özgeçmiş (PDF)",
+        "bulten_h": "Yeni analizleri e‑postayla alın.",
+        "paylas": "Paylaş", "kopyala": "Linki kopyala", "kopyalandi": "Kopyalandı",
+        "ilgili": "Bunları da okuyun", "yazar_acik": "Sigorta operasyonları, tedarikçi ve hizmet ağı yönetimi üzerine çalışıyor. Buradaki görüşler kişiseldir.",
+        "dk": "dk okuma", "yazan": "Yazan", "diger_dil": "Read in English",
+        "alt_acik": "Sigorta, otomotiv ve tedarik verileri üzerine bağımsız analizler. Görüşler kişiseldir ve çalıştığım kurumu temsil etmez.",
+        "alt_site": "Site", "alt_takip": "Takip", "alt_dil": "Dil", "eposta": "E-posta", "rss": "RSS",
+        "piyasa": "Piyasa", "piyasa_yukleniyor": "Canlı veri yükleniyor…",
+        "piyasa_canli": "Canlı veri, son güncelleme {saat}",
+        "piyasa_hata": "Canlı veri şu an alınamadı. Gösterilen değerler sitenin son derlemesine ait.",
+        "kaynaklar": "Veri kaynakları", "adim": ["Nominal", "Enflasyon", "Reel"],
+        "liste_acik": "Sigorta, otomotiv, tedarik ve liderlik üzerine bütün yazılar, en yenisi üstte.",
+    },
+    "en": {
+        "atla": "Skip to content", "menu": "Menu", "m_analiz": "Analyses", "m_konu": "Topics", "m_veri": "Data",
+        "analizler": "Analyses", "tum_analizler": "All analyses", "dizin": "All posts", "hepsi": "All",
+        "bos": "No posts on this topic yet.", "son_analiz": "Latest analysis:",
+        "endeks": "This month's figures", "endeks_alt": "Sources and method", "veriler": "Sector data",
+        "veri_acik": "Monthly releases from Turkey's insurance and automotive associations, TurkStat inflation and live market data. Every figure carries its source and period.",
+        "canli": "Live: fetched when the page opens", "aylik": "Monthly: from the official release, updated by hand",
+        "konular": "Topics", "konu_acik": "Six fields, one vantage point: someone who runs supplier and service networks in the field.",
+        "yazi_sayisi": "{n} posts", "son": "Latest", "hakkinda": "About",
+        "linkedin": "LinkedIn profile", "cv_sayfa": "CV", "cv_pdf": "CV (PDF)",
+        "bulten_h": "Get new analyses by email.",
+        "paylas": "Share", "kopyala": "Copy link", "kopyalandi": "Copied",
+        "ilgili": "Read next", "yazar_acik": "Works on insurance operations, supplier and service network management. Views here are his own.",
+        "dk": "min read", "yazan": "By", "diger_dil": "Türkçe oku",
+        "alt_acik": "Independent analyses of insurance, automotive and procurement data. Views are my own and do not represent my employer.",
+        "alt_site": "Site", "alt_takip": "Follow", "alt_dil": "Language", "eposta": "Email", "rss": "RSS",
+        "piyasa": "Markets", "piyasa_yukleniyor": "Loading live data…",
+        "piyasa_canli": "Live data, last updated {saat}",
+        "piyasa_hata": "Live data is unavailable right now. Values shown are from the site's last build.",
+        "kaynaklar": "Data sources", "adim": ["Nominal", "Inflation", "Real"],
+        "liste_acik": "Every post on insurance, automotive, procurement and leadership, newest first.",
+    },
+}
+
+
+def _js_url():
+    return f"/assets/site.js?v={CSS_V}"
 
 
 # ---------------------------------------------------------------- Şablon parçaları
@@ -362,6 +500,8 @@ def bas(baslik, aciklama, url, gorsel, dil, karsi_url=None, tur="website", ek=""
         alt_dil = (f'<link rel="alternate" hreflang="tr" href="{tr_u}">\n'
                    f'<link rel="alternate" hreflang="en" href="{en_u}">\n'
                    f'<link rel="alternate" hreflang="x-default" href="{tr_u}">\n')
+    on_yukle = "".join(f'<link rel="preload" href="/assets/fonts/{f}" as="font" type="font/woff2" crossorigin>\n'
+                       for f in ("dm-serif-display-latin-400-normal.woff2", "schibsted-grotesk-latin-400-normal.woff2"))
     return f"""<!DOCTYPE html>
 <html lang="{dil}" data-tema="acik">
 <head>
@@ -381,17 +521,21 @@ def bas(baslik, aciklama, url, gorsel, dil, karsi_url=None, tur="website", ek=""
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="{YAZAR}">
+<meta name="theme-color" content="#F2F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1528" media="(prefers-color-scheme: dark)">
 <link rel="alternate" type="application/rss+xml" title="{YAZAR}" href="{L[dil]['feed']}">
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=3">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="/assets/fonts.css?v={CSS_V}">
+{on_yukle}<link rel="stylesheet" href="/assets/fonts.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
-<script>try{{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
+<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}}catch(e){{}}</script>
+{ek}<script defer src="{_js_url()}"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF_ANALYTICS_TOKEN}"}}'></script>
-{ek}</head>
+</head>
 <body>
+<a class="skip" href="#icerik">{M[dil]['atla']}</a>
 """
 
 
@@ -403,29 +547,33 @@ def dil_secici(dil, yol, karsi_yol):
     tr_link = yol if dil == "tr" else karsi_yol
     en_link = yol if dil == "en" else karsi_yol
     return f"""<details class="dil-secici">
-      <summary aria-label="{t['dil_menu']}">{GLOBE_SVG}<span>{dil.upper()}</span></summary>
-      <div class="dil-liste">
-        <a href="{tr_link}" hreflang="tr" lang="tr" class="{'secili' if dil == 'tr' else ''}">Türkçe</a>
-        <a href="{en_link}" hreflang="en" lang="en" class="{'secili' if dil == 'en' else ''}">English</a>
-        <div class="dil-ayrac">{t['diger_diller']}</div>
-        {ceviri}
-      </div>
-    </details>"""
+        <summary aria-label="{t['dil_menu']}">{GLOBE_SVG}<span>{dil.upper()}</span></summary>
+        <div class="dil-liste">
+          <a href="{tr_link}" hreflang="tr" lang="tr" class="{'secili' if dil == 'tr' else ''}">Türkçe</a>
+          <a href="{en_link}" hreflang="en" lang="en" class="{'secili' if dil == 'en' else ''}">English</a>
+          <div class="dil-ayrac">{t['diger_diller']}</div>
+          {ceviri}
+        </div>
+      </details>"""
 
 
-def ust(dil, yol, karsi_yol):
-    t = L[dil]
-    menu = (f'<a href="{t["ana"]}#yazilar">{t["menu_yazilar"]}</a><a href="{t["cv"]}">{t["menu_cv"]}</a>'
-            f'<a href="{t["hk"]}">{t["menu_hakkimda"]}</a>')
-    return f"""<header>
-  <div class="wrap nav">
-    <a href="{t['ana']}" class="logo">{YAZAR}</a>
-    <div class="nav-sag">
-      <nav class="menu" id="menu">{menu}</nav>
-      <button class="tema-dugme" id="tema" aria-label="{t['tema']}" title="{t['tema']}">{AY_SVG}{GUNES_SVG}</button>
+def ust(dil, yol, karsi_yol, aktif=""):
+    t, m = L[dil], M[dil]
+    liste = "/yazilar/" if dil == "tr" else "/en/posts/"
+
+    def a(href, ad, k):
+        return f'<a href="{href}"{" aria-current=\"page\"" if aktif == k else ""}>{ad}</a>'
+    menu = (a(liste, m["m_analiz"], "analiz") + a(f'{t["ana"]}#konular', m["m_konu"], "konu")
+            + a(f'{t["ana"]}#veri', m["m_veri"], "veri") + a(t["hk"], t["menu_hakkimda"], "hk") + a(t["cv"], t["menu_cv"], "cv"))
+    return f"""<header class="mast">
+  <div class="wrap mast-in">
+    <a href="{t['ana']}" class="wordmark">{YAZAR}</a>
+    <nav class="nav" id="nav" aria-label="{m['menu']}">{menu}</nav>
+    <div class="araclar">
+      <button class="ikon-dugme" id="tema" type="button" aria-label="{t['tema']}" title="{t['tema']}">{AY_SVG}{GUNES_SVG}</button>
       {dil_secici(dil, yol, karsi_yol)}
-      <button class="burger" id="burger" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button class="ikon-dugme burger" id="burger" type="button" aria-label="{m['menu']}" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
     </div>
   </div>
@@ -461,13 +609,11 @@ def bulten_kutusu(dil):
         return ""
     b = BULTEN_METIN[dil]
     adres = f"https://buttondown.com/api/emails/embed-subscribe/{up.quote(kullanici)}"
-    return f"""<section class="bulten" id="abone">
-  <div class="wrap">
-    <div class="bulten-kutu">
-      <div class="bulten-metin">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
-        <div><h2>{b['baslik']}</h2><p>{b['aciklama']}</p></div>
-      </div>
+    return f"""<section class="bulten" id="abone" aria-labelledby="bulten-h">
+  <div class="wrap bulten-grid">
+    <h2 id="bulten-h">{M[dil]['bulten_h']}</h2>
+    <div class="bulten-sag">
+      <p>{b['aciklama']}</p>
       <form class="bulten-form" action="{adres}" method="post" target="_blank" data-tamam="{e(b['tamam'])}" data-hata="{e(b['hata'])}" data-gonderiliyor="{e(b['gonderiliyor'])}">
         <label class="gizli" for="bulten-eposta-{dil}">{b['yer']}</label>
         <input id="bulten-eposta-{dil}" type="email" name="email" placeholder="{b['yer']}" autocomplete="email" required>
@@ -479,141 +625,244 @@ def bulten_kutusu(dil):
     </div>
   </div>
 </section>
-<script>
-document.querySelectorAll(".bulten-form").forEach(f=>f.addEventListener("submit",ev=>{{
-  if(!window.fetch)return;ev.preventDefault();
-  const d=f.parentElement.querySelector(".bulten-durum"),btn=f.querySelector("button"),eski=btn.textContent;
-  btn.disabled=true;btn.textContent=f.dataset.gonderiliyor;
-  fetch(f.action,{{method:"POST",body:new FormData(f),mode:"no-cors"}})
-    .then(()=>{{f.style.display="none";d.textContent=f.dataset.tamam;d.classList.add("ok")}})
-    .catch(()=>{{d.textContent=f.dataset.hata;btn.disabled=false;btn.textContent=eski}});
-}}));
-</script>
 """
 
 
-def alt(dil):
-    t = L[dil]
-    return bulten_kutusu(dil) + f"""<footer>
+def alt(dil, yol="/", karsi_yol=None):
+    t, m = L[dil], M[dil]
+    liste = "/yazilar/" if dil == "tr" else "/en/posts/"
+    karsi_yol = karsi_yol or L["en" if dil == "tr" else "tr"]["ana"]
+    tr_link, en_link = (yol, karsi_yol) if dil == "tr" else (karsi_yol, yol)
+    konu_linkleri = "".join(f'<li><a href="{konu_url(k, dil)}">{e(konu_ad(k, dil))}</a></li>' for k in KONULAR)
+    return bulten_kutusu(dil) + f"""<footer class="alt">
   <div class="wrap">
-    <div>© {datetime.now().year} {YAZAR}</div>
-    <div class="footer-links"><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;{EPOSTA_KODLU}">{EPOSTA_KODLU}</a><a href="{t['feed']}">{t['rss']}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="alt-grid">
+      <div class="alt-marka"><a class="wordmark" href="{t['ana']}">{YAZAR}</a><p>{m['alt_acik']}</p></div>
+      <div class="alt-kol"><h2>{m['alt_site']}</h2><ul>
+        <li><a href="{liste}">{m['m_analiz']}</a></li><li><a href="{t['ana']}#veri">{m['m_veri']}</a></li>
+        <li><a href="{t['hk']}">{t['menu_hakkimda']}</a></li><li><a href="{t['cv']}">{t['menu_cv']}</a></li></ul></div>
+      <div class="alt-kol" style="grid-column:span 3"><h2>{m['konular']}</h2><ul>{konu_linkleri}</ul></div>
+      <div class="alt-kol"><h2>{m['alt_takip']}</h2><ul>
+        <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;{EPOSTA_KODLU}">{m['eposta']}</a></li>
+        <li><a href="{t['feed']}">{m['rss']}</a></li><li><a href="#abone">{BULTEN_METIN[dil]['dugme']}</a></li></ul></div>
+      <div class="alt-kol" style="grid-column:span 1"><h2>{m['alt_dil']}</h2><ul>
+        <li><a href="{tr_link}" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="{en_link}" hreflang="en" lang="en">English</a></li></ul></div>
+    </div>
+    <div class="alt-dip"><span>© {datetime.now().year} {YAZAR}</span><span>{EPOSTA_KODLU}</span></div>
   </div>
 </footer>
-<script>
-const menu=document.getElementById("menu");
-document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
-document.getElementById("tema").onclick=()=>{{const r=document.documentElement;const y=r.dataset.tema==="acik"?"koyu":"acik";r.dataset.tema=y;try{{localStorage.setItem("tema",y)}}catch(e){{}}}};
-menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu.classList.remove("open")));
-document.addEventListener("click",ev=>{{document.querySelectorAll("details.dil-secici[open]").forEach(d=>{{if(!d.contains(ev.target))d.removeAttribute("open")}})}});
-</script>
 """
 
 
-GRAFIK_JS = """<script src="/assets/chart.umd.min.js"></script>
-<script>
-document.querySelectorAll("canvas[data-grafik]").forEach(c => {
-  const g = JSON.parse(c.dataset.grafik);
-  const renk = ["#3fd0a0", "#a99ff0", "#f5b85c", "#7cc0f5", "#f08aa8"];
-  const cs = getComputedStyle(document.documentElement), cv = n => cs.getPropertyValue(n).trim();
-  const fmt = v => Number(v).toLocaleString(g.sayi || "tr-TR") + (g.birim || "");
-  new Chart(c, {
-    type: g.tip === "line" ? "line" : "bar",
-    data: { labels: g.etiketler, datasets: g.seriler.map((s, i) => ({
-      label: s.ad, data: s.degerler,
-      backgroundColor: g.tip === "line" ? renk[i % 5] : s.degerler.map(v => v < 0 ? "#f08aa8" : renk[i % 5]),
-      borderColor: renk[i % 5], borderWidth: g.tip === "line" ? 3 : 0, borderRadius: 6, tension: .3 })) },
-    options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: g.seriler.length > 1, labels: { color: cv("--text") } },
-                 tooltip: { callbacks: { label: ctx => " " + (ctx.dataset.label ? ctx.dataset.label + ": " : "") + fmt(ctx.parsed.y) } } },
-      scales: { x: { ticks: { color: cv("--muted") }, grid: { display: false } },
-                y: { ticks: { color: cv("--muted"), callback: fmt }, grid: { color: cv("--line") } } } }
-  });
-});
-</script>
-"""
+def sayfa_sonu():
+    return "</body>\n</html>\n"
+
+
+# ---------------------------------------------------------------- Ortak parçalar
+
+def kat_html(y, dil, etiket="span"):
+    k = y["kategori"]
+    konu = next((x for x in KONULAR if x["id"] == KAT_KONU.get(k)), None)
+    if etiket == "a" and konu:
+        return f'<a class="kat k-{k}" href="{konu_url(konu, dil)}">{e(kategori_adi(k, dil))}</a>'
+    return f'<span class="kat k-{k}">{e(kategori_adi(k, dil))}</span>'
+
+
+def gorsel_html(y, yukle="lazy", oncelik=False):
+    kapak = y.get("kapak", "")
+    if kapak:
+        fp = ' fetchpriority="high"' if oncelik else ""
+        return f'<img src="{e(kapak)}" alt="" width="1600" height="900" loading="{yukle}" decoding="async"{fp}>'
+    if y.get("rakam"):
+        return f'<span class="rakam-gorsel"><b>{e(y["rakam"])}</b><span>{e(y.get("rakam_aciklama", ""))}</span></span>'
+    return f'<img src="{e(y["oto_kapak"])}" alt="" width="1200" height="627" loading="{yukle}" decoding="async">'
+
+
+def yazi_karti(y, dil, sinif="", ozet=True, yukle="lazy", oncelik=False, h="h3"):
+    m = M[dil]
+    oz = f'<p class="ozet">{e(y["ozet"])}</p>' if ozet else ""
+    return (f'<article class="yazi-kart {sinif}"><a class="gorsel" href="{y["url"]}" tabindex="-1" aria-hidden="true">{gorsel_html(y, yukle, oncelik)}</a>'
+            f'{kat_html(y, dil, "a")}<{h}><a href="{y["url"]}">{e(y["baslik"])}</a></{h}>{oz}'
+            f'<div class="meta"><time datetime="{y["tarih"]}">{tarih_metni(y["tarih"], dil)}</time><span>{y["dakika"]} {m["dk"]}</span></div></article>')
+
+
+def dizin_html(yazilar, dil, kimlik="dizin-liste", baslik=None, filtre=True):
+    m = M[dil]
+    satirlar = "".join(
+        f'<li data-k="{yazi_konulari(y)}"><time datetime="{y["tarih"]}">{tarih_metni(y["tarih"], dil)}</time>'
+        f'{kat_html(y, dil, "a")}<div><h4><a href="{y["url"]}">{e(y["baslik"])}</a></h4><p>{e(y["ozet"])}</p></div>'
+        f'<span class="dk">{y["dakika"]} {m["dk"]}</span></li>' for y in yazilar)
+    filtre_html = ""
+    if filtre:
+        var = [k for k in KONULAR if konu_yazilari(k, yazilar)]
+        filtre_html = (f'<div class="filtre" data-filtre="{kimlik}" role="group" aria-label="{m["konular"]}" hidden>'
+                       f'<button type="button" data-k="*" aria-pressed="true">{m["hepsi"]}</button>'
+                       + "".join(f'<button type="button" data-k="{k["id"]}" aria-pressed="false">{e(konu_ad(k, dil))}</button>' for k in var)
+                       + '</div>')
+    bas_html = f'<div class="dizin-bas"><h3>{baslik or m["dizin"]}</h3>{filtre_html}</div>'
+    return f'<div class="dizin">{bas_html}<ol id="{kimlik}">{satirlar}</ol><p class="bos" hidden>{m["bos"]}</p></div>'
 
 
 # ---------------------------------------------------------------- Yazı sayfası
 
+def govde_isle(govde):
+    """Kaynak satırını ve tabloları ayrı bileşenlere dönüştürür."""
+    govde = re.sub(r"<p>(<em>(?:Kaynak|Kaynaklar|Source|Sources)\s*:.*?)</p>", r'<p class="kaynakca">\1</p>', govde, flags=re.S)
+    govde = re.sub(r"<table>(.*?)</table>", r'<div class="tablo" tabindex="0"><table>\1</table></div>', govde, flags=re.S)
+    govde = govde.replace('<figure class="grafik">', '<figure class="grafik izle">')
+    return govde
+
+
 def yazi_sayfasi(y, ilgili, karsi):
     dil = y["dil"]
-    t = L[dil]
+    t, m = L[dil], M[dil]
     url = f"{SITE}{y['url']}"
     karsi_yol = karsi["url"] if karsi else L["en" if dil == "tr" else "tr"]["ana"]
     kapak = y.get("kapak", "")
     gorsel = (kapak if kapak.startswith("http") else SITE + kapak) if kapak else SITE + y["oto_kapak"]
-    kapak_html = f'<img class="cover-img" src="{e(kapak)}" alt="">' if kapak else ""
-    govde = md_to_html(y["govde"], dil)
+    kapak_html = (f'<figure class="yazi-kapak"><img src="{e(kapak)}" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></figure>'
+                  if kapak else "")
+    govde = govde_isle(md_to_html(y["govde"], dil))
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": y["baslik"],
-          "description": y["ozet"], "datePublished": y["tarih"], "image": gorsel, "inLanguage": dil,
-          "author": {"@type": "Person", "name": YAZAR, "url": SITE + "/"}, "mainEntityOfPage": url}
+          "description": y["ozet"], "datePublished": y["tarih"], "dateModified": y["tarih"], "image": gorsel, "inLanguage": dil,
+          "articleSection": kategori_adi(y["kategori"], dil), "wordCount": len(duz_metin(y["govde"]).split()),
+          "author": {"@type": "Person", "name": YAZAR, "url": SITE + "/", "sameAs": [LINKEDIN]},
+          "publisher": {"@type": "Person", "name": YAZAR, "url": SITE + "/"}, "mainEntityOfPage": url}
+    konu = next((x for x in KONULAR if x["id"] == KAT_KONU.get(y["kategori"])), None)
+    liste = "/yazilar/" if dil == "tr" else "/en/posts/"
+    kirinti = [{"@type": "ListItem", "position": 1, "name": m["analizler"], "item": SITE + liste}]
+    if konu:
+        kirinti.append({"@type": "ListItem", "position": 2, "name": konu_ad(konu, dil), "item": SITE + konu_url(konu, dil)})
+    kirinti.append({"@type": "ListItem", "position": len(kirinti) + 1, "name": y["baslik"], "item": url})
+    ld_bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": kirinti}
     ek = (f'<meta property="article:published_time" content="{y["tarih"]}">\n'
-          f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+          f'<meta property="article:section" content="{e(kategori_adi(y["kategori"], dil))}">\n'
+          f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+          f'<script type="application/ld+json">{json.dumps(ld_bc, ensure_ascii=False)}</script>\n')
+    grafik = '<script defer src="/assets/chart.umd.min.js"></script>\n' if "data-grafik=" in govde else ""
+    ek += grafik
     li = ""
     if y.get("linkedin"):
-        li = (f'<div class="li-box"><p>{e(t["li_kutu"])}</p>'
-              f'<a class="btn-li" href="{e(y["linkedin"])}" target="_blank" rel="noopener">{LI_SVG} {e(t["li_gor"])}</a></div>')
+        li = (f'<div class="li-kutu"><p>{e(t["li_kutu"])}</p>'
+              f'<a href="{e(y["linkedin"])}" target="_blank" rel="noopener">{LI_SVG}{e(t["li_gor"])}</a></div>')
     q = up.quote(url, safe="")
     qt = up.quote(y["baslik"] + " " + url, safe="")
-    paylas = f"""<div class="paylas"><span>{t['paylas']}</span>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url={q}" target="_blank" rel="noopener" aria-label="LinkedIn">{LI_SVG}</a>
-      <a href="https://twitter.com/intent/tweet?text={qt}" target="_blank" rel="noopener" aria-label="X">{X_SVG}</a>
-      <a href="https://wa.me/?text={qt}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}</a>
-      <button type="button" class="kopyala" data-url="{e(url)}" data-ok="{e(t['kopyalandi'])}" aria-label="{e(t['kopyala'])}">{LINK_SVG}<span>{e(t['kopyala'])}</span></button>
+    paylas = f"""<div class="paylas"><span>{m['paylas']}</span>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={q}" target="_blank" rel="noopener">{LI_SVG}LinkedIn</a>
+      <a href="https://twitter.com/intent/tweet?text={qt}" target="_blank" rel="noopener">{X_SVG}X</a>
+      <a href="https://wa.me/?text={qt}" target="_blank" rel="noopener">{WA_SVG}WhatsApp</a>
+      <button type="button" class="kopyala" data-url="{e(url)}" data-ok="{e(m['kopyalandi'])}" data-etiket="{e(m['kopyala'])}">{LINK_SVG}<span>{e(m['kopyala'])}</span></button>
     </div>"""
     ilgili_html = ""
     if ilgili:
-        kartlar = "".join(
-            f'<a class="mini" href="{x["url"]}"><span class="tag {ETIKET.get(x["kategori"], "t-sigorta")}">{e(kategori_adi(x["kategori"], dil))}</span>'
-            f'<strong>{e(x["baslik"])}</strong><span class="mini-meta">{tarih_metni(x["tarih"], dil)} · {x["dakika"]} {t["dk_kisa"]}</span></a>'
-            for x in ilgili)
-        ilgili_html = f'<section class="ilgili"><h2>{t["diger"]}</h2><div class="mini-grid">{kartlar}</div></section>'
-    grafik = GRAFIK_JS if "data-grafik=" in govde else ""
+        ilgili_html = (f'<section class="ilgili" aria-labelledby="ilgili-h"><div class="wrap"><h2 id="ilgili-h">{m["ilgili"]}</h2><div class="ilgili-grid">'
+                       + "".join(yazi_karti(x, dil, ozet=False) for x in ilgili) + '</div></div></section>')
+    kirinti_html = f'<a href="{liste}">{m["analizler"]}</a>'
+    if konu:
+        kirinti_html += f'<span aria-hidden="true">/</span><a href="{konu_url(konu, dil)}">{e(konu_ad(konu, dil))}</a>'
+    diger_dil = (f'<a href="{karsi["url"]}" hreflang="{"en" if dil == "tr" else "tr"}" lang="{"en" if dil == "tr" else "tr"}">{m["diger_dil"]}</a>'
+                 if karsi else "")
     return (bas(f"{y['baslik']} | {YAZAR}", y["ozet"], url, gorsel, dil, SITE + karsi["url"] if karsi else None, "article", ek)
-            + ust(dil, y["url"], karsi_yol) + f"""<main>
-  <article class="article">
-    <a class="back" href="{t['ana']}#yazilar">{t['tum_yazilar']}</a><br>
-    <span class="tag {ETIKET.get(y['kategori'], 't-sigorta')}">{e(kategori_adi(y['kategori'], dil))}</span>
-    <h1>{e(y['baslik'])}</h1>
-    <div class="meta-line"><img class="yazar-foto" src="/assets/mesut.jpg" alt="" width="28" height="28"><span>{YAZAR}</span><span>{tarih_metni(y['tarih'], dil)}</span><span>{y['dakika']} {t['dk']}</span></div>
+            + '<div class="ilerleme" aria-hidden="true"><span></span></div>\n'
+            + ust(dil, y["url"], karsi_yol, "analiz") + f"""<main id="icerik">
+  <article>
+    <header class="yazi-bas"><div class="wrap"><div class="ic">
+      <nav class="iz-yolu" aria-label="breadcrumb">{kirinti_html}</nav>
+      {kat_html(y, dil, "a")}
+      <h1>{e(y['baslik'])}</h1>
+      <p class="spot">{e(y['ozet'])}</p>
+      <div class="imza">
+        <a class="yazar" href="{t['hk']}"><img src="/assets/mesut.jpg" alt="" width="36" height="36"><div>{YAZAR}<span>{e(t['rol'])}</span></div></a>
+        <time datetime="{y['tarih']}">{tarih_metni(y['tarih'], dil)}</time>
+        <span>{y['dakika']} {m['dk']}</span>
+        {diger_dil}
+      </div>
+    </div></div></header>
     {kapak_html}
-    <div class="body">
+    <div class="metin">
 {govde}
     </div>
-    {paylas}
-    {li}
-    {ilgili_html}
-    <a class="back" href="{t['ana']}#yazilar" style="margin-top:18px">{t['tum_yazilar']}</a>
+    <footer class="yazi-son">
+      {paylas}
+      {li}
+      <div class="yazar-kutu"><img src="/assets/mesut.jpg" alt="" width="72" height="72" loading="lazy">
+        <div><h2>{YAZAR}</h2><p>{m['yazar_acik']}</p>
+        <div class="linkler"><a href="{t['hk']}">{t['menu_hakkimda']}</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="#abone">{BULTEN_METIN[dil]['dugme']}</a></div></div>
+      </div>
+    </footer>
   </article>
+  {ilgili_html}
 </main>
-""" + alt(dil) + """<script>
-document.querySelectorAll(".kopyala").forEach(b => b.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(b.dataset.url); b.querySelector("span").textContent = b.dataset.ok; }
-  catch (err) { prompt("Link:", b.dataset.url); }
-}));
-</script>
-""" + grafik + "</body>\n</html>\n")
+""" + alt(dil, y["url"], karsi_yol) + sayfa_sonu())
 
 
 def ilgili_bul(y, yazilar):
     digerleri = [x for x in yazilar if x["slug"] != y["slug"]]
-    ayni = [x for x in digerleri if x["kategori"] == y["kategori"]]
+    ayni = [x for x in digerleri if x["kategori"] == y["kategori"]
+            or set(x.get("konular", [])) & set(y.get("konular", []))]
     return (ayni + [x for x in digerleri if x not in ayni])[:3]
+
+
+# ---------------------------------------------------------------- Yazı listesi ve konu sayfaları
+
+def liste_sayfasi(yazilar, dil, karsi_n):
+    m = M[dil]
+    yol = "/yazilar/" if dil == "tr" else "/en/posts/"
+    karsi = "/en/posts/" if dil == "tr" else "/yazilar/"
+    konu_nav = "".join(f'<a class="k-{k["id"]}" href="{konu_url(k, dil)}">{e(konu_ad(k, dil))}</a>' for k in KONULAR)
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": m["analizler"], "url": SITE + yol,
+          "inLanguage": dil, "hasPart": [{"@type": "Article", "headline": y["baslik"], "url": SITE + y["url"]} for y in yazilar[:30]]}
+    ek = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    govde = f"""<main id="icerik">
+  <header class="sayfa-bas"><div class="wrap">
+    <h1>{m['analizler']}</h1>
+    <p>{m['liste_acik']}</p>
+    <nav class="konu-nav" aria-label="{m['konular']}">{konu_nav}</nav>
+  </div></header>
+  <div class="wrap" style="padding-bottom:clamp(48px,6vw,96px)">{dizin_html(yazilar, dil, baslik=m['yazi_sayisi'].format(n=len(yazilar)))}</div>
+</main>
+"""
+    baslik = f"{m['analizler']} | {YAZAR}"
+    return (bas(baslik, m["liste_acik"], SITE + yol, f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=4", dil,
+                SITE + karsi if karsi_n else None, ek=ek)
+            + ust(dil, yol, karsi, "analiz") + govde + alt(dil, yol, karsi) + sayfa_sonu())
+
+
+def konu_sayfasi(k, yazilar, dil):
+    m = M[dil]
+    yol = konu_url(k, dil)
+    karsi = konu_url(k, "en" if dil == "tr" else "tr")
+    ky = konu_yazilari(k, yazilar)
+    konu_nav = "".join(f'<a class="k-{x["id"]}" href="{konu_url(x, dil)}"{" aria-current=\"page\"" if x is k else ""}>{e(konu_ad(x, dil))}</a>' for x in KONULAR)
+    icerik = dizin_html(ky, dil, baslik=m['yazi_sayisi'].format(n=len(ky)), filtre=False) if ky else f'<p class="bos">{m["bos"]}</p>'
+    govde = f"""<main id="icerik">
+  <header class="sayfa-bas k-{k['id']}"><div class="wrap">
+    {motif(k['id'])}
+    <h1>{e(konu_ad(k, dil))}</h1>
+    <p>{e(k['acik_' + dil])}</p>
+    <nav class="konu-nav" aria-label="{m['konular']}">{konu_nav}</nav>
+  </div></header>
+  <div class="wrap" style="padding-bottom:clamp(48px,6vw,96px)">{icerik}</div>
+</main>
+"""
+    baslik = f"{konu_ad(k, dil)} | {YAZAR}"
+    return (bas(baslik, k["acik_" + dil], SITE + yol, f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=4", dil, SITE + karsi)
+            + ust(dil, yol, karsi, "konu") + govde + alt(dil, yol, karsi) + sayfa_sonu())
 
 
 # ---------------------------------------------------------------- Özgeçmiş
 
 def cv_sayfasi(cv, dil, yazilar):
     s = "_" + dil
-    t = L[dil]
+    t, m = L[dil], M[dil]
     tr = dil == "tr"
 
     def T(a, b):
         return a if tr else b
     deneyim = "".join(
         f"""<div class="is"><div class="is-ust"><div><strong>{e(d['rol' + s])}</strong><span>{e(d['sirket'])}</span></div>
-        <div class="is-tarih">{e(d['tarih' + s])}</div></div><ul>{''.join(f'<li>{e(m)}</li>' for m in d.get('maddeler' + s, []))}</ul></div>"""
+        <div class="is-tarih">{e(d['tarih' + s])}</div></div><ul>{''.join(f'<li>{e(x)}</li>' for x in d.get('maddeler' + s, []))}</ul></div>"""
         for d in cv.get("deneyim", []))
     egitim = "".join(
         f'<div class="is"><div class="is-ust"><div><strong>{e(o["okul" + s])}</strong><span>{e(o["bolum" + s])}</span></div>'
@@ -624,136 +873,303 @@ def cv_sayfasi(cv, dil, yazilar):
     pdf = T("/assets/Mesut-Hacifazlioglu-Ozgecmis.pdf", "/assets/Mesut-Hacifazlioglu-CV.pdf")
     yazi_bolumu = ""
     if yazilar:
-        yazi_bolumu = (f'<section id="writing" class="cv-bolum yazdir-gizle"><h2>{T("Son yazılar", "Latest posts")}</h2><div class="mini-grid">'
-                       + "".join(f'<a class="mini" href="{x["url"]}"><span class="tag {ETIKET.get(x["kategori"], "t-sigorta")}">{e(kategori_adi(x["kategori"], dil))}</span>'
-                                 f'<strong>{e(x["baslik"])}</strong><span class="mini-meta">{tarih_metni(x["tarih"], dil)}</span></a>' for x in yazilar[:3])
-                       + '</div></section>')
-    govde = f"""<main>
-  <div class="wrap cv">
-    <section id="about" class="cv-ust">
-      <img class="avatar" src="/assets/mesut.jpg" alt="{YAZAR}" width="120" height="120">
-      <div>
-        <h1>{YAZAR}</h1>
-        <div class="role">{e(cv['unvan' + s])}</div>
-        <div class="muted">{e(cv['konum' + s])} · <a href="{e(cv['linkedin'])}">linkedin.com/in/mesuthacifazlioglu</a></div>
-        <div class="cv-butonlar yazdir-gizle">
-          <a class="btn" href="{pdf}" download>{T('PDF olarak indir', 'Download CV (PDF)')}</a>
-          <a class="btn-li" href="{e(cv['linkedin'])}" target="_blank" rel="noopener">{LI_SVG} LinkedIn</a>
-        </div>
+        yazi_bolumu = (f'<section id="writing" class="blok yazdir-gizle"><h2>{T("Son yazılar", "Latest posts")}</h2>'
+                       + dizin_html(yazilar[:4], dil, kimlik="cv-yazilar", baslik=T("Analizler", "Analyses"), filtre=False) + '</section>')
+    govde = f"""<main id="icerik">
+  <header class="sayfa-bas"><div class="wrap"><h1>{YAZAR}</h1><p>{e(cv['unvan' + s])}</p></div></header>
+  <div class="wrap profil">
+    <aside class="profil-yan">
+      <img src="/assets/mesut.jpg" alt="{YAZAR}" width="260" height="325">
+      <div class="linkler yazdir-gizle">
+        <a class="dugme" href="{pdf}" download>{T('PDF olarak indir', 'Download CV (PDF)')}</a>
+        <a class="baglanti" href="{e(cv['linkedin'])}" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="uyari">{e(cv['konum' + s])}</span>
       </div>
-    </section>
-    <section class="cv-bolum"><h2>{T('Özet', 'Summary')}</h2><p>{e(cv['ozet' + s])}</p></section>
-    <section id="experience" class="cv-bolum"><h2>{T('Deneyim', 'Experience')}</h2>{deneyim}</section>
-    <section class="cv-bolum"><h2>{T('Eğitim', 'Education')}</h2>{egitim}</section>
-    <section class="cv-bolum"><h2>{T('Yetkinlikler', 'Skills')}</h2><div class="chips">{chips}</div></section>
-    <section class="cv-bolum iki"><div><h2>{T('Sertifikalar', 'Certifications')}</h2><p>{sert}</p></div>
-      <div><h2>{T('Diller', 'Languages')}</h2><p>{diller}</p></div></section>
-    {yazi_bolumu}
+    </aside>
+    <div class="profil-ana">
+      <section id="about" class="blok"><h2>{T('Özet', 'Summary')}</h2><p>{e(cv['ozet' + s])}</p></section>
+      <section id="experience" class="blok"><h2>{T('Deneyim', 'Experience')}</h2>{deneyim}</section>
+      <section class="blok"><h2>{T('Eğitim', 'Education')}</h2>{egitim}</section>
+      <section class="blok"><h2>{T('Yetkinlikler', 'Skills')}</h2><div class="etiketler">{chips}</div></section>
+      <section class="blok iki"><div><h2 style="font-size:var(--t-s);font-weight:600;color:var(--ink-2);margin-bottom:12px">{T('Sertifikalar', 'Certifications')}</h2><p>{sert}</p></div>
+        <div><h2 style="font-size:var(--t-s);font-weight:600;color:var(--ink-2);margin-bottom:12px">{T('Diller', 'Languages')}</h2><p>{diller}</p></div></section>
+      {yazi_bolumu}
+    </div>
   </div>
 </main>
 """
     baslik = T(f"Özgeçmiş | {YAZAR}", f"CV | {YAZAR}")
     karsi = L["en" if tr else "tr"]["cv"]
-    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=4", dil, SITE + karsi, "profile")
-            + ust(dil, t["cv"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
+    ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + t["cv"],
+          "mainEntity": {"@type": "Person", "name": YAZAR, "jobTitle": cv.get("unvan" + s, ""), "sameAs": [LINKEDIN],
+                         "image": SITE + "/assets/mesut.jpg"}}
+    ek = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=4", dil, SITE + karsi, "profile", ek)
+            + ust(dil, t["cv"], karsi, "cv") + govde + alt(dil, t["cv"], karsi) + sayfa_sonu())
 
 
 def hakkimda_sayfasi(hk, dil, yazilar):
     s = "_" + dil
-    t = L[dil]
+    t, m = L[dil], M[dil]
     tr = dil == "tr"
 
     def T(a, b):
         return a if tr else b
 
     def liste(k):
-        return "<ul class=\"hk-liste\">" + "".join(f"<li>{e(m)}</li>" for m in hk.get(k + s, [])) + "</ul>"
-    isler = "".join(f'<div class="mini"><strong>{e(i["baslik" + s])}</strong><span class="hk-metin">{e(i["metin" + s])}</span></div>'
-                    for i in hk.get("isler", []))
+        return '<ul class="duz-liste">' + "".join(f"<li>{e(x)}</li>" for x in hk.get(k + s, [])) + "</ul>"
+    renkler = ["k-servis-agi", "k-sigorta", "k-tedarik"]
+    isler = "".join(f'<div class="{renkler[i % 3]}"><strong>{e(x["baslik" + s])}</strong><span>{e(x["metin" + s])}</span></div>'
+                    for i, x in enumerate(hk.get("isler", [])))
     yazi_bolumu = ""
     if yazilar:
-        yazi_bolumu = (f'<section class="cv-bolum"><h2>{T("Burada ne yazıyorum?", "What I write about")}</h2>'
-                       f'<p>{e(t["lead"])}</p><div class="mini-grid" style="margin-top:16px">'
-                       + "".join(f'<a class="mini" href="{x["url"]}"><span class="tag {ETIKET.get(x["kategori"], "t-sigorta")}">{e(kategori_adi(x["kategori"], dil))}</span>'
-                                 f'<strong>{e(x["baslik"])}</strong><span class="mini-meta">{tarih_metni(x["tarih"], dil)}</span></a>' for x in yazilar[:3])
-                       + f'</div><p style="margin-top:14px"><a href="{t["ana"]}#yazilar">{T("Tüm yazılar →", "All posts →")}</a></p></section>')
-    govde = f"""<main>
-  <div class="wrap cv">
-    <section class="cv-ust">
-      <img class="avatar" src="/assets/mesut.jpg" alt="{YAZAR}" width="120" height="120">
-      <div>
-        <h1>{T("Hakkımda", "About me")}</h1>
-        <div class="role">{YAZAR} · {e(t["eyebrow"])}</div>
-        <div class="muted">{T("Tedarikçi ağı yöneticisi", "Vendor network manager")} · Allianz Türkiye</div>
-      </div>
-    </section>
-    <section class="cv-bolum"><p>{e(hk["giris" + s])}</p></section>
-    <section class="cv-bolum"><h2>{T("Ne yapıyorum?", "What I do")}</h2><div class="mini-grid">{isler}</div></section>
-    <section class="cv-bolum"><h2>{T("Öne çıkanlar", "Highlights")}</h2>{liste("one_cikanlar")}</section>
-    <section class="cv-bolum iki"><div><h2>{T("Uluslararası çalışma", "International work")}</h2>{liste("uluslararasi")}</div>
-      <div><h2>{T("Eğitim ve gelişim", "Education & development")}</h2>{liste("gelisim")}</div></section>
-    {yazi_bolumu}
-    <section class="cv-bolum"><h2>{T("İletişim", "Get in touch")}</h2><p>{e(hk["iletisim" + s])}</p>
-      <div class="cv-butonlar"><a class="btn-li" href="{LINKEDIN}" target="_blank" rel="noopener">{LI_SVG} LinkedIn</a>
-      <a class="btn-ikincil" href="{t["cv"]}">{t["cv_gor"]}</a></div>
-      <p class="muted" style="margin-top:18px;font-size:13px">{T("Bu sitedeki görüşler kişiseldir ve Allianz'ı temsil etmez.", "Views on this site are my own and do not represent Allianz.")}</p></section>
+        yazi_bolumu = (f'<section class="blok"><h2>{T("Burada ne yazıyorum?", "What I write about")}</h2><p>{e(t["lead"])}</p>'
+                       + dizin_html(yazilar[:3], dil, kimlik="hk-yazilar", baslik=T("Son yazılar", "Latest posts"), filtre=False)
+                       + f'<p style="margin-top:20px"><a class="baglanti" href="{"/yazilar/" if tr else "/en/posts/"}">{m["tum_analizler"]}</a></p></section>')
+    govde = f"""<main id="icerik">
+  <header class="sayfa-bas"><div class="wrap"><h1>{T("Hakkımda", "About me")}</h1><p>{YAZAR}. {e(t['rol'])}</p></div></header>
+  <div class="wrap profil">
+    <aside class="profil-yan">
+      <img src="/assets/mesut.jpg" alt="{YAZAR}" width="260" height="325">
+      <div class="linkler"><a class="dugme" href="{LINKEDIN}" target="_blank" rel="noopener">{LI_SVG}LinkedIn</a>
+        <a class="baglanti" href="{t['cv']}">{t['cv_gor']}</a></div>
+    </aside>
+    <div class="profil-ana">
+      <section class="blok"><h2>{T("Kısaca", "In short")}</h2><p>{e(hk["giris" + s])}</p></section>
+      <section class="blok"><h2>{T("Ne yapıyorum?", "What I do")}</h2><div class="isler">{isler}</div></section>
+      <section class="blok"><h2>{T("Öne çıkanlar", "Highlights")}</h2>{liste("one_cikanlar")}</section>
+      <section class="blok iki"><div><h2 style="font-size:var(--t-s);font-weight:600;color:var(--ink-2);margin-bottom:12px">{T("Uluslararası çalışma", "International work")}</h2>{liste("uluslararasi")}</div>
+        <div><h2 style="font-size:var(--t-s);font-weight:600;color:var(--ink-2);margin-bottom:12px">{T("Eğitim ve gelişim", "Education & development")}</h2>{liste("gelisim")}</div></section>
+      {yazi_bolumu}
+      <section class="blok"><h2>{T("İletişim", "Get in touch")}</h2><p>{e(hk["iletisim" + s])}</p>
+        <p class="uyari">{T("Bu sitedeki görüşler kişiseldir ve Allianz'ı temsil etmez.", "Views on this site are my own and do not represent Allianz.")}</p></section>
+    </div>
   </div>
 </main>
-<style>.hk-liste{{margin:0;padding-left:20px;display:grid;gap:8px}}.hk-liste li{{line-height:1.55}}.hk-metin{{font-size:14px;color:var(--muted);line-height:1.5}}</style>
 """
     baslik = T(f"Hakkımda | {YAZAR}", f"About | {YAZAR}")
     karsi = L["en" if tr else "tr"]["hk"]
     return (bas(baslik, hk.get("giris" + s, "").strip(), SITE + t["hk"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=4", dil, SITE + karsi, "profile")
-            + ust(dil, t["hk"], karsi) + govde + alt(dil) + "</body>\n</html>\n")
+            + ust(dil, t["hk"], karsi, "hk") + govde + alt(dil, t["hk"], karsi) + sayfa_sonu())
 
 
-# ---------------------------------------------------------------- Ana sayfa
+# ---------------------------------------------------------------- Ana sayfa: veri
 
-def kart_grubu(dosya, dil, baslik_tr, baslik_en, link):
+def yml(dosya):
     yol = os.path.join(ROOT, "veri", dosya)
     if not os.path.exists(yol):
-        return ""
-    veri = yaml.safe_load(open(yol, encoding="utf-8")) or {}
-    s = "_en" if dil == "en" else ""
-
-    def al(d, k):
-        v = d.get(k + s) if s else None
-        return e(v if v not in (None, "") else d.get(k, ""))
-    kartlar = "".join(
-        f'<div class="stat"><div class="k">{al(k, "baslik")}</div><div class="v">{al(k, "deger")}</div>'
-        f'<div class="s">{al(k, "aciklama")}</div></div>' for k in (veri.get("kartlar") or []))
-    if not kartlar:
-        return ""
-    n = len(veri.get("kartlar") or [])
-    kaynak = al(veri, "kaynak")
-    return (f'<div class="kgrup" style="--n:{n}"><a class="kg-bas" href="{link}" target="_blank" rel="noopener" title="{kaynak}">'
-            f'{baslik_tr if dil == "tr" else baslik_en} <span>↗</span></a><div class="stats">{kartlar}</div></div>')
+        return {}
+    return yaml.safe_load(open(yol, encoding="utf-8")) or {}
 
 
-def rakamlar_html(dil):
-    tsb = kart_grubu("rakamlar.yml", dil, "Sigorta sektörü · TSB", "Insurance · TSB", "https://www.tsb.org.tr/")
-    odmd = kart_grubu("otomotiv.yml", dil, "Otomotiv pazarı · ODMD", "Auto market · ODMD", "https://www.odmd.org.tr/")
-    if not (tsb or odmd):
+def al(d, k, dil):
+    v = d.get(k + "_en") if dil == "en" else None
+    return str(v if v not in (None, "") else d.get(k, "") or "")
+
+
+def sayi_en(s):
+    """'+27.83%' -> 27.83, 'TRY 1.22 trn' -> 1.22, '977,818' -> 977818 (İngilizce biçimli alanlardan)."""
+    m_ = re.search(r"([-+\u2212]?)\s*(\d[\d,]*(?:\.\d+)?)", str(s or ""))
+    if not m_:
+        return None
+    v = float(m_.group(2).replace(",", ""))
+    return -v if m_.group(1) in ("-", "\u2212") else v
+
+
+def sayi_tr(s):
+    m_ = re.search(r"([-+\u2212]?)\s*%?\s*(\d[\d.]*(?:,\d+)?)", str(s or ""))
+    if not m_:
+        return None
+    v = float(m_.group(2).replace(".", "").replace(",", "."))
+    return -v if m_.group(1) in ("-", "\u2212") else v
+
+
+def bicim(v, dil, ond=1, yuzde=True, isaret=True):
+    s = f"{abs(v):,.{ond}f}"
+    if dil == "tr":
+        s = s.replace(",", "X").replace(".", ",").replace("X", ".")
+    on = ("+" if v > 0 else "\u2212" if v < 0 else "") if isaret else ("\u2212" if v < 0 else "")
+    if not yuzde:
+        return on + s
+    return f"{on}%{s}" if dil == "tr" else f"{on}{s}%"
+
+
+def veri_topla(dil):
+    """Ana sayfa veri bölümü için kartları ve türetilmiş rakamları toplar. Eksik veri olursa ilgili parça atlanır."""
+    sig, oto, pia = yml("rakamlar.yml"), yml("otomotiv.yml"), yml("piyasa.yml")
+    d = {"sig": sig, "oto": oto}
+    for kart in sig.get("kartlar") or []:
+        b = str(kart.get("baslik_en", "")).lower()
+        if "growth" in b:
+            d["sig_buyume_nonlife" if "non" in b else "sig_buyume"] = kart
+        elif "gwp" in b or "premium" in b:
+            d["sig_tutar_nonlife" if "non" in b else "sig_tutar"] = kart
+    okart = oto.get("kartlar") or []
+    for kart in okart:
+        b = str(kart.get("baslik_en", "")).lower()
+        if "electrif" in b:
+            d["oto_elektrik"] = kart
+        elif "jan" in b:
+            d["oto_ytd"] = kart
+        elif "sales" in b and "oto_ay" not in d:
+            d["oto_ay"] = kart
+    enf = pia.get("enflasyon") or {}
+    d["enf"] = enf
+    n = sayi_en(d.get("sig_buyume", {}).get("deger_en"))
+    c = sayi_tr(enf.get("yillik"))
+    if n is not None and c is not None:
+        d["nominal"], d["tufe"] = n, c
+        d["reel"] = ((1 + n / 100) / (1 + c / 100) - 1) * 100
+    tt, tn = sayi_en(d.get("sig_tutar", {}).get("deger_en")), sayi_en(d.get("sig_tutar_nonlife", {}).get("deger_en"))
+    if tt and tn and 0 < tn < tt:
+        d["nonlife_pay"] = tn / tt * 100
+    es = sayi_en(d.get("oto_elektrik", {}).get("deger_en"))
+    if es is not None and 0 <= es <= 100:
+        d["elektrik_pay"] = es
+    return d
+
+
+def hero_endeks(d, dil):
+    m = M[dil]
+    tr = dil == "tr"
+    satirlar = []
+    if d.get("sig_buyume"):
+        k = d["sig_buyume"]
+        satirlar.append((al(k, "baslik", dil), al(k, "deger", dil), f'{al(k, "aciklama", dil)}, TSB'))
+    if d.get("enf", {}).get("yillik"):
+        enf = d["enf"]
+        v = str(enf["yillik"])
+        satirlar.append(("Yıllık enflasyon (TÜFE)" if tr else "Annual inflation (CPI)",
+                         f"%{v}" if tr else v.replace(",", ".") + "%",
+                         f'{enf.get("donem" if tr else "donem_en") or enf.get("donem", "")}, {"TÜİK" if tr else "TurkStat"}'))
+    if d.get("oto_ay"):
+        k = d["oto_ay"]
+        satirlar.append(((("Otomobil ve hafif ticari, " if tr else "Car and LCV, ") + (al(k, "baslik", dil).lower() if tr else al(k, "baslik", dil))),
+                         al(k, "deger", dil), f'{al(k, "aciklama", dil)}, ODMD'))
+    if not satirlar:
         return ""
-    kyol = os.path.join(ROOT, "veri", "kaynaklar.yml")
-    linkler = ""
-    if os.path.exists(kyol):
-        ks = yaml.safe_load(open(kyol, encoding="utf-8")) or []
-        linkler = "".join(
-            f'<a href="{e(k["url"])}" target="_blank" rel="noopener" title="{e(k.get("aciklama_en" if dil == "en" else "aciklama", ""))}"><b>{e(k["ad"])}</b> ↗</a>'
-            for k in ks)
-        linkler = (f'<div class="kaynaklar"><span class="kay-bas">{"Veri kaynakları" if dil == "tr" else "Data sources"}</span>{linkler}</div>')
-    return f'    <div class="kgruplar">{tsb}{odmd}</div>\n    {linkler}\n'
+    html_ = "".join(
+        f'<div class="satir"><dt>{e(a)}</dt><dd class="num{" eksi" if v.strip().startswith(("-", "\u2212")) else ""}">{e(v)}</dd><dd class="not">{e(n)}</dd></div>'
+        for a, v, n in satirlar)
+    return (f'<aside class="endeks" aria-labelledby="endeks-h"><h2 id="endeks-h">{m["endeks"]}</h2><dl>{html_}</dl>'
+            f'<p class="endeks-alt"><a href="#veri">{m["endeks_alt"]}</a></p></aside>')
+
+
+def deflator_html(d, dil):
+    if "reel" not in d:
+        return ""
+    tr, m = dil == "tr", M[dil]
+    n, c, r = d["nominal"], d["tufe"], d["reel"]
+    k = d["sig_buyume"]
+    donem_sig = al(k, "aciklama", dil)
+    enf = d["enf"]
+    donem_enf = enf.get("donem" if tr else "donem_en") or enf.get("donem", "")
+    tutar = al(d["sig_tutar"], "deger", dil) if d.get("sig_tutar") else ""
+    alt_, ust_ = min(0.0, r, n, c) - 6, max(n, c, 0) * 1.4 + 2
+    olc = lambda v: (v - alt_) / (ust_ - alt_) * 100  # noqa: E731
+    sifir = olc(0)
+
+    def cubuk(sinif, ad, kucuk, v):
+        sol, gen = (olc(min(0, v)), abs(olc(v) - sifir))
+        neg = " negatif" if v < 0 else ""
+        return (f'<div class="cubuk {sinif}{neg}"><div class="cubuk-ad">{ad}<small>{kucuk}</small></div>'
+                f'<div class="iz" style="--sifir:{sifir:.2f}%;--sol:{sol:.2f}%;--gen:{gen:.2f}%"><span class="dolgu"></span>'
+                f'<span class="deger num">{bicim(v, dil, 2 if sinif != "c-reel" else 1, isaret=sinif != "c-enf")}</span></div></div>')
+    if tr:
+        adim = [
+            ("Sigorta sektörü büyüyor gibi görünüyor.",
+             f"Türkiye'de sigorta prim üretimi {e(donem_sig.split(',')[0])} döneminde <strong>{e(tutar)}</strong> oldu. Bir yıl öncesine göre artış <strong>{bicim(n, dil, 2)}</strong>."),
+            ("Ama fiyatlar da aynı hızda arttı.",
+             f"Aynı dönemde yıllık enflasyon <strong>{bicim(c, dil, 2, isaret=False)}</strong> ({e(donem_enf)}, TÜİK). Prim büyümesinin neredeyse tamamı fiyat artışından geliyor."),
+            ("Enflasyondan arındırınca büyüme kayboluyor.",
+             f"Reel değişim yaklaşık <strong>{bicim(r, dil, 1)}</strong>. Sektör daha çok poliçe satmıyor; aynı işi daha yüksek fiyatla yapıyor. Fark artık hasar ve tedarik tarafında yaratılacak."),
+        ]
+        formul = (f"Hesap: (1 + {bicim(n, dil, 2, False, False)} / 100) ÷ (1 + {bicim(c, dil, 2, False, False)} / 100) − 1. "
+                  f"Kaba bir yaklaşımdır: prim büyümesi {e(donem_sig.split(',')[0])} kümülatif, enflasyon {e(donem_enf)} yıllık; dönemler birebir örtüşmez.")
+        adlar = [("Nominal prim büyümesi", f"TSB, {donem_sig.split(',')[0]}"), ("Yıllık enflasyon", f"TÜİK, {donem_enf}"), ("Reel büyüme", "Hesaplanan, yaklaşık")]
+    else:
+        adim = [
+            ("The insurance sector looks like it is growing.",
+             f"Gross written premiums in Turkey reached <strong>{e(tutar)}</strong> in {e(donem_sig.split(',')[0])}. That is <strong>{bicim(n, dil, 2)}</strong> on a year earlier."),
+            ("But prices rose just as fast.",
+             f"Annual inflation over the same period was <strong>{bicim(c, dil, 2, isaret=False)}</strong> ({e(donem_enf)}, TurkStat). Almost all of the premium growth is price."),
+            ("Adjust for inflation and the growth disappears.",
+             f"Real change is roughly <strong>{bicim(r, dil, 1)}</strong>. The sector is not selling more cover; it is charging more for the same business. The difference now has to be made in claims and procurement."),
+        ]
+        formul = (f"Method: (1 + {bicim(n, dil, 2, False, False)} / 100) ÷ (1 + {bicim(c, dil, 2, False, False)} / 100) − 1. "
+                  f"A rough approximation: premium growth is cumulative for {e(donem_sig.split(',')[0])}, inflation is the {e(donem_enf)} annual rate, so the periods do not match exactly.")
+        adlar = [("Nominal premium growth", f"TSB, {donem_sig.split(',')[0]}"), ("Annual inflation", f"TurkStat, {donem_enf}"), ("Real growth", "Derived, approximate")]
+    adim_html = "".join(
+        f'<div class="adim" data-adim="{i}"><h3>{h}</h3><p>{p}</p>{f"<p class=formul>{formul}</p>" if i == 2 else ""}</div>'
+        for i, (h, p) in enumerate(adim))
+    cubuklar = (cubuk("c-nom", adlar[0][0], adlar[0][1], n) + cubuk("c-enf", adlar[1][0], adlar[1][1], c)
+                + cubuk("c-reel", adlar[2][0], adlar[2][1], r))
+    dugmeler = "".join(f'<button type="button" data-adim="{i}" aria-pressed="{"true" if i == 0 else "false"}" hidden>{a}</button>'
+                       for i, a in enumerate(m["adim"]))
+    kaynak = al(d["sig"], "kaynak", dil)
+    return f"""<div class="hikaye">
+      <div class="adimlar">{adim_html}</div>
+      <figure class="grafik-sahne" aria-label="{'Nominal ve reel prim büyümesi' if tr else 'Nominal and real premium growth'}">
+        <div class="grafik-yapis">
+          <div class="cubuklar">{cubuklar}</div>
+          <figcaption class="grafik-alt">{e(kaynak)}; {'TÜİK' if tr else 'TurkStat'}. {'Reel büyüme bu sitede hesaplanmıştır.' if tr else 'Real growth is calculated on this site.'}</figcaption>
+          <div class="adim-dugmeler" role="group" aria-label="{'Adımlar' if tr else 'Steps'}">{dugmeler}</div>
+        </div>
+      </figure>
+    </div>"""
+
+
+def paneller_html(d, dil):
+    tr = dil == "tr"
+    paneller = ""
+    if d.get("oto_ytd") or d.get("oto_elektrik"):
+        es = d.get("elektrik_pay")
+        waffle = ""
+        if es is not None:
+            dolu = round(es)
+            waffle = ('<div class="waffle izle" role="img" aria-label="'
+                      + e(f"{bicim(es, dil, 1, isaret=False)} " + ("elektrifiye" if tr else "electrified")) + '">'
+                      + "".join(f'<i class="{"d" if i < dolu else ""}" style="--i:{i}"></i>' for i in range(100)) + "</div>")
+        olcu = ""
+        for kk in ("oto_elektrik", "oto_ytd", "oto_ay"):
+            if d.get(kk):
+                k = d[kk]
+                v = al(k, "deger", dil)
+                eksi = " eksi" if v.strip().startswith(("-", "\u2212")) else ""
+                olcu += f'<div><b class="num{eksi}">{e(v)}</b><span>{e(al(k, "baslik", dil))}, {e(al(k, "aciklama", dil))}</span></div>'
+        baslik = "Pazar küçülüyor, karışım değişiyor." if tr else "The market shrinks, the mix changes."
+        acik = ("Satılan araç sayısı düşerken her iki yeni otomobilden biri hibrit ya da elektrikli. Her kare, satılan 100 otomobilden birini gösterir."
+                if tr else "Unit sales are falling while one in two new cars is hybrid or electric. Each square is one in every 100 cars sold.")
+        paneller += (f'<div class="panel"><h3>{baslik}</h3><p>{acik}</p><div class="panel-ic">{waffle}<div class="olcu">{olcu}</div></div>'
+                     f'<p class="panel-kaynak">{e(al(d["oto"], "kaynak", dil))}. <a href="https://www.odmd.org.tr/" target="_blank" rel="noopener">odmd.org.tr</a></p></div>')
+    if d.get("nonlife_pay") is not None:
+        p = d["nonlife_pay"]
+        tn, tt = d["sig_tutar_nonlife"], d["sig_tutar"]
+        bn, bt = d.get("sig_buyume_nonlife"), d.get("sig_buyume")
+        baslik = "Primin büyük kısmı hayat dışı branşlardan." if tr else "Most premium comes from non-life lines."
+        acik = (f"Toplam {e(al(tt, 'deger', dil))} prim üretiminin {e(al(tn, 'deger', dil))} kadarı hayat dışı branşlardan. Hayat dışı payı yaklaşık {bicim(p, dil, 0, isaret=False)}."
+                if tr else f"Of {e(al(tt, 'deger', dil))} in total premiums, {e(al(tn, 'deger', dil))} comes from non-life lines, a share of about {bicim(p, dil, 0, isaret=False)}.")
+        buy = ""
+        if bn and bt:
+            buy = (f'<div class="olcu" style="margin-top:28px;grid-template-columns:1fr 1fr">'
+                   f'<div><b class="num">{e(al(bt, "deger", dil))}</b><span>{e(al(bt, "baslik", dil))}</span></div>'
+                   f'<div><b class="num">{e(al(bn, "deger", dil))}</b><span>{e(al(bn, "baslik", dil))}</span></div></div>')
+        paneller += (f'<div class="panel"><h3>{baslik}</h3><p>{acik}</p>'
+                     f'<div class="yigin izle"><div class="yigin-cubuk" role="img" aria-label="{bicim(p, dil, 0, isaret=False)}"><span class="a" style="width:{p:.1f}%"></span></div>'
+                     f'<div class="yigin-etiket"><span><b class="num">{e(al(tn, "deger", dil))}</b>{"Hayat dışı" if tr else "Non-life"}</span>'
+                     f'<span style="text-align:right"><b class="num">{bicim(100 - p, dil, 0, isaret=False)}</b>{"Hayat (kalan)" if tr else "Life (remainder)"}</span></div></div>'
+                     f'{buy}<p class="panel-kaynak">{e(al(d["sig"], "kaynak", dil))}, {e(al(tt, "aciklama", dil))}. '
+                     f'{"Pay hesaplanmıştır." if tr else "Share is calculated."} <a href="https://www.tsb.org.tr/" target="_blank" rel="noopener">tsb.org.tr</a></p></div>')
+    return f'<div class="paneller">{paneller}</div>' if paneller else ""
 
 
 PIYASA_API = "https://finans.truncgil.com/v4/today.json"
 
 
 def piyasa_html(dil):
-    """Ana sayfanın üstündeki piyasa şeridi (kurlar canlı, enflasyon veri/piyasa.yml)."""
-    yol = os.path.join(ROOT, "veri", "piyasa.yml")
-    veri = yaml.safe_load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
-    enf = (veri or {}).get("enflasyon") or {}
+    """Piyasa şeridi: kurlar, altın ve BIST sayfa açılınca canlı; enflasyon veri/piyasa.yml (aylık)."""
+    m = M[dil]
+    enf = yml("piyasa.yml").get("enflasyon") or {}
     tr = dil == "tr"
     anlik = {}
     try:  # derleme anındaki değerler; sayfa açılınca JS canlı değerle günceller
@@ -766,57 +1182,51 @@ def piyasa_html(dil):
     def sayi(v, ond):
         if v in (None, ""):
             return "—"
-        m = f"{float(v):,.{ond}f}"
-        return m.replace(",", "X").replace(".", ",").replace("X", ".") if tr else m
+        s = f"{float(v):,.{ond}f}"
+        return s.replace(",", "X").replace(".", ",").replace("X", ".") if tr else s
 
     def degisim(c):
         if c in (None, ""):
             return '<span class="pd"></span>'
         c = float(c)
         yon = "up" if c > 0 else ("down" if c < 0 else "")
-        ok = "▲" if c > 0 else ("▼" if c < 0 else "•")
-        return f'<span class="pd {yon}">{ok} %{sayi(abs(c), 2)}</span>' if tr else f'<span class="pd {yon}">{ok} {sayi(abs(c), 2)}%</span>'
-    kalemler = [("USD", "DOLAR", "USD/TRY", 4), ("EUR", "EURO", "EUR/TRY", 4),
-                ("GRA", "GRAM ALTIN", "GOLD (g, TRY)", 2), ("XU100", "BIST 100", "BIST 100", 0)]
-    html = ""
+        return f'<span class="pd {yon}">{bicim(c, dil, 2)}</span>'
+    kalemler = [("USD", "Dolar / TL", "USD/TRY", 4), ("EUR", "Euro / TL", "EUR/TRY", 4),
+                ("GRA", "Gram altın, TL", "Gold (g, TRY)", 2), ("XU100", "BIST 100", "BIST 100", 0)]
+    h = ""
     for k, ad_tr, ad_en, ond in kalemler:
-        d = anlik.get(k) or {}
-        html += (f'<div class="pk" data-k="{k}" data-o="{ond}"><div class="pa">{ad_tr if tr else ad_en}</div>'
-                 f'<div class="pv"><b>{sayi(d.get("Selling"), ond)}</b>{degisim(d.get("Change"))}</div></div>')
+        x = anlik.get(k) or {}
+        h += (f'<div class="pk" data-k="{k}" data-o="{ond}"><div class="pa"><span class="rozet" aria-hidden="true"></span>{ad_tr if tr else ad_en}</div>'
+              f'<div class="pv"><b class="num">{sayi(x.get("Selling"), ond)}</b>{degisim(x.get("Change"))}</div></div>')
     if enf:
         donem = enf.get("donem" if tr else "donem_en") or enf.get("donem", "")
-        for ad_tr, ad_en, kk in (("ENFLASYON (AYLIK)", "CPI (MoM)", "aylik"), ("ENFLASYON (YILLIK)", "CPI (YoY)", "yillik")):
+        for ad_tr, ad_en, kk in (("Enflasyon, aylık", "CPI, monthly", "aylik"), ("Enflasyon, yıllık", "CPI, annual", "yillik")):
             v = str(enf.get(kk, ""))
             deger = f"%{v}" if tr else v.replace(",", ".") + "%"
-            html += (f'<div class="pk enf"><div class="pa">{ad_tr if tr else ad_en}</div>'
-                     f'<div class="pv"><b>{e(deger)}</b><span class="pd not">{e(donem)} · {"TÜİK" if tr else "TurkStat"}</span></div></div>')
-    js = """<script>
-(function(){var tr=document.documentElement.lang==="tr";
-function f(v,o){return Number(v).toLocaleString(tr?"tr-TR":"en-US",{minimumFractionDigits:o,maximumFractionDigits:o})}
-function yaz(d){document.querySelectorAll(".pk[data-k]").forEach(function(el){var x=d[el.dataset.k];if(!x||x.Selling==null)return;var o=+el.dataset.o,c=+x.Change||0;
-el.querySelector("b").textContent=f(x.Selling,o);var p=el.querySelector(".pd");p.className="pd "+(c>0?"up":c<0?"down":"");
-p.textContent=(c>0?"▲ ":c<0?"▼ ":"• ")+(tr?"%"+f(Math.abs(c),2):f(Math.abs(c),2)+"%")})}
-function al(){fetch("%API%",{cache:"no-store"}).then(function(r){return r.json()}).then(yaz).catch(function(){})}
-al();setInterval(al,300000)})();
-</script>""".replace("%API%", PIYASA_API)
-    baslik = "Piyasa verileri" if tr else "Market data"
-    alt = "Kurlar, altın ve BIST anlık güncellenir" if tr else "FX, gold and BIST update live"
-    return (f'<section class="piyasa-bolum" aria-label="{baslik}"><div class="wrap"><div class="pb-bas"><h2>{baslik}</h2><span>{alt}</span></div>'
-            f'<div class="piyasa"><div class="piyasa-ic">{html}</div></div></div></section>\n{js}\n')
+            h += (f'<div class="pk"><div class="pa"><span class="rozet aylik" aria-hidden="true"></span>{ad_tr if tr else ad_en}</div>'
+                  f'<div class="pv"><b class="num">{e(deger)}</b><span class="pd">{e(donem)}, {"TÜİK" if tr else "TurkStat"}</span></div></div>')
+    return (f'<div class="piyasa" aria-labelledby="piyasa-h"><div class="piyasa-bas"><h3 id="piyasa-h">{m["piyasa"]}</h3>'
+            f'<span class="piyasa-durum" role="status" data-metin="{e(m["piyasa_canli"])}" data-hata="{e(m["piyasa_hata"])}">{m["piyasa_yukleniyor"]}</span></div>'
+            f'<div class="serit" data-canli="{PIYASA_API}">{h}</div></div>')
 
+
+def kaynaklar_html(dil):
+    ks = yml("kaynaklar.yml") or []
+    if not isinstance(ks, list) or not ks:
+        return ""
+    linkler = "".join(
+        f'<a href="{e(k["url"])}" target="_blank" rel="noopener">{e(k["ad"])} <span>{e(k.get("aciklama_en" if dil == "en" else "aciklama", ""))}</span></a>'
+        for k in ks)
+    return f'<div class="kaynaklar"><span>{M[dil]["kaynaklar"]}:</span>{linkler}</div>'
+
+
+# ---------------------------------------------------------------- Ana sayfa
 
 def ana_sayfa(yazilar, dil):
-    t = L[dil]
+    t, m = L[dil], M[dil]
     karsi = L["en" if dil == "tr" else "tr"]["ana"]
-    liste = [{"baslik": y["baslik"], "ozet": y["ozet"], "kategori": y["kategori"],
-              "kategori_ad": kategori_adi(y["kategori"], dil), "tarih": tarih_metni(y["tarih"], dil),
-              "url": y["url"], "dakika": y["dakika"], "linkedin": y.get("linkedin", ""),
-              "kapak": y.get("kapak", ""), "rakam": y.get("rakam", ""),
-              "rakam_aciklama": y.get("rakam_aciklama", "")} for y in yazilar]
-    ayar = {"tumu": t["tumu"], "devam": t["devam"], "dk": t["dk"], "etiket": ETIKET, "renk": RENK,
-            "ikon": IKON, "one_cikan": t["one_cikan"]}
-    chips = "".join(f"<span>{e(c)}</span>" for c in t["chips"])
-    statik = "".join(f'<article class="post"><h3><a href="{y["url"]}">{e(y["baslik"])}</a></h3><p>{e(y["ozet"])}</p></article>' for y in yazilar)
+    liste = "/yazilar/" if dil == "tr" else "/en/posts/"
+    d = veri_topla(dil)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + t["ana"], "name": YAZAR,
          "description": t["site_aciklama"], "inLanguage": "tr-TR" if dil == "tr" else "en-US",
@@ -824,106 +1234,80 @@ def ana_sayfa(yazilar, dil):
         {"@type": "Person", "@id": SITE + "/#person", "name": YAZAR, "url": SITE + "/",
          "image": SITE + "/assets/mesut.jpg", "jobTitle": t["rol"], "sameAs": [LINKEDIN],
          "knowsAbout": list(t["chips"])}]}
-    ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-    govde = f"""<main>
-  <div class="wrap hero">
-    <div class="eyebrow">{t['eyebrow']}</div>
-    <h1>{t['h1']}</h1>
-{rakamlar_html(dil)}  </div>
+    ek = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    if yazilar and yazilar[0].get("kapak"):
+        ek += f'<link rel="preload" as="image" href="{e(yazilar[0]["kapak"])}">\n'
 
-  <section id="yazilar">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>{t['son']}</h2>
-        <div class="filters" id="filters"></div>
+    son = (f'<p class="hero-son">{m["son_analiz"]} <a href="{yazilar[0]["url"]}">{e(yazilar[0]["baslik"])}</a></p>' if yazilar else "")
+    hero = f"""<section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-ana">
+        <p class="hero-kim"><strong>{YAZAR}</strong>. {e(t['rol'])}</p>
+        <h1 id="hero-h"{' class="uzun"' if len(t['h1']) > 90 else ''}>{e(t['h1'])}</h1>
+        <p class="hero-lead">{e(t['lead'])}</p>
+        {son}
       </div>
-      <div class="grid" id="grid">{statik}</div>
+      {hero_endeks(d, dil)}
     </div>
-  </section>
+  </section>"""
 
-{piyasa_html(dil)}  <section id="hakkimda">
+    veri = f"""<section class="sec gece" id="veri" aria-labelledby="veri-h">
     <div class="wrap">
-      <div class="about">
-        <img class="avatar" src="/assets/mesut.jpg" alt="{YAZAR}" width="120" height="120">
-        <div>
-          <h2>{YAZAR}</h2>
-          <div class="role">{t['rol']}</div>
-          <p>{t['hakkinda1']}</p>
-          <p>{t['hakkinda2']}</p>
-          <div class="chips">{chips}</div>
-          <div class="cv-butonlar"><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">{t['li_baglan']}</a><a class="btn-ikincil" href="{t['cv']}">{t['cv_gor']}</a></div>
-        </div>
+      <div class="sec-bas"><h2 id="veri-h">{m['veriler']}</h2><p>{m['veri_acik']}</p></div>
+      <div class="veri-not"><span class="rozet">{m['canli']}</span><span class="rozet aylik">{m['aylik']}</span></div>
+      {deflator_html(d, dil)}
+      {paneller_html(d, dil)}
+      {piyasa_html(dil)}
+      {kaynaklar_html(dil)}
+    </div>
+  </section>"""
+
+    manset = ""
+    if yazilar:
+        bas_y, yan = yazilar[0], yazilar[1:3]
+        manset = (f'<div class="manset">{yazi_karti(bas_y, dil, "bas-yazi", yukle="eager", oncelik=False)}'
+                  f'<div class="yan-yazilar">{"".join(yazi_karti(x, dil) for x in yan)}</div></div>'
+                  + (dizin_html(yazilar[3:], dil, kimlik="ana-dizin", baslik=m["dizin"]) if len(yazilar) > 3 else ""))
+    analizler = f"""<section class="sec" id="yazilar" aria-labelledby="yazilar-h">
+    <div class="wrap">
+      <div class="sec-bas"><h2 id="yazilar-h">{m['analizler']}</h2><span class="sag"><a class="baglanti" href="{liste}">{m['tum_analizler']} ({len(yazilar)})</a></span></div>
+      {manset}
+    </div>
+  </section>"""
+
+    konular = ""
+    for k in KONULAR:
+        ky = konu_yazilari(k, yazilar)
+        son_y = (f'{m["son"]}<b>{e(ky[0]["baslik"])}</b>' if ky else m["bos"])
+        konular += (f'<a class="konu k-{k["id"]}" href="{konu_url(k, dil)}">{motif(k["id"])}<h3>{e(konu_ad(k, dil))}</h3>'
+                    f'<p>{e(k["acik_" + dil])}</p><div class="konu-alt">{m["yazi_sayisi"].format(n=len(ky))}. {son_y}</div></a>')
+    konu_bolum = f"""<section class="sec" id="konular" aria-labelledby="konular-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-bas"><h2 id="konular-h">{m['konular']}</h2><p>{m['konu_acik']}</p></div>
+      <div class="konular">{konular}</div>
+    </div>
+  </section>"""
+
+    uzm = "".join(f"<li>{e(c)}</li>" for c in t["chips"])
+    pdf = "/assets/Mesut-Hacifazlioglu-Ozgecmis.pdf" if dil == "tr" else "/assets/Mesut-Hacifazlioglu-CV.pdf"
+    hakkinda = f"""<section class="sec hakkinda" id="hakkimda" aria-labelledby="hk-h">
+    <div class="wrap hk-grid">
+      <figure class="hk-foto acil"><img src="/assets/mesut.jpg" alt="{YAZAR}" width="400" height="500" loading="lazy"><figcaption>{YAZAR}</figcaption></figure>
+      <div class="hk-metin">
+        <h2 id="hk-h">{YAZAR}</h2>
+        <p class="hk-rol">{e(t['rol'])}</p>
+        <div class="hk-kolon"><p>{e(t['hakkinda1'])}</p><p>{e(t['hakkinda2'])}</p></div>
+        <ul class="uzmanlik">{uzm}</ul>
+        <div class="hk-linkler"><a class="baglanti" href="{LINKEDIN}" target="_blank" rel="noopener">{m['linkedin']}</a>
+          <a class="baglanti" href="{t['cv']}">{m['cv_sayfa']}</a><a class="baglanti" href="{pdf}" download>{m['cv_pdf']}</a>
+          <a class="baglanti" href="{t['hk']}">{t['menu_hakkimda']}</a></div>
       </div>
     </div>
-  </section>
-</main>
-"""
-    script = f"""<script>
-const yazilar = {json.dumps(liste, ensure_ascii=False)};
-const AYAR = {json.dumps(ayar, ensure_ascii=False)};
-const LI = '{LI_SVG}';
-const grid = document.getElementById("grid");
-const filters = document.getElementById("filters");
-let secili = "*";
-function ciz() {{
-  grid.innerHTML = "";
-  const liste = yazilar.filter(y => secili === "*" || y.kategori === secili);
-  liste.forEach((y, i) => {{
-    const el = document.createElement("article");
-    const one = i === 0 && secili === "*";
-    el.className = "post" + (one ? " featured" : "");
-    el.style.setProperty("--k", AYAR.renk[y.kategori] || "#3fd0a0");
-    el.style.cursor = "pointer";
-    el.addEventListener("click", ev => {{ if (!ev.target.closest("a")) location.href = y.url; }});
-    const medya = document.createElement("div"); medya.className = "medya";
-    if (y.kapak) {{
-      const img = document.createElement("img"); img.className = "cover"; img.src = y.kapak; img.alt = ""; img.loading = "lazy";
-      medya.appendChild(img);
-    }} else if (y.rakam) {{
-      medya.classList.add("rk");
-      const v = document.createElement("div"); v.className = "rk-v"; v.textContent = y.rakam;
-      medya.appendChild(v);
-      if (y.rakam_aciklama) {{ const a = document.createElement("div"); a.className = "rk-a"; a.textContent = y.rakam_aciklama; medya.appendChild(a); }}
-      medya.insertAdjacentHTML("beforeend", '<svg class="rk-bar" viewBox="0 0 120 60" aria-hidden="true"><rect x="0" y="34" width="14" height="26" rx="3"/><rect x="21" y="22" width="14" height="38" rx="3"/><rect x="42" y="28" width="14" height="32" rx="3"/><rect x="63" y="12" width="14" height="48" rx="3"/><rect x="84" y="18" width="14" height="42" rx="3"/><rect x="105" y="2" width="14" height="58" rx="3"/></svg>');
-    }} else {{
-      medya.classList.add("rk", "rk-ikon");
-      medya.insertAdjacentHTML("beforeend", '<svg class="rk-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + (AYAR.ikon[y.kategori] || AYAR.ikon["Sigorta"]) + '</svg>');
-    }}
-    if (one) {{ const b = document.createElement("span"); b.className = "rozet"; b.textContent = AYAR.one_cikan; medya.appendChild(b); }}
-    const govde = document.createElement("div"); govde.className = "govde";
-    const tag = document.createElement("span");
-    tag.className = "tag " + (AYAR.etiket[y.kategori] || "t-sigorta");
-    tag.textContent = y.kategori_ad;
-    const h = document.createElement("h3");
-    const ha = document.createElement("a"); ha.href = y.url; ha.textContent = y.baslik; h.appendChild(ha);
-    const p = document.createElement("p"); p.textContent = y.ozet;
-    const meta = document.createElement("div"); meta.className = "kart-meta";
-    meta.textContent = y.tarih + " · " + y.dakika + " " + AYAR.dk;
-    const act = document.createElement("div"); act.className = "actions";
-    const more = document.createElement("a"); more.className = "more"; more.href = y.url; more.textContent = AYAR.devam;
-    act.appendChild(more);
-    if (y.linkedin) {{
-      const li = document.createElement("a"); li.className = "li"; li.href = y.linkedin; li.target = "_blank"; li.rel = "noopener";
-      li.innerHTML = LI + "LinkedIn"; li.setAttribute("aria-label", "LinkedIn");
-      act.appendChild(li);
-    }}
-    govde.append(tag, h, p, meta, act);
-    el.append(medya, govde);
-    grid.appendChild(el);
-  }});
-}}
-const kategoriler = [...new Map(yazilar.map(y => [y.kategori, y.kategori_ad])).entries()];
-[["*", AYAR.tumu], ...kategoriler].forEach(([k, ad]) => {{
-  const b = document.createElement("button");
-  b.textContent = ad; if (k === secili) b.className = "on";
-  b.onclick = () => {{ secili = k; [...filters.children].forEach(x => x.className = x === b ? "on" : ""); ciz(); }};
-  filters.appendChild(b);
-}});
-ciz();
-</script>
-"""
-    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=4", dil, SITE + karsi, ek=ld_html)
-             + ust(dil, t["ana"], karsi) + govde + alt(dil) + script + "</body>\n</html>\n")
+  </section>"""
+
+    govde = f'<main id="icerik">\n  {hero}\n  {veri}\n  {analizler}\n  {konu_bolum}\n  {hakkinda}\n</main>\n'
+    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=4", dil, SITE + karsi, ek=ek)
+             + ust(dil, t["ana"], karsi) + govde + alt(dil, t["ana"], karsi) + sayfa_sonu())
     hedef = os.path.join(ROOT, t["ana"].strip("/"), "index.html") if dil == "en" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
     open(hedef, "w", encoding="utf-8").write(sayfa)
@@ -944,6 +1328,10 @@ def site_haritasi(tr, en, en_esle):
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
     for a, b in (("/", "/en/"), ("/ozgecmis/", "/en/cv/"), ("/hakkimda/", "/en/about/")):
         xml += url_xml(SITE + a, son, SITE + a, SITE + b) + url_xml(SITE + b, son, SITE + a, SITE + b)
+    xml += url_xml(SITE + "/yazilar/", son, SITE + "/yazilar/", SITE + "/en/posts/") + url_xml(SITE + "/en/posts/", son, SITE + "/yazilar/", SITE + "/en/posts/")
+    for k in KONULAR:
+        a, b = SITE + konu_url(k, "tr"), SITE + konu_url(k, "en")
+        xml += url_xml(a, son, a, b) + url_xml(b, son, a, b)
     for y in tr:
         k = en_esle.get(y["dosya"])
         xml += url_xml(SITE + y["url"], y["tarih"], SITE + y["url"] if k else None, SITE + k["url"] if k else None)
@@ -990,7 +1378,7 @@ def rss(yazilar, dil):
 def main():
     global CSS_V
     h = hashlib.md5()
-    for f in ("style.css", "fonts.css"):
+    for f in ("style.css", "fonts.css", "site.js"):
         h.update(open(os.path.join(ROOT, "assets", f), "rb").read())
     CSS_V = h.hexdigest()[:8]
     resimleri_kucult()
@@ -1026,6 +1414,13 @@ def main():
 
     ana_sayfa(tr, "tr")
     ana_sayfa(en, "en")
+    for liste, dil in ((tr, "tr"), (en, "en")):
+        kok = os.path.join(ROOT, "yazilar" if dil == "tr" else os.path.join("en", "posts"))
+        open(os.path.join(kok, "index.html"), "w", encoding="utf-8").write(liste_sayfasi(liste, dil, True))
+        for k in KONULAR:
+            d = os.path.join(ROOT, konu_url(k, dil).strip("/"))
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(konu_sayfasi(k, liste, dil))
 
     cv_yol = os.path.join(ROOT, "veri", "ozgecmis.yml")
     if os.path.exists(cv_yol):
