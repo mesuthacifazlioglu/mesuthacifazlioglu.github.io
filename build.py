@@ -824,7 +824,7 @@ def liste_sayfasi(yazilar, dil, karsi_n):
 </main>
 """
     baslik = f"{m['analizler']} | {YAZAR}"
-    return (bas(baslik, m["liste_acik"], SITE + yol, f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=5", dil,
+    return (bas(baslik, m["liste_acik"], SITE + yol, f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=6", dil,
                 SITE + karsi if karsi_n else None, ek=ek)
             + ust(dil, yol, karsi, "analiz") + govde + alt(dil, yol, karsi) + sayfa_sonu())
 
@@ -847,7 +847,7 @@ def konu_sayfasi(k, yazilar, dil):
 </main>
 """
     baslik = f"{konu_ad(k, dil)} | {YAZAR}"
-    return (bas(baslik, k["acik_" + dil], SITE + yol, f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=5", dil, SITE + karsi)
+    return (bas(baslik, k["acik_" + dil], SITE + yol, f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=6", dil, SITE + karsi)
             + ust(dil, yol, karsi, "konu") + govde + alt(dil, yol, karsi) + sayfa_sonu())
 
 
@@ -904,7 +904,7 @@ def cv_sayfasi(cv, dil, yazilar):
           "mainEntity": {"@type": "Person", "name": YAZAR, "jobTitle": cv.get("unvan" + s, ""), "sameAs": [LINKEDIN],
                          "image": SITE + "/assets/mesut.jpg"}}
     ek = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=5", dil, SITE + karsi, "profile", ek)
+    return (bas(baslik, cv.get("ozet" + s, ""), SITE + t["cv"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=6", dil, SITE + karsi, "profile", ek)
             + ust(dil, t["cv"], karsi, "cv") + govde + alt(dil, t["cv"], karsi) + sayfa_sonu())
 
 
@@ -949,7 +949,7 @@ def hakkimda_sayfasi(hk, dil, yazilar):
 """
     baslik = T(f"Hakkımda | {YAZAR}", f"About | {YAZAR}")
     karsi = L["en" if tr else "tr"]["hk"]
-    return (bas(baslik, hk.get("giris" + s, "").strip(), SITE + t["hk"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=5", dil, SITE + karsi, "profile")
+    return (bas(baslik, hk.get("giris" + s, "").strip(), SITE + t["hk"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=6", dil, SITE + karsi, "profile")
             + ust(dil, t["hk"], karsi, "hk") + govde + alt(dil, t["hk"], karsi) + sayfa_sonu())
 
 
@@ -1306,7 +1306,7 @@ def ana_sayfa(yazilar, dil):
   </section>"""
 
     govde = f'<main id="icerik">\n  {hero}\n  {veri}\n  {analizler}\n  {konu_bolum}\n  {hakkinda}\n</main>\n'
-    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=5", dil, SITE + karsi, ek=ek)
+    sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=6", dil, SITE + karsi, ek=ek)
              + ust(dil, t["ana"], karsi) + govde + alt(dil, t["ana"], karsi) + sayfa_sonu())
     hedef = os.path.join(ROOT, t["ana"].strip("/"), "index.html") if dil == "en" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
