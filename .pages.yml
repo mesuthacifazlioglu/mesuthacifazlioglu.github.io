@@ -41,6 +41,24 @@ content:
       - name: sira
         label: Sıra (isteğe bağlı; aynı gün birden fazla yazı varsa büyük sayı üstte)
         type: number
+      - name: konular
+        label: Ek konular (isteğe bağlı; yazı kategorisi dışında bu konu sayfalarında da görünür)
+        type: select
+        options:
+          multiple: true
+          values:
+            - value: servis-agi
+              label: Hizmet ağı optimizasyonu
+            - value: teknoloji
+              label: Teknoloji ve yapay zekâ
+            - value: tedarik
+              label: Satın alma ve tedarikçi yönetimi
+            - value: sigorta
+              label: Sigorta sektörü
+            - value: otomotiv
+              label: Otomotiv pazarı
+            - value: liderlik
+              label: İş dünyası ve liderlik
       - name: body
         label: Yazı (tek satırda duran YouTube linki video olarak görünür)
         type: rich-text
@@ -97,6 +115,24 @@ content:
       - name: sira
         label: Order (optional)
         type: number
+      - name: konular
+        label: Extra topics (optional; the post also appears on these topic pages)
+        type: select
+        options:
+          multiple: true
+          values:
+            - value: servis-agi
+              label: Service network optimization
+            - value: teknoloji
+              label: Technology and AI
+            - value: tedarik
+              label: Procurement and supplier management
+            - value: sigorta
+              label: Insurance industry
+            - value: otomotiv
+              label: Automotive market
+            - value: liderlik
+              label: Business and leadership
       - name: body
         label: Body
         type: rich-text

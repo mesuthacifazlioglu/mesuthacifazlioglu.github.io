@@ -4,6 +4,7 @@ kategori: Liderlik
 ozet: "70% of Espressolab was transferred to UAE-based MAIR Group. Most of its 400-plus stores are run by independent franchise operators. The real lesson lies in network management."
 linkedin:
 kapak: /resimler/espressolab-ag-standardi-kapak-en.jpg
+konular: [servis-agi]
 ---
 
 A coffee chain does not operate 93 of every 100 of its branches itself. And that is exactly why it has reached a value of more than $100 million.

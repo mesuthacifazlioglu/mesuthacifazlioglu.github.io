@@ -4,6 +4,7 @@ kategori: Liderlik
 ozet: "Espressolab'in %70 hissesi BAE merkezli MAIR Group'a devredildi. 400'ü aşkın mağazanın çoğunu bağımsız franchise işletmeciler yönetiyor. Asıl ders ağ yönetiminde."
 linkedin:
 kapak: /resimler/espressolab-ag-standardi-kapak.jpg
+konular: [servis-agi]
 ---
 
 Bir kahve zinciri her 100 şubesinden 93'ünü kendisi işletmiyor. Ve tam da bu yüzden 100 milyon doları aşan bir değer buldu.

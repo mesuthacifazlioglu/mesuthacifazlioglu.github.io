@@ -34,6 +34,18 @@ Ana sayfadaki rakam kartları panelde **Rakam kartları** bölümünden güncell
 
 Ziyaretçi sayıları Cloudflare Web Analytics ile tutulur: Cloudflare paneli → Analytics & Logs → Web Analytics → mesuthacifazlioglu.com
 
+## Tasarım
+
+Görsel kimlik, renkler, yazı tipleri ve kaydırma kurgusu `tasarim/DESIGN.md` dosyasında anlatılır.
+Stiller `assets/style.css`, davranışlar `assets/site.js`, sayfa şablonları `build.py` içindedir.
+
+- Yazı listesi: `/yazilar/` ve `/en/posts/`. Konu sayfaları: `/yazilar/konu/<konu>/` ve `/en/posts/topic/<topic>/`.
+- Bir yazı kategorisi dışında başka bir konu sayfasında da görünsün istenirse ön bilgiye `konular: [servis-agi]` eklenir
+  (panelde "Ek konular"). Konular: sigorta, otomotiv, tedarik, servis-agi, liderlik, teknoloji.
+- Ana sayfadaki "Sektör verileri" bölümü `veri/rakamlar.yml`, `veri/otomotiv.yml` ve `veri/piyasa.yml` dosyalarından üretilir.
+  Reel prim büyümesi ve hayat dışı payı bu rakamlardan hesaplanır; kart başlıklarının İngilizce adları
+  ("Total GWP growth", "Non-life GWP", "Electrified share" gibi) hesap için kullanılır, değiştirilirse bu kelimeler korunmalıdır.
+
 ## Teknik
 
 - `icerik/*.md`: yazılar (YAML ön bilgi + Markdown gövde)
