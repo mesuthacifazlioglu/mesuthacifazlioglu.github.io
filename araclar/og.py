@@ -16,15 +16,14 @@ sys.path.insert(0, ROOT)
 FONT = os.path.join(ROOT, "araclar", "fonts")
 FOTO = os.path.join(ROOT, "assets", "mesut.jpg")
 W, H = 1200, 627
-BG = "#06223f"
-BEYAZ, SOLUK, MAVI, VURGU = "#f2f6fb", "#a9c3e3", "#7fb2ec", "#3f8ae0"
+PAPER, PAPER2, INK, INK2, RULE, SIGNAL = "#F2F3F0", "#E8EAE5", "#12244A", "#4F5B6E", "#CDD2D8", "#F2A541"
 AD, SITE = "Mesut Hacıfazlıoğlu", "mesuthacifazlioglu.com"
 
 
 def F(ad, s):
     return ImageFont.truetype(os.path.join(FONT, {
-        "imza": "GreatVibes-Regular.ttf", "sans": "Inter-Regular.otf",
-        "sans-b": "Inter-Bold.otf", "sans-sb": "Inter-SemiBold.otf"}[ad]), s)
+        "serif": "DMSerifDisplay-Regular.ttf", "sans": "SchibstedGrotesk-400.ttf",
+        "sans-m": "SchibstedGrotesk-500.ttf", "sans-sb": "SchibstedGrotesk-600.ttf"}[ad]), s)
 
 
 def tr_upper(s, dil):
@@ -44,64 +43,61 @@ def sar(d, metin, f, gen):
 
 
 def uret(dil, eyebrow, h1, rol, cikti):
-    S = 2  # iki kat çözünürlükte çiz, sonra küçült (keskin kenarlar)
-    im = Image.new("RGB", (W * S, H * S), BG)
+    """Sitenin yeni görünümü: kâğıt zemin, lacivert DM Serif manşet, ince çizgiler."""
+    S = 2
+    im = Image.new("RGB", (W * S, H * S), PAPER)
     d = ImageDraw.Draw(im)
-    # arka plan: sağda yumuşak daireler + üst ince şerit
-    d.ellipse([760 * S, -260 * S, 1360 * S, 340 * S], fill="#0a3260")
-    d.ellipse([880 * S, 400 * S, 1400 * S, 920 * S], fill="#0a3260")
-    d.rectangle([0, 0, W * S, 8 * S], fill=VURGU)
+    x0, sag = 64 * S, (W - 64) * S
 
-    x0, gen = 72 * S, 640 * S
-    # eyebrow
-    f_ey = F("sans-sb", 19 * S)
-    x, y = x0, 92 * S
-    for ch in tr_upper(eyebrow, dil):
-        d.text((x, y), ch, font=f_ey, fill=MAVI)
-        x += d.textlength(ch, font=f_ey) + 1.2 * S
-    # isim: sitedeki logo gibi lacivert kart içinde Great Vibes
-    f_ad = F("imza", 84 * S)
-    bb = d.textbbox((0, 0), AD, font=f_ad)
-    kw, kh = bb[2] - bb[0] + 64 * S, 120 * S
-    ky = 138 * S
-    d.rounded_rectangle([x0, ky, x0 + kw, ky + kh], radius=22 * S, fill="#13305a", outline="#2b4d7c", width=2 * S)
-    d.text((x0 + 32 * S - bb[0], ky + (kh - (bb[3] - bb[1])) / 2 - bb[1] + 4 * S), AD, font=f_ad, fill=BEYAZ)
-    # manşet (3 satıra sığana kadar küçült)
-    for boy in (34, 32, 30, 28, 26):
-        f_h = F("sans-b", boy * S)
-        hs = sar(d, h1, f_h, gen + 40 * S)
-        if len(hs) <= 3:
+    # üst bar: logo + site adresi, altında ince çizgi (sitenin başlığı gibi)
+    d.text((x0, 40 * S), AD, font=F("serif", 34 * S), fill=INK)
+    f_u = F("sans-m", 19 * S)
+    d.text((sag - d.textlength(SITE, font=f_u), 50 * S), SITE, font=f_u, fill=INK2)
+    d.line([x0, 102 * S, sag, 102 * S], fill=RULE, width=2 * S)
+
+    # fotoğraf: sağda, köşeleri hafif yuvarlak dikdörtgen
+    FW, FH = 300 * S, 380 * S
+    fx, fy = sag - FW, 150 * S
+    foto = ImageOps.fit(Image.open(FOTO).convert("RGB"), (FW, FH), Image.LANCZOS, centering=(0.5, 0.35))
+    maske = Image.new("L", (FW, FH), 0)
+    ImageDraw.Draw(maske).rounded_rectangle([0, 0, FW, FH], radius=18 * S, fill=255)
+    d.rounded_rectangle([fx + 12 * S, fy + 12 * S, fx + FW + 12 * S, fy + FH + 12 * S], radius=18 * S, fill=PAPER2)
+    im.paste(foto, (fx, fy), maske)
+
+    gen = fx - x0 - 56 * S
+    # rol satırı: "Ad. rol" (sitedeki gibi)
+    f_rb, f_r = F("sans-sb", 20 * S), F("sans", 20 * S)
+    y = 150 * S
+    d.text((x0, y), AD + ".", font=f_rb, fill=INK)
+    rx = x0 + d.textlength(AD + ". ", font=f_rb)
+    rs = sar(d, rol, f_r, gen - (rx - x0))
+    d.text((rx, y), rs[0], font=f_r, fill=INK2)
+    for s in rs[1:]:
+        y += 30 * S; d.text((x0, y), s, font=f_r, fill=INK2)
+
+    # manşet: DM Serif, alana sığana kadar küçült
+    alt, ust = 500 * S, y + 50 * S
+    for boy in (58, 54, 50, 46, 42, 38):
+        f_h = F("serif", boy * S)
+        hs = sar(d, h1, f_h, gen)
+        ara = int(boy * 1.08) * S
+        if ust + len(hs) * ara <= alt:
             break
-    y = ky + kh + 38 * S
+    y = ust
     for s in hs:
-        d.text((x0, y), s, font=f_h, fill=BEYAZ)
-        y += int(boy * 1.35) * S
-    # rol
-    f_r = F("sans", 19 * S)
-    y += 14 * S
-    for s in sar(d, rol, f_r, gen + 80 * S):
-        d.text((x0, y), s, font=f_r, fill=SOLUK)
-        y += 28 * S
-    # site hapı
-    f_s = F("sans-sb", 22 * S)
-    sw = d.textlength(SITE, font=f_s)
-    py = 520 * S
-    d.rounded_rectangle([x0, py, x0 + sw + 44 * S, py + 52 * S], radius=12 * S, fill="#123a6b", outline="#2b5a92", width=2 * S)
-    d.text((x0 + 22 * S, py + 12 * S), SITE, font=f_s, fill=BEYAZ)
+        d.text((x0, y), s, font=f_h, fill=INK)
+        y += ara
 
-    # fotoğraf
-    R = 250 * S
-    cx, cy = 958 * S, 318 * S
-    foto = ImageOps.fit(Image.open(FOTO).convert("RGB"), (R, R), Image.LANCZOS, centering=(0.5, 0.4))
-    maske = Image.new("L", (R, R), 0)
-    ImageDraw.Draw(maske).ellipse([0, 0, R, R], fill=255)
-    halka = 10 * S
-    d.ellipse([cx - R / 2 - halka, cy - R / 2 - halka, cx + R / 2 + halka, cy + R / 2 + halka], fill=VURGU)
-    d.ellipse([cx - R / 2 - 3 * S, cy - R / 2 - 3 * S, cx + R / 2 + 3 * S, cy + R / 2 + 3 * S], fill=BG)
-    im.paste(foto, (int(cx - R / 2), int(cy - R / 2)), maske)
+    # alt: turuncu sinyal çizgisi + konu başlıkları
+    d.rectangle([x0, 548 * S, x0 + 56 * S, 553 * S], fill=SIGNAL)
+    f_e = F("sans-sb", 16 * S)
+    x, y = x0, 568 * S
+    for ch in tr_upper(eyebrow, dil):
+        d.text((x, y), ch, font=f_e, fill=INK2)
+        x += d.textlength(ch, font=f_e) + 1.4 * S
 
     im = im.resize((W, H), Image.LANCZOS)
-    im.save(cikti, optimize=True)
+    im.save(cikti)
     print("yazıldı:", cikti)
 
 
