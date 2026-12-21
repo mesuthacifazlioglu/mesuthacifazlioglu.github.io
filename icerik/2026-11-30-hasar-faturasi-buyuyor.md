@@ -38,3 +38,5 @@ Fiyatlamayla kapatılabilecek alan daralırken fark hasar tarafında yaratılaca
 Kısacası **servis ağı yönetimi artık bir operasyon konusu değil, bir strateji konusu.**
 
 Servis, eksper, sigortalı ya da sigortacı, hangi tarafta olursanız olun merak ediyorum: son bir yılda sizce bir hasar dosyasının maliyetini en çok ne şişirdi?
+
+*Kaynaklar: [TSB tazminat verileri, ilk 6 ay (Yeni Asır)](https://www.yeniasir.com.tr/ekonomi/2026/08/16/trafik-ve-kasko-sigortasinda-145-milyar-tl-tazminat-odendi), [TSB prim üretimi, ilk 9 ay (Sigorta Gazetesi)](https://sigortagazetesi.com/prim-1-trilyon-tlyi-asti-sigortacilar-9-ayda-enflasyona-yenik-dustu), [SEİK eksper atamaları (Anadolu Ajansı)](https://www.aa.com.tr/tr/ekonomi/trafik-ve-kaskoda-akilli-sistem-ile-agustostan-bu-yana-195-bini-askin-eksper-atamasi-yapildi/4085785).*

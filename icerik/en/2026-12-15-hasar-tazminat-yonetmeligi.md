@@ -23,3 +23,5 @@ This puts the repair network and parts supply processes directly under the regul
 Moreover, this transformation will affect not only loss adjusters, but also insurers' claims operations, contracted repairer networks and spare parts suppliers.
 
 In your view, who will go through the biggest change because of this regulation? Insurers, loss adjusters, spare parts suppliers, or repairers?
+
+*Source: [Text of the regulation, Official Gazette, 11 December 2026 (in Turkish)](https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-10.htm).*

@@ -25,3 +25,5 @@ Yani "sert düşüş" ile "normale dönüş", "yavaşlama" ile "yükseliş" ayn�
 Tedarikçi performansı yönetirken de sık karşılaşılan bir tuzak bu. Bir servis ağının KPI'ını yalnızca geçen yılla kıyaslarsanız, olağanüstü bir yılın ardından gelen iyi bir performansı başarısızlık gibi okuyabilirsiniz. Ya da tersine, zayıf bir yılın ardından gelen vasat bir sonucu başarı sanırsınız.
 
 Bu yüzden karne kurarken tek bir referansa yaslanmamak gerekiyor: yıllık değişim, çok yıllı ortalama, sektör ortalaması ve hedef birlikte okunmalı. **Rakam tek başına bir şey söylemez, kıyas noktası söyler.**
+
+*Kaynaklar: [ODMD basın bülteni, 2 Aralık 2026 (PDF)](https://www.odmd.org.tr/folders/2837/categorial1docs/6210/ODMD%20Bas%C4%B1n%20Bulteni%202%20Aral%C4%B1k%202026.pdf), [TÜİK, Tüketici Fiyat Endeksi, Kasım 2026](https://veriportali.tuik.gov.tr/tr/press/58299).*

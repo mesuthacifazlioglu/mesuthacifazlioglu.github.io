@@ -24,3 +24,5 @@ Burada iki yol var:
 Raporda bir başka rakam daha var: şirketlerin %58'i yapay zekâ kullanımını artırmayı planlıyor. Tedarikçi ilişkisi için asıl soru da bu bence. Verimlilik kazançlarının ne kadarı tedarikçide kalacak, ne kadarı fiyata yansıyacak? Bunu konuşmayan bir sözleşme, sadece maliyet artışını paylaşmış olur.
 
 **İşgücü maliyeti artık yalnızca bir İK konusu değil.** Tedarik zincirinin her halkasında aynı anda yaşanan bir dönüşüm.
+
+*Kaynak: [Randstad Türkiye, İK Trendleri 2026](https://www.randstad.com.tr/insan-kaynaklari/trendler/ik-trendleri-2026/).*

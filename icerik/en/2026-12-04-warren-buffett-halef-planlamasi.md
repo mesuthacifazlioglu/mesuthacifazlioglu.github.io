@@ -19,3 +19,5 @@ Warren Buffett died this week. Much will be written about him, but a few numbers
 In my view, Buffett's least discussed achievement is **planning for what comes after him**. In many organisations a critical role depends on a single person, and when that person leaves, processes start to wobble. Buffett prepared the team, the culture and the decision-making system before he left.
 
 Long-term thinking is a discipline not only in investing but in leadership too: patience, simplicity and continuity. We should ask whether the decisions we make today will still work when we are no longer at the table.
+
+*Sources: [Berkshire Hathaway announcement (Yahoo Finance)](https://finance.yahoo.com/markets/stocks/articles/berkshire-hathaway-announces-passing-warren-230100518.html), [Company history, handover and donations (Invezz)](https://invezz.com/news/2026/12/02/warren-buffett-dies-berkshire-hathaway/).*

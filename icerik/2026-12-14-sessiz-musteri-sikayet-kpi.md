@@ -17,3 +17,5 @@ MDYD, Deloitte ve PRAGMA'nın "Müşteri Deneyimi Yönetimi 2026" araştırması
 Sahada bunun karşılığını net görüyorum. Servis süreçlerinde düşük şikâyet oranı tek başına başarı göstergesi değil. Asıl soru şu: şikâyet etmeyen müşteri ikinci kez geliyor mu? Sessizlik her zaman memnuniyet değildir, bazen vazgeçmenin sesidir. Bu yüzden şikâyet KPI'ını tekrar tercih, yenileme ve dosya süresi gibi davranış verileriyle birlikte okumak gerekiyor.
 
 Sizce şikâyet etmeyen müşterinin gerçekten memnun olup olmadığını en iyi hangi veri gösterir?
+
+*Kaynak: [MDYD, Müşteri Deneyimi Yönetimi 2026 araştırması](https://www.mdyd.org.tr/haber/her-i%CC%87ki-%C5%9Firketten-biri-m%C3%BC%C5%9Fteri-deneyimi-y%C3%B6netimi-b%C3%BCt%C3%A7esini-art%C4%B1rd%C4%B1).*

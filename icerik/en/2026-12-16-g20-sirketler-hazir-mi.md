@@ -28,3 +28,5 @@ Tomorrow's leaders will not only be those who deliver today's targets. They will
 Strategy is not just about succeeding under today's conditions. It is about building an organization that can stay standing when those conditions change.
 
 So, are companies preparing for today's competition, or for tomorrow's world?
+
+*Source: [G20 Miami summit, Council of the EU](https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/).*

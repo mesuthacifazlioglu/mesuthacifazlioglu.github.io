@@ -25,3 +25,5 @@ So a "sharp decline" and a "return to normal", a "slowdown" and an "increase" ca
 This is a common trap in supplier performance management too. If you compare a service network's KPIs only with the previous year, you may read a good performance after an exceptional year as a failure. Or, the other way round, mistake a mediocre result after a weak year for success.
 
 That is why a scorecard should not rest on a single reference point: year-on-year change, multi-year average, industry average and target need to be read together. **A number says nothing on its own; the benchmark does.**
+
+*Sources: [ODMD press release, 2 December 2026 (PDF, in Turkish)](https://www.odmd.org.tr/folders/2837/categorial1docs/6210/ODMD%20Bas%C4%B1n%20Bulteni%202%20Aral%C4%B1k%202026.pdf), [TurkStat, Consumer Price Index, November 2026 (in Turkish)](https://veriportali.tuik.gov.tr/tr/press/58299).*

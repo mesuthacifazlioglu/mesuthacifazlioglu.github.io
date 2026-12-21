@@ -21,3 +21,5 @@ Peki sigorta tarafında durum farklı mı?
 Sigortalı aracını bıraktığı servisi sigortanın yüzü olarak görür. Markanızı kendi çalışanınız değil, ağınızdaki işletme temsil eder. Bu yüzden ölçeklenen şey ürün değil, standarttır: net KPI'lar, düzenli performans görüşmeleri ve sahadaki ortağın da kazandığı bir model.
 
 Sizce ağ büyürken standardı korumanın en zor kısmı hangisi: doğru ortağı seçmek, ölçmek, yoksa ortağı da kazandırmak?
+
+*Kaynak: [Espressolab hisse devri (Dünya)](https://www.dunya.com/ekonomi/espressolabin-yuzde-70i-1026-milyon-dolara-satildi-yeni-ortak-baeden-haberi-850365).*

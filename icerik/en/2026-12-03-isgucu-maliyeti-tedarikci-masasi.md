@@ -24,3 +24,5 @@ There are two ways to handle it:
 The report has another figure: 58% of companies plan to increase their use of AI. For supplier relationships, I think this is the real question. How much of the efficiency gains will stay with the supplier, and how much will be reflected in price? A contract that does not address this only shares the cost increase.
 
 **Labour cost is no longer just an HR topic.** It is a transformation happening at every link of the supply chain at the same time.
+
+*Source: [Randstad Türkiye, HR Trends 2026 (in Turkish)](https://www.randstad.com.tr/insan-kaynaklari/trendler/ik-trendleri-2026/).*

@@ -38,3 +38,5 @@ As the room to close the gap through pricing narrows, the difference will be mad
 In short, **service network management is no longer an operational topic, it is a strategic one.**
 
 Whether you are a repair shop, a loss adjuster, a policyholder or an insurer, I am curious: over the past year, what do you think inflated the cost of a claim the most?
+
+*Sources: [TSB claims paid, first half (Yeni Asır, in Turkish)](https://www.yeniasir.com.tr/ekonomi/2026/08/16/trafik-ve-kasko-sigortasinda-145-milyar-tl-tazminat-odendi), [TSB premiums, first nine months (Sigorta Gazetesi, in Turkish)](https://sigortagazetesi.com/prim-1-trilyon-tlyi-asti-sigortacilar-9-ayda-enflasyona-yenik-dustu), [SEİK loss adjuster assignments (Anadolu Agency, in Turkish)](https://www.aa.com.tr/tr/ekonomi/trafik-ve-kaskoda-akilli-sistem-ile-agustostan-bu-yana-195-bini-askin-eksper-atamasi-yapildi/4085785).*

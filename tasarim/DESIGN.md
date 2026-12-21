@@ -75,8 +75,8 @@ every chart with no animation.
 Self-authored brief, from Mesut's written brief (no interview):
 
 - Vibe: intelligent, analytical, confident, minimalist, international.
-- Journey: who is writing → what the numbers say this month → what he has written about
-  them → the six fields he covers → who he is → follow along.
+- Journey: who is writing (with his portrait) → this month's three figures → what he has
+  written → a short data summary (the full data story is on `/veriler/`) → the six fields he covers → who he is → follow along.
 - Feeling curve: orientation (calm) → curiosity (the data band opens) → **peak: "premiums
   grew 28%, then inflation took all of it back"** → focus (reading) → orientation (topics)
   → trust (about) → invitation (newsletter).
@@ -84,13 +84,14 @@ Self-authored brief, from Mesut's written brief (no interview):
 
 | Beat | Device | Why |
 |---|---|---|
-| Hero | Static typographic set with a compact index of this month's figures | The first screen states who he is, what he reads and where to start |
-| Data band, insurance | **Signature: sticky scrollytelling deflator.** Three steps (nominal growth, inflation, real growth). The bar chart re-draws at each step | The single engineered peak. The figures come from `veri/rakamlar.yml` and `veri/piyasa.yml`, and the calculation is shown |
-| Data band, auto | 100-cell waffle that fills when it enters view | A different device. The electrified share becomes something you can count |
-| Data band, markets | Live market tape with a status line | It separates live figures (FX, gold, BIST) from monthly releases |
+| Hero | Static typographic set with his portrait and a one-row strip of this month's figures | The first screen states who he is, what he reads and where to start |
+| Home data summary | Static version of the deflator chart, its result and the market tape | Keeps the articles within about one screen of the top |
+| Data page, insurance | **Signature: sticky scrollytelling deflator.** Three steps (nominal growth, inflation, real growth). The bar chart re-draws at each step | The single engineered peak. The figures come from `veri/rakamlar.yml` and `veri/piyasa.yml`, and the calculation is shown |
+| Data page, auto | 100-cell waffle that fills when it enters view | A different device. The electrified share becomes something you can count |
+| Data page and home, markets | Live market tape with a status line | It separates live figures (FX, gold, BIST) from monthly releases |
 | Featured analysis | Editorial lead story with two secondary stories and an index | Reading mode, with no motion |
 | Topics | Six motif tiles. The motif draws on hover or focus | A different visual identity per topic |
-| About | Portrait and a two-column statement | Trust |
+| About | Two-column statement (the portrait is in the hero) | Trust |
 | Newsletter | Inline form with an invitation | It closes the page instead of fading into the footer |
 
 Article pages: a reading progress hairline at the top, charts that animate once when

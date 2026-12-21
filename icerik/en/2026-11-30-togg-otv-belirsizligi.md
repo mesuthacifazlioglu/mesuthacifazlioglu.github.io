@@ -20,3 +20,5 @@ Türkiye's electric vehicle market presents an interesting picture. (Togg is Tü
 In short, buyers decide today, but the final cost of the car depends on regulations a few months away. **In a market with demand this strong, predictability is worth as much as price.**
 
 Would you place an order amid this uncertainty, or wait for things to become clear?
+
+*Sources: [EV import communiqué 2024/22 (Lexpera, in Turkish)](https://www.lexpera.com.tr/resmi-gazete/metin/bazi-elektrikli-araclarin-ithaline-iliskin-teblig-ithalat-2024-22), [BRSA loan decision (Anadolu Agency, in Turkish)](https://www.aa.com.tr/tr/ekonomi/bddk-turkiyede-uretilen-elektrik-motorlu-tasitlara-kullandirilacak-kredilere-iliskin-duzenleme-yapti/3507153), [Togg deliveries (Memurlar.net, in Turkish)](https://www.memurlar.net/haber/1182914/bakan-kacir-dan-togg-byd-ve-made-in-eu-aciklamasi.html), [July 2025 special consumption tax change (Hukuki Haber, in Turkish)](https://www.hukukihaber.net/otomotivde-otv-oranlari-yeniden-belirlendi).*

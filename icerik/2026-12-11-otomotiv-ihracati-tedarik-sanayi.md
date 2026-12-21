@@ -24,3 +24,5 @@ AB'nin Sanayiyi Hızlandırma Yasası, kamu alımlarında ve teşviklerde Avrupa
 Mesele yalnızca Türkiye'nin Avrupa'ya ne kadar ihracat yaptığı değil. Avrupalı üreticilerin Türkiye'den parça almaya devam etme motivasyonu, yeni yatırımların hangi ülkelerde konumlanacağı ve mevcut tedarik zincirlerinin nasıl şekilleneceği de bu sürecin parçası. **Türk otomotiv tedarik sanayisinin denklemi artık sadece kur ve maliyet yönetiminden ibaret değil.**
 
 Sizce Made in Europe düzenlemesinde Türkiye'nin kapsam dışında kalması, Avrupa otomotiv tedarik zincirindeki mevcut konumunu uzun vadede nasıl etkiler?
+
+*Kaynaklar: [OİB kasım ihracat verileri (Dünya)](https://www.dunya.com/sektorler/otomotiv/oib-kasim-rakamlarini-acikladi-otomotiv-ihracati-34-milyar-dolara-ulasti-haberi-850053), [ODMD basın bülteni, 2 Aralık 2026 (PDF)](https://www.odmd.org.tr/folders/2837/categorial1docs/6210/ODMD%20Bas%C4%B1n%20Bulteni%202%20Aral%C4%B1k%202026.pdf), [Avrupa Parlamentosu'nda Made in Europe uzlaşması (Brussels Signal, 15 Aralık 2026, İngilizce)](https://brusselssignal.eu/2026/12/eu-lawmakers-back-counting-british-evs-and-asian-auto-parts-as-made-in-europe/).*

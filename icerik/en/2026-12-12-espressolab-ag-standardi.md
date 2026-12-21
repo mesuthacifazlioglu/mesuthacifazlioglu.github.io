@@ -21,3 +21,5 @@ What about insurance? Is the situation different there?
 A policyholder sees the repairer where they leave their vehicle as the face of the insurer. Your brand is represented not by your own employees, but by the businesses in your network. That is why what scales is not the product, but the standard: clear KPIs, regular performance reviews, and a model in which the field partner also benefits.
 
 As your network grows, which is the hardest part of keeping the standard: choosing the right partner, measuring them, or making sure the partner also profits?
+
+*Source: [Espressolab share transfer (Dünya, in Turkish)](https://www.dunya.com/ekonomi/espressolabin-yuzde-70i-1026-milyon-dolara-satildi-yeni-ortak-baeden-haberi-850365).*

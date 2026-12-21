@@ -52,4 +52,4 @@ Satış adedi düşerken araç karışımı hızla dönüşüyor. Bugün satıla
 
 Sizce servis ağlarında elektrifiye araç dönüşümüne en hazırlıksız alan hangisi: insan kaynağı mı, ekipman mı, parça tedariki mi?
 
-*Kaynaklar: [ODMD Ocak–Kasım 2026 verileri](https://www.odmd.org.tr/), [EPDK Şarj Hizmeti Piyasası Ekim 2026 raporu](https://www.epdk.gov.tr/).*
+*Kaynaklar: [ODMD Ocak–Kasım 2026 verileri](https://www.odmd.org.tr/folders/2837/categorial1docs/6210/ODMD%20Bas%C4%B1n%20Bulteni%202%20Aral%C4%B1k%202026.pdf), [EPDK Şarj Hizmeti Piyasası Ekim 2026 raporu](https://www.epdk.gov.tr/).*
