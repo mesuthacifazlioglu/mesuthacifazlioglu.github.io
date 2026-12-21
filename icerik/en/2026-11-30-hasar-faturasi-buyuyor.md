@@ -7,6 +7,8 @@ sira: 2
 rakam: "+43.8%"
 rakam_aciklama: Motor TPL and casco claims paid, H1
 kapak: /resimler/hasar-faturasi-buyuyor-kapak-en.jpg
+seo_baslik: "Why motor insurance claims costs are rising in Türkiye"
+seo_ozet: "Vehicle sales fell 15.3% in January–October 2026, yet motor claims paid rose 43.8% in the first half. The driver is cost per claim, not the number of claims."
 ---
 
 New car sales in Türkiye have been falling for 9 months. **The claims bill, however, is growing faster than ever.**

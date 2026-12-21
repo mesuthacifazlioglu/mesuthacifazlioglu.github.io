@@ -26,6 +26,15 @@ content:
         label: Özet (ana sayfadaki kartta görünür, 1-2 cümle)
         type: text
         required: true
+      - name: seo_baslik
+        label: Google başlığı (isteğe bağlı, en çok 60 karakter; insanların arayacağı kelimelerle)
+        type: string
+      - name: seo_ozet
+        label: Google açıklaması (isteğe bağlı, en çok 155 karakter)
+        type: text
+      - name: guncelleme
+        label: Güncelleme tarihi (isteğe bağlı; yazı sonradan değiştiyse, ör. 2026-12-22)
+        type: string
       - name: linkedin
         label: LinkedIn gönderi linki (isteğe bağlı)
         type: string
@@ -100,6 +109,15 @@ content:
         label: Summary
         type: text
         required: true
+      - name: seo_baslik
+        label: Search title (optional, up to 60 characters, in words people search for)
+        type: string
+      - name: seo_ozet
+        label: Search description (optional, up to 155 characters)
+        type: text
+      - name: guncelleme
+        label: Updated on (optional; if the post changed after publishing, e.g. 2026-12-22)
+        type: string
       - name: linkedin
         label: LinkedIn post URL (optional)
         type: string

@@ -4,6 +4,8 @@ kategori: Otomotiv
 ozet: Elektrikli araçta ithalat kısıtlı, uzun vadeli kredi avantajı fiilen tek markada ve talep arzı aşıyor. Teslimatın yılbaşına denk gelmesi nihai maliyeti belirsiz kılıyor.
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/
 kapak: /resimler/togg-otv-belirsizligi-kapak.jpg
+seo_baslik: "Togg ÖTV belirsizliği: Bugün sipariş versen hangi vergiyi ödersin?"
+seo_ozet: "Elektrikli araçta %25 ÖTV dilimi 1.650.000 TL vergisiz fiyat sınırına bağlı. Togg teslimatı ocak ayını bulunca nihai fiyat neden bugünden bilinmiyor?"
 ---
 
 **Bugün Togg sipariş etsen, hangi vergiyle teslim alacağını bilmiyorsun.**

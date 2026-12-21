@@ -4,6 +4,8 @@ kategori: Liderlik
 ozet: "Her KPI'ın bir sahibi olmalı: formülü tanımlayan, sayı kötüye giderse harekete geçen ve hedef tutunca sorumluluğu alan bir kişi. Sahibi olmayan gösterge rakamdır."
 linkedin:
 kapak: /resimler/tablo-var-sahibi-yok-kpi-kapak.jpg
+seo_baslik: "KPI sahipliği nedir? Her gösterge için üç soru"
+seo_ozet: "KPI sahibi, formülü tanımlayan, sayı kötüye gidince harekete geçen ve sonucu üstlenen kişidir. Göstergelerin sahipsiz kalmaması için sorulacak üç soru."
 ---
 
 Yıl sonu toplantılarında KPI tablosu hep doludur. Sahibi olan satır ise çoğu zaman boş.

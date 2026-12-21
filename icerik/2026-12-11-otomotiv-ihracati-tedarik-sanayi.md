@@ -7,6 +7,8 @@ rakam: "%38,5"
 rakam_aciklama: 11 ayda otomotiv ihracatında tedarik sanayinin payı
 sira: 2
 kapak: /resimler/otomotiv-ihracati-tedarik-sanayi-kapak.jpg
+seo_baslik: "Otomotiv ihracatı 2026: Tedarik sanayinin payı %38,5"
+seo_ozet: "Otomotiv ihracatı kasımda 3,42, ilk 11 ayda 38,59 milyar dolar oldu. En büyük kalem tedarik sanayi. Made in Europe düzenlemesi Türkiye'yi nasıl etkiler?"
 ---
 
 Kasımda iç pazarda otomobil ve hafif ticari araç satışları %29,3 düştü. **Otomotiv ise yine Türkiye'nin 1 numaralı ihracatçı sektörü oldu.** Asıl dikkat çeken, ihracatın en büyük kalemi.

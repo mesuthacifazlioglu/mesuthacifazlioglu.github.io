@@ -4,6 +4,8 @@ kategori: Liderlik
 ozet: "A low number of complaints alone is not success. Is the customer who never complains coming back? Read their silence together with repeat business, renewals and claim file duration."
 linkedin:
 kapak: /resimler/sessiz-musteri-sikayet-kpi-kapak-en.jpg
+seo_baslik: "Do fewer customer complaints mean happier customers?"
+seo_ozet: "One in three consumers switches to a competitor after a bad experience without giving feedback. Why complaint KPIs need renewal and repeat business data."
 ---
 
 If your complaint count is falling, take one more look before you celebrate. Sometimes customers do not complain. They simply leave.

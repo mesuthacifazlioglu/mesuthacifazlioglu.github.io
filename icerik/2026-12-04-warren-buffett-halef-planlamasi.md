@@ -6,6 +6,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75345270141003284
 rakam: "1 trilyon $"
 rakam_aciklama: Altmış yılda kurulan holdingin değeri
 kapak: /resimler/warren-buffett-halef-planlamasi-kapak.jpg
+seo_baslik: "Warren Buffett'ın halef planlaması: Liderler için bir ders"
+seo_ozet: "Buffett halefini 2021'de açıkladı, CEO'luğu 2026 başında devretti. Berkshire Hathaway'deki sürprizsiz geçişten kurumlar için halef planlaması dersi."
 ---
 
 11 yaşında ilk hissesini aldı. 96 yaşında, yokluğunda da işleyecek bir şirket bırakarak aramızdan ayrıldı.

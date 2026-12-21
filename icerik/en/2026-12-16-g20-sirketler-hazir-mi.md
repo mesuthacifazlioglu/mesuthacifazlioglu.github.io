@@ -4,6 +4,8 @@ kategori: Ekonomi
 ozet: "Growth, AI and energy security, the headline themes of the G20 in Miami, are also on companies' agendas. Are we preparing for today's competition, or for tomorrow's world?"
 linkedin:
 kapak: /resimler/g20-sirketler-hazir-mi-kapak-en.jpg
+seo_baslik: "G20 Miami Summit 2026: three themes for companies"
+seo_ozet: "Growth, AI and energy security led the G20 Miami Summit on 14-15 December 2026. What the three themes mean for company strategy and leadership."
 ---
 
 Countries discussed the future at the G20. How ready are companies?

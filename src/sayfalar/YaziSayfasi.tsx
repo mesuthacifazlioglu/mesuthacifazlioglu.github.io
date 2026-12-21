@@ -12,51 +12,51 @@ import { kategoriAdi, kategoriKonusu, konuYolu } from "../lib/konular.ts";
 import { govdeParcalari } from "../lib/markdown.ts";
 import { BULTEN_METNI, METIN, SITE_METNI } from "../lib/metinler.ts";
 import { LINKEDIN, PORTRE, SITE, YAZAR } from "../lib/site.ts";
-import { mutlak, ustveri } from "../lib/ustveri.ts";
+import { mutlak, sayfaBasligi, ustveri } from "../lib/ustveri.ts";
+import { graf, izYolu, siteRef, yazarRef } from "../lib/yapisalVeri.ts";
 
 export function yaziUstveri(yazi: Yazi) {
   return ustveri({
     dil: yazi.dil,
-    baslik: `${yazi.baslik} | ${YAZAR}`,
-    aciklama: yazi.ozet,
+    baslik: sayfaBasligi(yazi.seoBaslik || yazi.baslik),
+    aciklama: yazi.seoOzet || yazi.ozet,
+    paylasim: { baslik: yazi.baslik, aciklama: yazi.ozet },
     yol: yazi.url,
     karsiYol: karsiYazi(yazi)?.url,
     gorsel: kapakAdresi(yazi),
-    yayin: { tarih: yazi.tarih, bolum: kategoriAdi(yazi.kategori, yazi.dil) },
+    yayin: { tarih: yazi.tarih, guncelleme: yazi.guncelleme, bolum: kategoriAdi(yazi.kategori, yazi.dil) },
   });
 }
 
-function jsonLd(yazi: Yazi): object[] {
+function jsonLd(yazi: Yazi): object {
   const { dil } = yazi;
   const url = SITE + yazi.url;
   const konu = kategoriKonusu(yazi.kategori);
-  const iz = [
-    { name: METIN[dil].analizler, item: SITE + SITE_METNI[dil].yazi_kok },
-    ...(konu ? [{ name: konu.ad[dil], item: SITE + konuYolu(konu, dil) }] : []),
-    { name: yazi.baslik, item: url },
-  ];
-  return [
+  return graf(
+    dil,
     {
-      "@context": "https://schema.org",
       "@type": "Article",
+      "@id": `${url}#article`,
       headline: yazi.baslik,
-      description: yazi.ozet,
+      ...(yazi.seoBaslik && { alternativeHeadline: yazi.seoBaslik }),
+      description: yazi.seoOzet || yazi.ozet,
       datePublished: yazi.tarih,
-      dateModified: yazi.tarih,
+      dateModified: yazi.guncelleme,
       image: mutlak(kapakAdresi(yazi)),
       inLanguage: dil,
       articleSection: kategoriAdi(yazi.kategori, dil),
       wordCount: yazi.kelime,
-      author: { "@type": "Person", name: YAZAR, url: `${SITE}/`, sameAs: [LINKEDIN] },
-      publisher: { "@type": "Person", name: YAZAR, url: `${SITE}/` },
+      author: yazarRef,
+      publisher: yazarRef,
+      isPartOf: siteRef,
       mainEntityOfPage: url,
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: iz.map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
-    },
-  ];
+    izYolu(dil, [
+      { ad: METIN[dil].analizler, yol: SITE_METNI[dil].yazi_kok },
+      ...(konu ? [{ ad: konu.ad[dil], yol: konuYolu(konu, dil) }] : []),
+      { ad: yazi.baslik, yol: yazi.url },
+    ]),
+  );
 }
 
 export async function YaziSayfasi({ yazi }: { yazi: Yazi }) {
@@ -72,7 +72,7 @@ export async function YaziSayfasi({ yazi }: { yazi: Yazi }) {
   return (
     <>
       <OkumaCubugu />
-      <Sayfa dil={dil} yol={yazi.url} karsiYol={karsi?.url} aktif="analiz" jsonLd={jsonLd(yazi)}>
+      <Sayfa dil={dil} yol={yazi.url} karsiYol={karsi?.url} aktif="analiz" jsonLd={[jsonLd(yazi)]}>
         <article>
           <header className="yazi-bas">
             <div className="wrap">
@@ -98,6 +98,11 @@ export async function YaziSayfasi({ yazi }: { yazi: Yazi }) {
                     </div>
                   </Link>
                   <time dateTime={yazi.tarih}>{tarihMetni(yazi.tarih, dil)}</time>
+                  {yazi.guncelleme !== yazi.tarih && (
+                    <span>
+                      {m.guncellendi} <time dateTime={yazi.guncelleme}>{tarihMetni(yazi.guncelleme, dil)}</time>
+                    </span>
+                  )}
                   <span>
                     {yazi.dakika} {m.dk}
                   </span>

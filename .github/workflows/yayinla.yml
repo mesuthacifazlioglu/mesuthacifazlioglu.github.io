@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      hepsini_bildir:
+        description: "Bing'e yalnizca yenileri degil, butun sayfalari bildir"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -48,3 +53,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  bildir:
+    needs: yayinla
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    continue-on-error: true  # arama motoru yanit vermezse yayin basarisiz sayilmaz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+      - run: mkdir -p out && tar -xf artifact.tar -C out
+      - name: Yeni sayfalari Bing'e bildir (IndexNow)
+        run: node araclar/indexnow.mjs ${{ inputs.hepsini_bildir && 'hepsi' || '' }}

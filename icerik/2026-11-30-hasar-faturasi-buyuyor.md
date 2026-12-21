@@ -7,6 +7,8 @@ sira: 2
 rakam: "+%43,8"
 rakam_aciklama: Trafik ve kaskoda ödenen tazminat, ilk 6 ay
 kapak: /resimler/hasar-faturasi-buyuyor-kapak.jpg
+seo_baslik: "Kasko ve trafik sigortası hasar maliyetleri neden artıyor?"
+seo_ozet: "Ocak–Ekim 2026'da araç satışları %15,3 düşerken trafik ve kaskoda ödenen tazminat ilk 6 ayda %43,8 arttı. Neden dosya sayısı değil, dosya başına maliyet."
 ---
 
 Yeni araç satışları 9 aydır düşüyor. **Hasar faturası ise hiç olmadığı kadar hızlı büyüyor.**

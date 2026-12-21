@@ -8,6 +8,8 @@ rakam_aciklama: Yapay zekâyı fazla kullanıyor görünme baskısı
 sira: 1
 kapak: /resimler/lider-ekip-algi-farki-kapak.jpg
 konular: [teknoloji]
+seo_baslik: "Yapay zekânın kazandırdığı zaman nereye gidiyor?"
+seo_ozet: "DHR Global 7 ülkede 1.506 bilgi çalışanına sordu: Yapay zekânın kazandırdığı zaman çoğu kez yeni işe dönüşüyor. Yöneticilerin %43'ü \"AI tiyatrosu\" baskısında."
 ---
 
 DHR Global'in 3 Aralık'ta yayımladığı araştırma, 7 ülkede 1.506 bilgi çalışanına bunu sordu. Cevap düşündürücü: Kazanılan zaman çoğu zaman kapasiteye değil, **yeni işe** dönüşüyor.

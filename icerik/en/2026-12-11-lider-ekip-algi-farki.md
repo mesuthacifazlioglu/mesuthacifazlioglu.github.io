@@ -8,6 +8,8 @@ rakam_aciklama: "Feel pressure to appear to overuse AI"
 sira: 1
 kapak: /resimler/lider-ekip-algi-farki-kapak-en.jpg
 konular: [teknoloji]
+seo_baslik: "Where does the time saved by AI go?"
+seo_ozet: "DHR Global asked 1,506 knowledge workers in 7 countries: time saved by AI often turns into new work, and 43% of managers feel pressure to perform \"AI theatre\"."
 ---
 
 A study published by DHR Global on 3 December put exactly this question to 1,506 knowledge workers across 7 countries. The answer is thought-provoking: the time saved often turns not into capacity, but into **new work**.

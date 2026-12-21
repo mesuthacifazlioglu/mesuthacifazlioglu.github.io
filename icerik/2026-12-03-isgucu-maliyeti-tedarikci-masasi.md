@@ -6,6 +6,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75341365544248565
 rakam: "%69"
 rakam_aciklama: İşgücü maliyetini en büyük tehdit gören şirketler
 kapak: /resimler/isgucu-maliyeti-tedarikci-masasi-kapak.jpg
+seo_baslik: "İşgücü maliyeti artışı tedarikçi fiyatlarına nasıl yansıyor?"
+seo_ozet: "Şirketlerin %69'u işgücü maliyetini en büyük tehdit görüyor. Tedarikçinin fiyat revizyonu talebi, endekse ve performansa bağlı sözleşmeyle nasıl yönetilir?"
 ---
 
 Şirketlerin %69'u işgücü maliyetini en büyük tehdit olarak görüyor. **Peki tedarikçilerinizin kaçı aynı şeyi düşünüyor?**

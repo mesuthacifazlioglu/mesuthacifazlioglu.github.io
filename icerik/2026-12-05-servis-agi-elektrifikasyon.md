@@ -7,6 +7,8 @@ rakam: "2'de 1"
 rakam_aciklama: Satılan her iki yeni otomobilden biri elektrifiye
 kapak: /resimler/servis-agi-elektrifikasyon-kapak.jpg
 konular: [servis-agi]
+seo_baslik: "Elektrikli ve hibrit araçlar servis ağlarını nasıl değiştiriyor?"
+seo_ozet: "Ocak–Kasım 2026'da satılan otomobillerin yarısından fazlası hibrit ya da elektrikli. Servis ağında teknisyen, ADAS kalibrasyonu ve batarya süreci nasıl planlanmalı?"
 ---
 
 Otomotiv pazarı küçülüyor ama servis ağlarının işi kolaylaşmıyor. **Aksine, şekil değiştiriyor.** Satılan araç sayısı düşerken satılan araçların ne olduğu hızla değişiyor. Bu da servis ağı planlamasının temel sorusunu değiştiriyor.

@@ -4,6 +4,8 @@ kategori: Teknoloji
 ozet: "AI is making knowing and calculating cheaper, but it is not making the body shop technician any cheaper. In claims management, value will concentrate in four areas: data, trust, capacity and experience."
 linkedin:
 kapak: /resimler/zeka-bedavalasinca-deger-kapak-en.jpg
+seo_baslik: "How AI will change insurance claims management"
+seo_ozet: "AI makes analysis cheaper, not the body shop technician. Four areas where value will concentrate in claims: data, trust, physical capacity and experience."
 ---
 
 Today, AI runs an analysis in seconds, writes a report in minutes and interprets a claim photo instantly. In other words, "knowing" and "calculating" are getting cheaper fast. Yet in the field I see something very clear every day: Intelligence is getting cheaper, but the body shop technician is not.

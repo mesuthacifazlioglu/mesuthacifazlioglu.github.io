@@ -4,6 +4,8 @@ kategori: Pazarlama
 ozet: "Sarelle's cut-glass jars once became six-piece glass sets in Turkish homes. Some ideas for a second life for the new bear-shaped jar: a night light, a piggy-bank lid and a collectible series."
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7533410642335199232/
 kapak: /resimler/ambalaj-kapak.jpg
+seo_baslik: "Reusable packaging as brand strategy: the Sarelle jar example"
+seo_ozet: "Sarelle's cut-glass jars became six-piece glass sets in Turkish homes. How reusable packaging creates a second purchase, and ideas for the new bear-shaped jar."
 ---
 
 Years ago I had the chance, if only briefly, to get to know Sarelle, a Turkish hazelnut spread brand, from the inside. What stayed with me most from that time was not the product, but the story of its packaging.

@@ -7,6 +7,8 @@ rakam: "38.5%"
 rakam_aciklama: "Supplier industry share of automotive exports in 11 months"
 sira: 2
 kapak: /resimler/otomotiv-ihracati-tedarik-sanayi-kapak-en.jpg
+seo_baslik: "Türkiye automotive exports 2026: suppliers' share is 38.5%"
+seo_ozet: "Exports reached $3.42 billion in November and $38.59 billion in 11 months, led by the supplier industry. What Made in Europe rules could mean for Türkiye."
 ---
 
 In November, domestic sales of passenger cars and light commercial vehicles fell by 29.3%. **Automotive, however, was once again Türkiye's number one exporting sector.** What really stands out is the largest export item.

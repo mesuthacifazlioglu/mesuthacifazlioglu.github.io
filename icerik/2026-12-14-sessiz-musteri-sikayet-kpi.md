@@ -4,6 +4,8 @@ kategori: Liderlik
 ozet: "Düşük şikâyet tek başına başarı değildir. Şikâyet etmeyen müşteri ikinci kez geliyor mu? Sessizliği tekrar tercih, yenileme ve dosya süresiyle birlikte okuyun."
 linkedin:
 kapak: /resimler/sessiz-musteri-sikayet-kpi-kapak.jpg
+seo_baslik: "Müşteri şikâyeti azalıyorsa memnuniyet artıyor mu?"
+seo_ozet: "Her üç tüketiciden biri kötü deneyimden sonra geri bildirim vermeden rakibe geçiyor. Şikâyet KPI'ı neden yenileme ve tekrar tercihle birlikte okunmalı?"
 ---
 
 Şikâyet sayınız düşüyorsa sevinmeden önce bir kez daha bakın. Müşteri bazen şikâyet etmez, sadece gider.

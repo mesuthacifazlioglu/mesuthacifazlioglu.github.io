@@ -4,6 +4,8 @@ kategori: Liderlik
 ozet: "Every KPI needs an owner: a person who defines the formula, acts when the number goes the wrong way, and takes responsibility when the target is met. A metric without an owner is just a number."
 linkedin:
 kapak: /resimler/tablo-var-sahibi-yok-kpi-kapak-en.jpg
+seo_baslik: "What is KPI ownership? Three questions for every metric"
+seo_ozet: "A KPI owner defines the formula, acts when the number gets worse and takes responsibility for the result. Three questions that stop metrics going unowned."
 ---
 
 The KPI table is always full at year-end meetings. The row with an owner, though, is often empty.

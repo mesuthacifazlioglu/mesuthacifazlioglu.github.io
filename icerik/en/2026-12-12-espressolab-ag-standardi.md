@@ -5,6 +5,8 @@ ozet: "70% of Espressolab was transferred to UAE-based MAIR Group. Most of its 4
 linkedin:
 kapak: /resimler/espressolab-ag-standardi-kapak-en.jpg
 konular: [servis-agi]
+seo_baslik: "Espressolab sells 70% to MAIR Group: a franchise network lesson"
+seo_ozet: "UAE-based MAIR Group bought 70% of Espressolab for about $102.6 million. Around 93% of stores are franchised. How do you keep standards as a network grows?"
 ---
 
 A coffee chain does not operate 93 of every 100 of its branches itself. And that is exactly why it has reached a value of more than $100 million.

@@ -9,6 +9,7 @@ import { METIN, SITE_METNI, type Dil } from "../lib/metinler.ts";
 import { LINKEDIN, PORTRE, SITE, YAZAR } from "../lib/site.ts";
 import { ustveri } from "../lib/ustveri.ts";
 import { yamlOku } from "../lib/veri.ts";
+import { graf, izYolu, siteRef, yazarRef } from "../lib/yapisalVeri.ts";
 
 type IkiDilli<K extends string, T> = Record<`${K}_${Dil}`, T>;
 
@@ -28,6 +29,14 @@ function zorunlu<T>(dosya: string): T {
 const oteki = (dil: Dil): Dil => (dil === "tr" ? "en" : "tr");
 const cvYollari = (dil: Dil) => ({ dil, yol: SITE_METNI[dil].cv, karsiYol: SITE_METNI[oteki(dil)].cv });
 const hkYollari = (dil: Dil) => ({ dil, yol: SITE_METNI[dil].hk, karsiYol: SITE_METNI[oteki(dil)].hk });
+
+function profilVerisi(dil: Dil, ad: string, yol: string) {
+  return graf(
+    dil,
+    { "@type": "ProfilePage", url: SITE + yol, name: `${ad} | ${YAZAR}`, inLanguage: dil, isPartOf: siteRef, mainEntity: yazarRef },
+    izYolu(dil, [{ ad, yol }]),
+  );
+}
 
 function Profil({ yan, children }: { yan: ReactNode; children: ReactNode }) {
   return (
@@ -58,11 +67,10 @@ function DuzListe({ ogeler = [] }: { ogeler?: string[] }) {
 /* ---------- Özgeçmiş ---------- */
 
 export function cvUstveri(dil: Dil) {
-  const cv = zorunlu<Ozgecmis>("ozgecmis.yml");
   return ustveri({
     ...cvYollari(dil),
-    baslik: `${dil === "tr" ? "Özgeçmiş" : "CV"} | ${YAZAR}`,
-    aciklama: cv[`ozet_${dil}`].trim(),
+    baslik: `${YAZAR} ${dil === "tr" ? "Özgeçmiş: Tedarik ve Hizmet Ağı Yönetimi" : "CV: Vendor and Network Management"}`,
+    aciklama: SITE_METNI[dil].cv_aciklama,
     tur: "profile",
   });
 }
@@ -70,20 +78,8 @@ export function cvUstveri(dil: Dil) {
 export function CvSayfasi({ dil }: { dil: Dil }) {
   const T = (tr: string, en: string) => (dil === "tr" ? tr : en);
   const cv = zorunlu<Ozgecmis>("ozgecmis.yml");
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    url: SITE + SITE_METNI[dil].cv,
-    mainEntity: {
-      "@type": "Person",
-      name: YAZAR,
-      jobTitle: cv[`unvan_${dil}`],
-      sameAs: [LINKEDIN],
-      image: `${SITE}/assets/mesut.jpg`,
-    },
-  };
   return (
-    <Sayfa {...cvYollari(dil)} aktif="cv" jsonLd={[jsonLd]}>
+    <Sayfa {...cvYollari(dil)} aktif="cv" jsonLd={[profilVerisi(dil, SITE_METNI[dil].menu_cv, SITE_METNI[dil].cv)]}>
       <header className="sayfa-bas">
         <div className="wrap">
           <h1>{YAZAR}</h1>
@@ -168,11 +164,10 @@ export function CvSayfasi({ dil }: { dil: Dil }) {
 /* ---------- Hakkımda ---------- */
 
 export function hakkimdaUstveri(dil: Dil) {
-  const hk = zorunlu<Hakkimda>("hakkimda.yml");
   return ustveri({
     ...hkYollari(dil),
-    baslik: `${dil === "tr" ? "Hakkımda" : "About"} | ${YAZAR}`,
-    aciklama: hk[`giris_${dil}`].trim(),
+    baslik: `${YAZAR} ${dil === "tr" ? "kimdir?" : "| About"}`,
+    aciklama: SITE_METNI[dil].hk_aciklama,
     tur: "profile",
   });
 }
@@ -184,7 +179,7 @@ export function HakkimdaSayfasi({ dil }: { dil: Dil }) {
   const t = SITE_METNI[dil];
   const hk = zorunlu<Hakkimda>("hakkimda.yml");
   return (
-    <Sayfa {...hkYollari(dil)} aktif="hk">
+    <Sayfa {...hkYollari(dil)} aktif="hk" jsonLd={[profilVerisi(dil, t.menu_hakkimda, t.hk)]}>
       <header className="sayfa-bas">
         <div className="wrap">
           <h1>{T("Hakkımda", "About me")}</h1>

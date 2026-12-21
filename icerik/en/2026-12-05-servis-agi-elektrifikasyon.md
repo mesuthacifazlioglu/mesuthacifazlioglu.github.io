@@ -7,6 +7,8 @@ rakam: "1 in 2"
 rakam_aciklama: new cars sold is electrified
 kapak: /resimler/servis-agi-elektrifikasyon-kapak-en.jpg
 konular: [servis-agi]
+seo_baslik: "How EVs and hybrids are reshaping repair networks in Türkiye"
+seo_ozet: "More than half of the cars sold in Türkiye in January–November 2026 were hybrid or electric. What that means for technicians, ADAS calibration and battery safety."
 ---
 
 The automotive market is shrinking, but the job of service networks is not getting any easier. **On the contrary, it is changing shape.** While the number of vehicles sold is falling, what those vehicles are is changing fast. And that changes the core question of service network planning.
