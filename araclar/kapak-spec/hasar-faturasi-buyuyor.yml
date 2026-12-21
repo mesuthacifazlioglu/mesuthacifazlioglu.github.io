@@ -1,1 +1,1 @@
-{"ust": "Sigorta · Hasar Maliyeti", "baslik": "Araç satışları düşüyor, {hasar faturası büyüyor.}", "alt": "Büyüyen şey dosya sayısı değil, dosya başına maliyet."}
+{"ust": "Sigorta · Hasar Maliyeti", "baslik": "Araç satışları düşüyor, {hasar faturası büyüyor.}", "alt": "Büyüyen şey dosya sayısı değil, dosya başına maliyet.", "gorsel": "cubuk", "zemin": "sigorta", "aciklama": "Trafik ve kasko, ilk 6 ay, yıllık değişim", "veri": [{"ad": "Ödenen tazminat", "deger": 43.8, "yazi": "+%43,8", "vurgu": true}, {"ad": "Mağdur sayısı", "deger": 7, "yazi": "+%7"}]}

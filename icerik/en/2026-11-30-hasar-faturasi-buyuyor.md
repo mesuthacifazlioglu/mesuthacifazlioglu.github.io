@@ -11,8 +11,6 @@ kapak: /resimler/hasar-faturasi-buyuyor-kapak-en.jpg
 
 New car sales in Türkiye have been falling for 9 months. **The claims bill, however, is growing faster than ever.**
 
-![Car sales are falling, the claims bill is growing: infographic with ODMD, TSB and SEİK data (in Turkish)](/resimler/hasar-faturasi-infografik.jpg)
-
 Putting the latest figures side by side reveals a striking picture:
 
 - ODMD (Automotive Distributors' Association): the passenger car and light commercial vehicle market shrank 15.3% in January–October 2026. The decline in October alone was 30.8%.

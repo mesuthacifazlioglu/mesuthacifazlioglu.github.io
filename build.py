@@ -1029,6 +1029,7 @@ def veri_topla(dil):
     c = sayi_tr(enf.get("yillik"))
     if n is not None and c is not None:
         d["nominal"], d["tufe"] = n, c
+        d["nominal_ond"] = len((re.search(r"\.(\d+)", str(d["sig_buyume"].get("deger_en"))) or [0, ""])[1])  # kaynaktaki basamak sayısı
         d["reel"] = ((1 + n / 100) / (1 + c / 100) - 1) * 100
     tt, tn = sayi_en(d.get("sig_tutar", {}).get("deger_en")), sayi_en(d.get("sig_tutar_nonlife", {}).get("deger_en"))
     if tt and tn and 0 < tn < tt:
@@ -1071,6 +1072,7 @@ def deflator_html(d, dil, kisa=False):
         return ""
     tr, m = dil == "tr", M[dil]
     n, c, r = d["nominal"], d["tufe"], d["reel"]
+    no = d["nominal_ond"]
     k = d["sig_buyume"]
     donem_sig = veri_al(k, "aciklama", dil)
     enf = d["enf"]
@@ -1085,32 +1087,32 @@ def deflator_html(d, dil, kisa=False):
         neg = " negatif" if v < 0 else ""
         return (f'<div class="cubuk {sinif}{neg}"><div class="cubuk-ad">{ad}<small>{kucuk}</small></div>'
                 f'<div class="iz" style="--sifir:{sifir:.2f}%;--sol:{sol:.2f}%;--gen:{gen:.2f}%"><span class="dolgu"></span>'
-                f'<span class="deger num">{bicim(v, dil, 2 if sinif != "c-reel" else 1, isaret=sinif != "c-enf")}</span></div></div>')
+                f'<span class="deger num">{bicim(v, dil, {"c-nom": no, "c-enf": 2}.get(sinif, 1), isaret=sinif != "c-enf")}</span></div></div>')
     geride = r < 0  # metin veriye göre değişir; prim verisi poliçe adedi hakkında bir şey söylemez
     if tr:
         adim = [
             ("Sigorta sektörü büyüyor gibi görünüyor." if geride else "Sigorta primleri büyüyor.",
-             f"Türkiye'de sigorta prim üretimi {e(donem_sig.split(',')[0])} döneminde <strong>{e(tutar)}</strong> oldu. Bir yıl öncesine göre artış <strong>{bicim(n, dil, 2)}</strong>."),
+             f"Türkiye'de sigorta prim üretimi {e(donem_sig.split(',')[0])} döneminde <strong>{e(tutar)}</strong> oldu. Bir yıl öncesine göre artış <strong>{bicim(n, dil, no)}</strong>."),
             ("Ama enflasyon daha yüksek." if geride else "Bunun bir kısmı enflasyon.",
              f"Yıllık enflasyon <strong>{bicim(c, dil, 2, isaret=False)}</strong> ({e(donem_enf)}, TÜİK). "
              + ("Prim büyümesi enflasyonun gerisinde kaldı." if geride else "Prim büyümesi enflasyonun üzerinde.")),
             ("Enflasyondan arındırınca büyüme kayboluyor." if geride else "Enflasyondan arındırınca kalan büyüme.",
              f"Reel değişim yaklaşık <strong>{bicim(r, dil, 1)}</strong>. Bence fark artık hasar ve tedarik tarafında yaratılacak."),
         ]
-        formul = (f"Hesap: (1 + {bicim(n, dil, 2, False, False)} / 100) ÷ (1 + {bicim(c, dil, 2, False, False)} / 100) − 1. "
+        formul = (f"Hesap: (1 + {bicim(n, dil, no, False, False)} / 100) ÷ (1 + {bicim(c, dil, 2, False, False)} / 100) − 1. "
                   f"Kaba bir yaklaşımdır: prim büyümesi {e(donem_sig.split(',')[0])} kümülatif, enflasyon {e(donem_enf)} yıllık; dönemler birebir örtüşmez. Prim verisi poliçe adedini göstermez.")
         adlar = [("Nominal prim büyümesi", f"TSB, {donem_sig.split(',')[0]}"), ("Yıllık enflasyon", f"TÜİK, {donem_enf}"), ("Reel büyüme", "Hesaplanan, yaklaşık")]
     else:
         adim = [
             ("The insurance sector looks like it is growing." if geride else "Insurance premiums are growing.",
-             f"Gross written premiums in Turkey reached <strong>{e(tutar)}</strong> in {e(donem_sig.split(',')[0])}. That is <strong>{bicim(n, dil, 2)}</strong> on a year earlier."),
+             f"Gross written premiums in Turkey reached <strong>{e(tutar)}</strong> in {e(donem_sig.split(',')[0])}. That is <strong>{bicim(n, dil, no)}</strong> on a year earlier."),
             ("But inflation is higher." if geride else "Part of that is inflation.",
              f"Annual inflation was <strong>{bicim(c, dil, 2, isaret=False)}</strong> ({e(donem_enf)}, TurkStat). "
              + ("Premium growth lagged behind inflation." if geride else "Premium growth outpaced inflation.")),
             ("Adjust for inflation and the growth disappears." if geride else "What is left after inflation.",
              f"Real change is roughly <strong>{bicim(r, dil, 1)}</strong>. In my view, the difference now has to be made in claims and procurement."),
         ]
-        formul = (f"Method: (1 + {bicim(n, dil, 2, False, False)} / 100) ÷ (1 + {bicim(c, dil, 2, False, False)} / 100) − 1. "
+        formul = (f"Method: (1 + {bicim(n, dil, no, False, False)} / 100) ÷ (1 + {bicim(c, dil, 2, False, False)} / 100) − 1. "
                   f"A rough approximation: premium growth is cumulative for {e(donem_sig.split(',')[0])}, inflation is the {e(donem_enf)} annual rate, so the periods do not match exactly. Premium data does not show the number of policies.")
         adlar = [("Nominal premium growth", f"TSB, {donem_sig.split(',')[0]}"), ("Annual inflation", f"TurkStat, {donem_enf}"), ("Real growth", "Derived, approximate")]
     adim_html = "".join(
@@ -1240,6 +1242,159 @@ def kaynaklar_html(dil):
     return f'<div class="kaynaklar"><span>{M[dil]["kaynaklar"]}:</span>{linkler}</div>'
 
 
+# ---------------------------------------------------------------- Aylık karne
+
+AYLAR = {"tr": "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split(),
+         "en": "January February March April May June July August September October November December".split()}
+
+
+def karne_oku():
+    """veri/karne.yml'deki son 12 ay, eskiden yeniye. Boş ya da okunamayan alan None olur ve boş gösterilir."""
+    aylar = []
+    for k in yml("karne.yml").get("aylar") or []:
+        m_ = re.fullmatch(r"(\d{4})-(\d{1,2})", str(k.get("ay", "")).strip())
+        if not m_ or not 1 <= int(m_.group(2)) <= 12:
+            print(f"Uyarı: karne.yml içinde ay okunamadı: {k.get('ay')!r}")
+            continue
+        x = {"yil": int(m_.group(1)), "ay": int(m_.group(2))}
+        for a in ("prim_toplam", "prim_artis", "tufe_aylik", "tufe_yillik", "arac", "arac_gecen_yil", "hibrit", "elektrikli"):
+            v = k.get(a)
+            x[a] = float(v) if isinstance(v, (int, float)) else sayi_tr(v)
+        x["reel"] = (((1 + x["prim_artis"] / 100) / (1 + x["tufe_yillik"] / 100) - 1) * 100
+                     if None not in (x["prim_artis"], x["tufe_yillik"]) else None)
+        x["elektrifiye"] = x["hibrit"] + x["elektrikli"] if None not in (x["hibrit"], x["elektrikli"]) else None
+        x["arac_degisim"] = (x["arac"] / x["arac_gecen_yil"] - 1) * 100 if x["arac"] and x["arac_gecen_yil"] else None
+        aylar.append(x)
+    return sorted(aylar, key=lambda x: (x["yil"], x["ay"]))[-12:]
+
+
+def karne_html(dil):
+    aylar = karne_oku()
+    if len(aylar) < 2:
+        return ""
+    tr = dil == "tr"
+    GEN, YUK, SOL, UST, ALT = 380, 210, 46, 14, 24  # çizim alanı; ekranda yaklaşık bire bir görünür
+    adim = (GEN - SOL) / len(aylar)
+    yuzde = lambda v, ond=1, isaret=False: "—" if v is None else bicim(v, dil, ond, isaret=isaret)  # noqa: E731
+    adet = lambda v: "—" if v is None else bicim(v, dil, 0, yuzde=False, isaret=False)  # noqa: E731
+    ay_ad = lambda x: f'{AYLAR[dil][x["ay"] - 1]} {x["yil"]}'  # noqa: E731
+    orta = lambda i: SOL + adim * (i + .5)  # noqa: E731
+
+    def grafik(baslik, acik, lejant, isaretler, ust_deger, alt_deger, cizgiler, cizgi_yaz, okuma, kaynak):
+        y = lambda v: UST + (ust_deger - v) / (ust_deger - alt_deger) * (YUK - UST - ALT)  # noqa: E731
+        s = "".join(f'<path class="kg" d="M{SOL} {y(v):.1f}H{GEN}"/><text class="kt" x="{SOL - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{cizgi_yaz(v)}</text>'
+                    for v in cizgiler)
+        s += isaretler(y)
+        for i, x in enumerate(aylar):
+            s += f'<text class="kt" x="{orta(i):.1f}" y="{YUK - 6}" text-anchor="middle">{AYLAR[dil][x["ay"] - 1][:3 if len(aylar) < 12 or not tr else 1]}</text>'
+            s += (f'<rect class="kh" x="{SOL + adim * i:.1f}" y="0" width="{adim:.1f}" height="{YUK}" data-ay="{e(ay_ad(x))}" data-oku="{e(okuma(x))}"/>')
+        son = next((x for x in reversed(aylar) if "—" not in okuma(x)), aylar[-1])
+        lej = "".join(f'<span class="{c}">{e(t_)}</span>' for c, t_ in lejant)
+        return (f'<figure class="karne-g"><h4>{e(baslik)}</h4><p>{e(acik)}</p><div class="karne-lej">{lej}</div>'
+                f'<div class="karne-oku" data-ay="{e(ay_ad(son))}" data-oku="{e(okuma(son))}"><b>{e(ay_ad(son))}</b><span>{e(okuma(son))}</span></div>'
+                f'<svg viewBox="0 0 {GEN} {YUK}" role="img" aria-label="{e(baslik)}. {e(ay_ad(son))}: {e(okuma(son))}">{s}</svg>'
+                f'<figcaption>{e(kaynak)}</figcaption></figure>')
+
+    def cizgi(alan, sinif, y):
+        parcalar, p = [], []
+        for i, x in enumerate(aylar + [{alan: None}]):
+            if x[alan] is None:
+                if p:
+                    parcalar.append(p)
+                p = []
+            else:
+                p.append((orta(i), y(x[alan])))
+        s = "".join(f'<path class="kc {sinif}" d="M' + "L".join(f"{a:.1f} {b:.1f}" for a, b in q) + '"/>' for q in parcalar)
+        if parcalar:
+            a, b = parcalar[-1][-1]
+            s += f'<circle class="kn {sinif}" cx="{a:.1f}" cy="{b:.1f}" r="4.5"/>'
+        return s
+
+    def prim(y):
+        return cizgi("tufe_yillik", "k2", y) + cizgi("prim_artis", "k1", y)
+
+    def arac(y):
+        s = ""
+        for i, x in enumerate(aylar):
+            g = adim * .6
+            if x["arac"]:
+                s += f'<rect class="kb k1" x="{orta(i) - g / 2:.1f}" y="{y(x["arac"]):.1f}" width="{g:.1f}" height="{y(0) - y(x["arac"]):.1f}"/>'
+            if x["arac_gecen_yil"]:
+                s += f'<path class="kc k2" d="M{orta(i) - adim * .42:.1f} {y(x["arac_gecen_yil"]):.1f}h{adim * .84:.1f}"/>'
+        return s
+
+    def elektrik(y):
+        s = ""
+        for i, x in enumerate(aylar):
+            if x["elektrifiye"] is None:
+                continue
+            g = adim * .6
+            h_, t_ = x["hibrit"], x["elektrifiye"]
+            s += (f'<rect class="kb k2" x="{orta(i) - g / 2:.1f}" y="{y(h_):.1f}" width="{g:.1f}" height="{y(0) - y(h_):.1f}"/>'
+                  f'<rect class="kb k1" x="{orta(i) - g / 2:.1f}" y="{y(t_):.1f}" width="{g:.1f}" height="{y(h_) - y(t_) - 2:.1f}"/>')
+        return s
+
+    yz = lambda v: bicim(v, dil, 0, isaret=False)  # noqa: E731
+    bin_ = lambda v: "0" if not v else f"{v / 1000:.0f} " + ("bin" if tr else "k")  # noqa: E731
+    oranlar = [x[a] for x in aylar for a in ("prim_artis", "tufe_yillik") if x[a] is not None] or [0]
+    en_az, en_cok = math.floor(min(oranlar) / 2) * 2, math.ceil(max(oranlar) / 2) * 2
+    if en_cok - en_az < 4:
+        en_cok = en_az + 4
+    basamak = 2 if en_cok - en_az <= 12 else 10 * math.ceil((en_cok - en_az) / 50)
+    satis = [x[a] for x in aylar for a in ("arac", "arac_gecen_yil") if x[a]] or [1]
+    satis_ust = math.ceil(max(satis) / 50000) * 50000
+    pay_ust = max(60, math.ceil(max([x["elektrifiye"] or 0 for x in aylar]) / 20) * 20)
+    farklar = [x["reel"] for x in aylar if x["reel"] is not None]
+    geride = bool(farklar) and max(farklar) < 0
+    ilk, son = ay_ad(aylar[0]), ay_ad(aylar[-1])
+    if tr:
+        h, p = "Ay ay sektör karnesi", f"{ilk} ile {son} arası. Bir ayın değerini görmek için grafikte üzerine gelin ya da dokunun."
+        g1 = ("Prim artışı enflasyonun altında kaldı" if geride else "Prim artışı ve enflasyon", "Yılbaşından o ay sonuna kadarki prim artışı ile yıllık enflasyon.",
+              [("k1 c", "Prim artışı"), ("k2 c", "Yıllık enflasyon")])
+        g2 = ("Her ay kaç araç satıldı?", "Otomobil ve hafif ticari araç, geçen yılın aynı ayıyla.", [("k1", "Bu yıl"), ("k2 c", "Geçen yılın aynı ayı")])
+        g3 = ("Elektrifiye otomobil payı", "Yılbaşından o ay sonuna kadar satılan otomobiller içinde.", [("k1", "Elektrikli"), ("k2", "Hibrit")])
+        o1 = lambda x: f'Prim {yuzde(x["prim_artis"], 1, True)}, enflasyon {yuzde(x["tufe_yillik"], 2)}, reel {yuzde(x["reel"], 1, True)}'  # noqa: E731
+        o2 = lambda x: f'{adet(x["arac"])} adet, geçen yıl {adet(x["arac_gecen_yil"])} ({yuzde(x["arac_degisim"], 1, True)})'  # noqa: E731
+        o3 = lambda x: f'Toplam {yuzde(x["elektrifiye"])}: elektrikli {yuzde(x["elektrikli"])}, hibrit {yuzde(x["hibrit"])}'  # noqa: E731
+        k1, k3 = "TSB, TÜİK. Eksen sıfırdan başlamaz.", "ODMD"
+        sutun = ["Ay", "Prim üretimi, yılbaşından (milyar TL)", "Prim artışı", "Aylık enflasyon", "Yıllık enflasyon", "Reel prim değişimi", "Araç satışı", "Geçen yıla göre", "Elektrifiye payı, yılbaşından"]
+        ac = "Bütün rakamları tablo olarak göster"
+        dip = "Kaynak: TSB (basında yer alan aylık bültenler), TÜİK, ODMD aylık bültenleri. Prim ve elektrifiye payı yılbaşından itibaren birikimlidir; enflasyon ve araç satışı aylıktır. Reel değişim ve geçen yıla göre araç değişimi bu sitede hesaplanmıştır."
+    else:
+        h, p = "The sector, month by month", f"{ilk} to {son}. Hover over or tap a month to see its figures."
+        g1 = ("Premium growth stayed below inflation" if geride else "Premium growth and inflation", "Year-to-date premium growth against annual inflation.",
+              [("k1 c", "Premium growth"), ("k2 c", "Annual inflation")])
+        g2 = ("How many vehicles were sold?", "Cars and light commercial vehicles, with the same month a year earlier.", [("k1", "This year"), ("k2 c", "Same month last year")])
+        g3 = ("Electrified share of new cars", "Year to date, among cars sold.", [("k1", "Electric"), ("k2", "Hybrid")])
+        o1 = lambda x: f'Premiums {yuzde(x["prim_artis"], 1, True)}, inflation {yuzde(x["tufe_yillik"], 2)}, real {yuzde(x["reel"], 1, True)}'  # noqa: E731
+        o2 = lambda x: f'{adet(x["arac"])} units, last year {adet(x["arac_gecen_yil"])} ({yuzde(x["arac_degisim"], 1, True)})'  # noqa: E731
+        o3 = lambda x: f'Total {yuzde(x["elektrifiye"])}: electric {yuzde(x["elektrikli"])}, hybrid {yuzde(x["hibrit"])}'  # noqa: E731
+        k1, k3 = "TSB, TurkStat. The axis does not start at zero.", "ODMD"
+        sutun = ["Month", "Premiums, year to date (TRY bn)", "Premium growth", "Monthly inflation", "Annual inflation", "Real premium change", "Vehicle sales", "Against last year", "Electrified share, year to date"]
+        ac = "Show all figures as a table"
+        dip = "Source: TSB (monthly releases as reported in the press), TurkStat, ODMD monthly releases. Premiums and the electrified share are cumulative from January; inflation and vehicle sales are monthly. Real change and the change in vehicle sales are calculated on this site."
+    grafikler = (
+        grafik(*g1, prim, en_cok, en_az, range(en_az, en_cok + 1, basamak), yz, o1, k1)
+        + grafik(*g2, arac, satis_ust, 0, range(0, satis_ust + 1, 50000), bin_, o2, k3)
+        + grafik(*g3, elektrik, pay_ust, 0, range(0, pay_ust + 1, 20), yz, o3, k3))
+    satirlar = "".join(
+        f'<tr><th scope="row">{e(ay_ad(x))}</th>' + "".join(f"<td>{v}</td>" for v in (
+            "—" if x["prim_toplam"] is None else bicim(x["prim_toplam"], dil, 1, yuzde=False, isaret=False), yuzde(x["prim_artis"], 1, True),
+            yuzde(x["tufe_aylik"], 2), yuzde(x["tufe_yillik"], 2), yuzde(x["reel"], 1, True),
+            adet(x["arac"]), yuzde(x["arac_degisim"], 1, True), yuzde(x["elektrifiye"]))) + "</tr>"
+        for x in reversed(aylar))
+    basliklar = "".join(f'<th scope="col">{e(x)}</th>' for x in sutun)
+    return f"""<section class="karne" aria-labelledby="karne-h">
+        <h3 id="karne-h">{h}</h3>
+        <p class="karne-acik">{e(p)}</p>
+        <div class="karne-grid">{grafikler}</div>
+        <details class="karne-tablo"><summary>{ac}</summary>
+          <div class="kaydir" tabindex="0" role="region" aria-label="{h}"><table><thead><tr>{basliklar}</tr></thead><tbody>{satirlar}</tbody></table></div>
+        </details>
+        <p class="panel-kaynak">{dip}</p>
+      </section>"""
+
+
 # ---------------------------------------------------------------- Veriler sayfası
 
 def veriler_sayfasi(dil):
@@ -1255,6 +1410,7 @@ def veriler_sayfasi(dil):
     <div class="wrap">
       <div class="veri-not"><span class="rozet">{m['canli']}</span><span class="rozet aylik">{m['aylik']}</span></div>
       {deflator_html(d, dil)}
+      {karne_html(dil)}
       {paneller_html(d, dil)}
       {piyasa_html(dil)}
       {kaynaklar_html(dil)}

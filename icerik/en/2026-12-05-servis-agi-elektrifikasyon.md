@@ -11,7 +11,16 @@ konular: [servis-agi]
 
 The automotive market is shrinking, but the job of service networks is not getting any easier. **On the contrary, it is changing shape.** While the number of vehicles sold is falling, what those vehicles are is changing fast. And that changes the core question of service network planning.
 
-![The market is shrinking, the service network is changing shape: infographic based on ODMD and EPDK data](/resimler/servis-agi-infografik.png)
+```grafik
+tip: bar
+baslik: Car sales by engine type, January–November 2026 (%)
+birim: "%"
+kaynak: ODMD
+etiketler: ["Petrol", "Hybrid", "Electric", "Diesel", "LPG"]
+seriler:
+  - ad: Share
+    degerler: [40.4, 33.5, 19.9, 4.7, 1.6]
+```
 
 ## What do the numbers say?
 

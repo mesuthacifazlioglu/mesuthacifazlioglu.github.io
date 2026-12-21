@@ -11,7 +11,16 @@ konular: [servis-agi]
 
 Otomotiv pazarı küçülüyor ama servis ağlarının işi kolaylaşmıyor. **Aksine, şekil değiştiriyor.** Satılan araç sayısı düşerken satılan araçların ne olduğu hızla değişiyor. Bu da servis ağı planlamasının temel sorusunu değiştiriyor.
 
-![Pazar küçülüyor, servis ağı şekil değiştiriyor: ODMD ve EPDK verileriyle infografik](/resimler/servis-agi-infografik.png)
+```grafik
+tip: bar
+baslik: Motor tipine göre otomobil satışı, Ocak–Kasım 2026 (%)
+birim: "%"
+kaynak: ODMD
+etiketler: ["Benzinli", "Hibrit", "Elektrikli", "Dizel", "Otogaz"]
+seriler:
+  - ad: Pay
+    degerler: [40.4, 33.5, 19.9, 4.7, 1.6]
+```
 
 ## Rakamlar ne söylüyor?
 

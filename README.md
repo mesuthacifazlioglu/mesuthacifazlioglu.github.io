@@ -44,6 +44,8 @@ Stiller `assets/style.css`, davranışlar `assets/site.js`, sayfa şablonları `
 - Bir yazı kategorisi dışında başka bir konu sayfasında da görünsün istenirse ön bilgiye `konular: [servis-agi]` eklenir
   (panelde "Ek konular"). Konular: sigorta, otomotiv, tedarik, servis-agi, liderlik, teknoloji.
 - Veriler sayfası (`/veriler/`, `/en/data/`) ve ana sayfadaki kısa "Sektör verileri" özeti `veri/rakamlar.yml`, `veri/otomotiv.yml` ve `veri/piyasa.yml` dosyalarından üretilir.
+- Veriler sayfasındaki **aylık karne** `veri/karne.yml` dosyasından üretilir (panelde "Aylık karne"). Her ay yeni bir kayıt eklenir; henüz açıklanmayan alan boş bırakılır. Son 12 ay gösterilir. Kartlar (`rakamlar.yml`, `otomotiv.yml`, `piyasa.yml`) ayrıca güncellenir.
+- Yazı kapakları başlığı tekrar etmez; yazının ana rakamını, küçük bir grafiği ya da konu çizimini gösterir. Spec: `araclar/kapak-spec/<slug>.yml`, türler: `araclar/kapak.py`.
   Reel prim büyümesi ve hayat dışı payı bu rakamlardan hesaplanır; kart başlıklarının İngilizce adları
   ("Total GWP growth", "Non-life GWP", "Electrified share" gibi) hesap için kullanılır, değiştirilirse bu kelimeler korunmalıdır.
 

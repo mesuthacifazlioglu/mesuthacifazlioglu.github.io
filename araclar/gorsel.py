@@ -25,6 +25,9 @@ fotoğrafsız, imzasız, yatay bir kapak üretilir ve yazının ön bilgisine ka
 Yalnızca ust, baslik ve alt kullanılır (her şablonun spec'i çalışır). 1600x900; metin, ana sayfadaki
 21:9 öne çıkan kartta da kesilmeyecek şekilde dikey ortalanır. İngilizce kapak için spec'e "dil": "en" ekle.
 Spec'ler araclar/kapak-spec/<slug>.yml (Türkçe) ve <slug>.en.yml (İngilizce) olarak saklanır.
+
+YENİ SİTE KAPAĞI (21 Aralık 2026): spec'te "gorsel" alanı varsa kapak başlığı tekrar etmez; yazının ana rakamını,
+küçük bir grafiği ya da konu çizimini gösterir. Türler ve alanlar araclar/kapak.py içinde. Yeni yazılarda bunu kullan.
 """
 import os, re, sys
 import yaml
@@ -287,5 +290,9 @@ if __name__ == "__main__":
     site = "--site" in args
     args = [a for a in args if a != "--site"]
     spec = yaml.safe_load(open(args[0], encoding="utf-8"))
-    (site_kapak if site else uret)(spec, args[1])
+    if site and spec.get("gorsel"):
+        import kapak
+        kapak.uret(spec, args[1])
+    else:
+        (site_kapak if site else uret)(spec, args[1])
     print(args[1])
