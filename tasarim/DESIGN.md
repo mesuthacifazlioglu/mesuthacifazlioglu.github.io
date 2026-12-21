@@ -53,7 +53,8 @@ tracking games. Labels are sentence case. The design uses no uppercase eyebrows.
 Everything is left-aligned. Sections are separated by space and by a change of surface
 (paper, night, paper), not by ornaments.
 
-**Shape and depth.** Radius 2px on inputs and buttons only. Images are square-cornered.
+**Shape and depth.** Radius 2px on inputs and buttons only. Images are square-cornered,
+except Mesut's portrait on the home page and in bylines, which is a circle.
 The site uses no shadows and no glass. Depth comes from the night band and from image blocks.
 
 **Motion.** `--ease: cubic-bezier(.2,.7,.1,1)`, durations 240-700ms. The site animates only
