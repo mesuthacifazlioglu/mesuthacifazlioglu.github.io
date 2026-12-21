@@ -1288,7 +1288,7 @@ def ana_sayfa(yazilar, dil):
     <div class="wrap">
       <div class="hero-grid">
         <img class="hero-foto" src="/assets/mesut.jpg" alt="{YAZAR}" width="480" height="480">
-        <p class="hero-kim"><strong>{YAZAR}</strong><span>{e(t['rol'])}</span></p>
+        <p class="hero-kim">{e(t['rol'])}</p>
         <div class="hero-ana">
           <h1 id="hero-h"{' class="uzun"' if len(t['h1']) > 90 else ''}>{e(t['h1'])}</h1>
           <p class="hero-lead">{e(t['lead'])}</p>
