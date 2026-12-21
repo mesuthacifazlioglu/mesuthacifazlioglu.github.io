@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { bicim } from "../lib/bicim.ts";
 import type { Dil } from "../lib/metinler.ts";
-import type { PiyasaKodu, PiyasaVerisi } from "../lib/piyasa.ts";
+import { piyasaGetir, type PiyasaKodu, type PiyasaVerisi } from "../lib/piyasa.ts";
 
 const YENILEME_MS = 5 * 60 * 1000;
 
@@ -26,17 +26,17 @@ export function CanliPiyasa({ dil, ilk, metin, children }: Props) {
   const [durum, setDurum] = useState(metin.yukleniyor);
 
   useEffect(() => {
-    const iptal = new AbortController();
+    let kapandi = false;
     const al = async () => {
       try {
-        const yanit = await fetch("/api/piyasa/", { signal: iptal.signal });
-        if (!yanit.ok) throw new Error(String(yanit.status));
-        const { zaman, veri: yeni } = (await yanit.json()) as { zaman: string; veri: PiyasaVerisi };
+        const yeni = await piyasaGetir("no-store");
+        if (kapandi) return;
+        if (Object.keys(yeni).length === 0) throw new Error("Okunabilir değer gelmedi");
         setVeri((eski) => ({ ...eski, ...yeni }));
-        const saat = new Date(zaman).toLocaleTimeString(dil === "tr" ? "tr-TR" : "en-US", { hour: "2-digit", minute: "2-digit" });
+        const saat = new Date().toLocaleTimeString(dil === "tr" ? "tr-TR" : "en-US", { hour: "2-digit", minute: "2-digit" });
         setDurum(metin.canli.replace("{saat}", saat));
       } catch {
-        if (!iptal.signal.aborted) setDurum(metin.hata);
+        if (!kapandi) setDurum(metin.hata);
       }
     };
     void al();
@@ -44,7 +44,7 @@ export function CanliPiyasa({ dil, ilk, metin, children }: Props) {
       if (!document.hidden) void al();
     }, YENILEME_MS);
     return () => {
-      iptal.abort();
+      kapandi = true;
       clearInterval(sayac);
     };
   }, [dil, metin.canli, metin.hata]);

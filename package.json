@@ -10,7 +10,7 @@
     "varliklar": "node araclar/varliklar.mjs",
     "dev": "npm run varliklar && next dev",
     "build": "npm run varliklar && next build",
-    "start": "next start",
+    "start": "python3 -m http.server 3000 -d out",
     "tip": "next typegen && tsc --noEmit",
     "test": "node --test \"testler/*.test.ts\""
   },

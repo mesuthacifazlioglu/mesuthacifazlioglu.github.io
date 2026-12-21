@@ -1,5 +1,6 @@
 export const SITE = "https://mesuthacifazlioglu.com";
 export const YAZAR = "Mesut Hacıfazlıoğlu";
+export const PORTRE = "/assets/mesut.jpg";
 export const LINKEDIN = "https://www.linkedin.com/in/mesuthacifazlioglu/";
 export const EPOSTA = "mesut@mesuthacifazlioglu.com";
 export const CEVIRI_HOST = "https://mesuthacifazlioglu-com.translate.goog";

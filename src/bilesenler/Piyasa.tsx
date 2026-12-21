@@ -3,7 +3,7 @@ import { piyasaGetir, type PiyasaVerisi } from "../lib/piyasa.ts";
 import { donemMetni, yamlOku, type Enflasyon } from "../lib/veri.ts";
 import { CanliPiyasa } from "./CanliPiyasa.tsx";
 
-/** Kurlar, altın ve BIST canlı (/api/piyasa); enflasyon veri/piyasa.yml dosyasından, aylık. */
+/** Kurlar, altın ve BIST canlı (tarayıcı kaynaktan alır); enflasyon veri/piyasa.yml dosyasından, aylık. */
 export async function Piyasa({ dil }: { dil: Dil }) {
   const m = METIN[dil];
   const enf = yamlOku<{ enflasyon?: Enflasyon }>("piyasa.yml")?.enflasyon ?? {};

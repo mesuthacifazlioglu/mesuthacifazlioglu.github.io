@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import portre from "../../assets/mesut.jpg";
 import { Govde } from "../bilesenler/Govde.tsx";
 import { KopyalaDugmesi } from "../bilesenler/KopyalaDugmesi.tsx";
 import { OkumaCubugu } from "../bilesenler/OkumaCubugu.tsx";
@@ -12,7 +11,7 @@ import { ilgiliYazilar, karsiYazi, type Yazi } from "../lib/icerik.ts";
 import { kategoriAdi, kategoriKonusu, konuYolu } from "../lib/konular.ts";
 import { govdeParcalari } from "../lib/markdown.ts";
 import { BULTEN_METNI, METIN, SITE_METNI } from "../lib/metinler.ts";
-import { LINKEDIN, SITE, YAZAR } from "../lib/site.ts";
+import { LINKEDIN, PORTRE, SITE, YAZAR } from "../lib/site.ts";
 import { mutlak, ustveri } from "../lib/ustveri.ts";
 
 export function yaziUstveri(yazi: Yazi) {
@@ -92,7 +91,7 @@ export async function YaziSayfasi({ yazi }: { yazi: Yazi }) {
                 <p className="spot">{yazi.ozet}</p>
                 <div className="imza">
                   <Link className="yazar" href={t.hk}>
-                    <Image src={portre} alt="" width={36} height={36} loading="eager" />
+                    <Image src={PORTRE} alt="" width={36} height={36} loading="eager" />
                     <div>
                       {YAZAR}
                       <span>{t.rol}</span>
@@ -152,7 +151,7 @@ export async function YaziSayfasi({ yazi }: { yazi: Yazi }) {
               </div>
             )}
             <div className="yazar-kutu">
-              <Image src={portre} alt="" width={72} height={72} />
+              <Image src={PORTRE} alt="" width={72} height={72} />
               <div>
                 <h2>{YAZAR}</h2>
                 <p>{m.yazar_acik}</p>

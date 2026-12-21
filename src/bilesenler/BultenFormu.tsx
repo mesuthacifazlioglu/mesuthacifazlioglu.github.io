@@ -6,21 +6,11 @@ import { BULTEN_METNI, type Dil } from "../lib/metinler.ts";
 type Durum = "bos" | "gonderiliyor" | "tamam" | "hata";
 
 /**
- * Kaydı önce /api/abone yapar. Sunucuda Buttondown anahtarı yoksa ya da geçici bir sorun varsa form
- * doğrudan Buttondown'a gönderilir; JavaScript kapalıysa da form tek başına çalışır.
+ * Kayıt Buttondown'un açık abonelik formuna gider; kişi e-postadaki bağlantıyla onaylar. Yanıt "no-cors"
+ * yüzünden okunamaz, yalnızca ağ hatası yakalanır. JavaScript kapalıysa form kendi başına çalışır.
  */
-async function kaydet(form: HTMLFormElement, dil: Dil): Promise<boolean> {
-  const alanlar = new FormData(form);
-  const yanit = await fetch("/api/abone/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ eposta: alanlar.get("email"), dil, website: alanlar.get("website") }),
-  }).catch(() => null);
-  if (yanit?.ok) return true;
-  if (yanit && yanit.status < 500) return false;
-  alanlar.delete("website");
-  await fetch(form.action, { method: "POST", body: alanlar, mode: "no-cors" });
-  return true;
+async function kaydet(form: HTMLFormElement): Promise<void> {
+  await fetch(form.action, { method: "POST", body: new FormData(form), mode: "no-cors" });
 }
 
 export function BultenFormu({ dil, adres }: { dil: Dil; adres: string }) {
@@ -30,8 +20,12 @@ export function BultenFormu({ dil, adres }: { dil: Dil; adres: string }) {
   async function gonder(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setDurum("gonderiliyor");
-    const oldu = await kaydet(e.currentTarget, dil).catch(() => false);
-    setDurum(oldu ? "tamam" : "hata");
+    try {
+      await kaydet(e.currentTarget);
+      setDurum("tamam");
+    } catch {
+      setDurum("hata");
+    }
   }
 
   const kimlik = `bulten-eposta-${dil}`;
@@ -42,9 +36,6 @@ export function BultenFormu({ dil, adres }: { dil: Dil; adres: string }) {
           {b.yer}
         </label>
         <input id={kimlik} type="email" name="email" placeholder={b.yer} autoComplete="email" maxLength={254} required />
-        <div className="bulten-tuzak" aria-hidden="true">
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-        </div>
         <input type="hidden" name="tag" value={dil} />
         <input type="hidden" name="embed" value="1" />
         <button type="submit" disabled={durum === "gonderiliyor"}>

@@ -12,14 +12,14 @@ export const dynamicParams = false;
 
 /** Kapağı olmayan yazıların paylaşım görseli derlemede üretilir. */
 export function generateStaticParams() {
-  return (["tr", "en"] as const).flatMap((dil) => yazilar(dil).map(({ slug }) => ({ dil, slug })));
+  return (["tr", "en"] as const).flatMap((dil) => yazilar(dil).map(({ slug }) => ({ dil, dosya: `${slug}.png` })));
 }
 
 const yaziTipi = (ad: string) => readFile(path.join(process.cwd(), "araclar/fonts", ad));
 
-export async function GET(_: Request, { params }: { params: Promise<{ dil: string; slug: string }> }) {
-  const { dil, slug } = (await params) as { dil: Dil; slug: string };
-  const yazi = yaziBul(dil, slug);
+export async function GET(_: Request, { params }: { params: Promise<{ dil: string; dosya: string }> }) {
+  const { dil, dosya } = (await params) as { dil: Dil; dosya: string };
+  const yazi = yaziBul(dil, dosya.replace(/\.png$/, ""));
   if (!yazi) return new Response(null, { status: 404 });
   const [baslik, metin] = await Promise.all([yaziTipi("DMSerifDisplay-Regular.ttf"), yaziTipi("SchibstedGrotesk-500.ttf")]);
   return new ImageResponse(

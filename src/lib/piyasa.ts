@@ -18,6 +18,7 @@ export function piyasaAyikla(ham: unknown): PiyasaVerisi {
   return sonuc;
 }
 
+/** Derlemede ve ziyaretçinin tarayıcısında kullanılır. */
 export async function piyasaGetir(cache: RequestCache): Promise<PiyasaVerisi> {
   const yanit = await fetch(KAYNAK, { cache, signal: AbortSignal.timeout(8000) });
   if (!yanit.ok) throw new Error(`Piyasa kaynağı ${yanit.status} döndü`);

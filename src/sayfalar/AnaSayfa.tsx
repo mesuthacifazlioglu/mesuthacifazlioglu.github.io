@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import portre from "../../assets/mesut.jpg";
 import { Endeks } from "../bilesenler/Endeks.tsx";
 import { Motif } from "../bilesenler/Motif.tsx";
 import { Piyasa } from "../bilesenler/Piyasa.tsx";
@@ -10,7 +9,7 @@ import { Dizin, YaziKarti } from "../bilesenler/YaziKarti.tsx";
 import { yazilar } from "../lib/icerik.ts";
 import { KONULAR, konuYazilari, konuYolu } from "../lib/konular.ts";
 import { METIN, SITE_METNI, type Dil } from "../lib/metinler.ts";
-import { LINKEDIN, SITE, YAZAR } from "../lib/site.ts";
+import { LINKEDIN, PORTRE, SITE, YAZAR } from "../lib/site.ts";
 import { ustveri } from "../lib/ustveri.ts";
 import { sektorVerisi } from "../lib/veri.ts";
 
@@ -65,7 +64,7 @@ export function AnaSayfa({ dil }: { dil: Dil }) {
       <section className="hero" aria-labelledby="hero-h">
         <div className="wrap">
           <div className="hero-grid">
-            <Image className="hero-foto" src={portre} alt={YAZAR} width={480} height={480} sizes="(max-width: 700px) 72px, 300px" loading="eager" />
+            <Image className="hero-foto" src={PORTRE} alt={YAZAR} width={480} height={480} sizes="(max-width: 700px) 72px, 300px" loading="eager" />
             <p className="hero-kim">{t.rol}</p>
             <div className="hero-ana">
               <h1 id="hero-h" className={t.h1.length > 90 ? "uzun" : undefined}>

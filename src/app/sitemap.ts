@@ -4,6 +4,8 @@ import { KONULAR, konuYolu } from "../lib/konular.ts";
 import { METIN, SITE_METNI } from "../lib/metinler.ts";
 import { SITE } from "../lib/site.ts";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const [tr, en] = [yazilar("tr"), yazilar("en")];
   const son = [...tr, ...en].map((y) => y.tarih).sort().at(-1);

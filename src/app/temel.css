@@ -23,7 +23,7 @@ html:root{
 /* JavaScript kapalıyken ya da hareket azaltılmışken işe yaramayan düğmeler görünmez. */
 html:not(.js) .filtre,html:not(.js) .adim-dugmeler{display:none}
 @media (prefers-reduced-motion:reduce){html .adim-dugmeler{display:none}}
-.bulten-tuzak{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bulten-form[hidden]{display:none}
 .bulunamadi{padding:clamp(72px,12vw,160px) 0}
 
 /* Yazı gövdesi grafik ve resimlerde parçalara bölünür; parçalar tek metin gibi davranır. */

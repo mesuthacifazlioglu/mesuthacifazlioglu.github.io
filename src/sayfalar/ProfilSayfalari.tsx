@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import portre from "../../assets/mesut.jpg";
 import { Sayfa } from "../bilesenler/Sayfa.tsx";
 import { LinkedInSimge } from "../bilesenler/Simgeler.tsx";
 import { Dizin } from "../bilesenler/YaziKarti.tsx";
 import { yazilar } from "../lib/icerik.ts";
 import { METIN, SITE_METNI, type Dil } from "../lib/metinler.ts";
-import { LINKEDIN, SITE, YAZAR } from "../lib/site.ts";
+import { LINKEDIN, PORTRE, SITE, YAZAR } from "../lib/site.ts";
 import { ustveri } from "../lib/ustveri.ts";
 import { yamlOku } from "../lib/veri.ts";
 
@@ -34,7 +33,7 @@ function Profil({ yan, children }: { yan: ReactNode; children: ReactNode }) {
   return (
     <div className="wrap profil">
       <aside className="profil-yan">
-        <Image src={portre} alt={YAZAR} width={260} height={260} sizes="(max-width: 900px) 120px, 260px" loading="eager" />
+        <Image src={PORTRE} alt={YAZAR} width={260} height={260} sizes="(max-width: 900px) 120px, 260px" loading="eager" />
         {yan}
       </aside>
       <div className="profil-ana">{children}</div>

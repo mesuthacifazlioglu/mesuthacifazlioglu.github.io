@@ -21,7 +21,7 @@ export function Kategori({ kategori, dil }: { kategori: string; dil: Dil }) {
 
 /** Kapak yoksa derlemede üretilen paylaşım görseli kullanılır. */
 export function kapakAdresi(yazi: Yazi): string {
-  return yazi.kapak || `/kapak/${yazi.dil}/${yazi.slug}/`;
+  return yazi.kapak || `/kapak/${yazi.dil}/${yazi.slug}.png`;
 }
 
 function Gorsel({ yazi, boyutlar, oncelik }: { yazi: Yazi; boyutlar: string; oncelik: boolean }) {
