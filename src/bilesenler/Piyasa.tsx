@@ -8,7 +8,10 @@ export async function Piyasa({ dil }: { dil: Dil }) {
   const m = METIN[dil];
   const enf = yamlOku<{ enflasyon?: Enflasyon }>("piyasa.yml")?.enflasyon ?? {};
   // Derleme anındaki değerler; sayfa açılınca tarayıcı canlı değerle günceller.
-  const ilk: PiyasaVerisi = await piyasaGetir("force-cache").catch(() => ({}));
+  const ilk: PiyasaVerisi = await piyasaGetir("force-cache").catch((hata: unknown) => {
+    console.warn("Piyasa verisi derlemede alınamadı:", hata);
+    return {};
+  });
   const tr = dil === "tr";
   const aylik: [string, string | undefined][] = [
     [tr ? "Enflasyon, aylık" : "CPI, monthly", enf.aylik],
