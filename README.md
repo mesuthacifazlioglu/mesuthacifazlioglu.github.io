@@ -49,7 +49,30 @@ Stiller `assets/style.css`, davranışlar `assets/site.js`, sayfa şablonları `
   Reel prim büyümesi ve hayat dışı payı bu rakamlardan hesaplanır; kart başlıklarının İngilizce adları
   ("Total GWP growth", "Non-life GWP", "Electrified share" gibi) hesap için kullanılır, değiştirilirse bu kelimeler korunmalıdır.
 
-## Teknik
+## Next.js sürümü
+
+Site Next.js 16, React 19.2 ve TypeScript ile yeniden yazıldı (`src/`). İçerik, veri ve stil dosyaları aynıdır:
+`icerik/`, `veri/`, `resimler/`, `assets/style.css`. Kontrol paneli de aynı şekilde çalışır.
+
+**Geçiş tamamlanana kadar canlı siteyi hâlâ `build.py` ve GitHub Pages yayımlar.** Next.js sürümü sunucu
+gerektirdiği için (`/api/*`, güvenlik başlıkları, görsel küçültme) GitHub Pages'te çalışmaz. Şablon değişikliği
+geçişe kadar iki yerde de yapılmalıdır.
+
+```
+npm ci
+npm run dev      # geliştirme, http://localhost:3000
+npm test         # birim testleri
+npm run build    # tip denetimi ve derleme
+```
+
+- `src/app/`: adresler, `/api/piyasa` (canlı kur, altın, BIST), `/api/abone` (bülten kaydı), RSS, site haritası
+- `src/sayfalar/`: sayfalar, iki dil için ortak; `src/bilesenler/`: parçalar; `src/lib/`: içerik okuma, hesap, biçim
+- `src/lib/metinler.ts`: arayüz metinleri (Türkçe ve İngilizce)
+- `next.config.ts`: güvenlik başlıkları. Siteye yeni bir dış betik, çerçeve veya bağlantı eklenirse içerik politikasına da eklenmelidir.
+- Ortam değişkeni `BUTTONDOWN_API_KEY` (yalnızca sunucuda, isteğe bağlı): tanımlıysa bülten kaydı `/api/abone` üzerinden
+  yapılır. Tanımlı değilse form doğrudan Buttondown'a gönderilir.
+
+## Teknik (canlı sürüm)
 
 - `icerik/*.md`: yazılar (YAML ön bilgi + Markdown gövde)
 - `veri/rakamlar.yml`: ana sayfadaki rakam kartları
