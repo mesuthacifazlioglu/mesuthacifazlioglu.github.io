@@ -1,27 +1,27 @@
 kartlar:
   - baslik: Toplam prim üretimi
     baslik_en: Total GWP growth
-    deger: "+%27,83"
-    deger_en: "+27.83%"
-    aciklama: Ocak–Ekim 2026, yıllık
-    aciklama_en: Jan–Oct 2026, YoY
+    deger: "+%27,9"
+    deger_en: "+27.9%"
+    aciklama: Ocak–Kasım 2026, yıllık
+    aciklama_en: Jan–Nov 2026, YoY
   - baslik: Toplam üretim
     baslik_en: Total GWP
-    deger: 1,22 trn ₺
-    deger_en: TRY 1.22 trn
-    aciklama: Ocak–Ekim 2026
-    aciklama_en: Jan–Oct 2026
+    deger: 1,35 trn ₺
+    deger_en: TRY 1.35 trn
+    aciklama: Ocak–Kasım 2026
+    aciklama_en: Jan–Nov 2026
   - baslik: Hayat dışı branşlar
     baslik_en: Non-life GWP growth
-    deger: "+%25,18"
-    deger_en: "+25.18%"
-    aciklama: Ocak–Ekim 2026, yıllık
-    aciklama_en: Jan–Oct 2026, YoY
+    deger: "+%25,1"
+    deger_en: "+25.1%"
+    aciklama: Ocak–Kasım 2026, yıllık
+    aciklama_en: Jan–Nov 2026, YoY
   - baslik: Hayat dışı üretim
     baslik_en: Non-life GWP
-    deger: 1,02 trn ₺
-    deger_en: TRY 1.02 trn
-    aciklama: Ocak–Ekim 2026
-    aciklama_en: Jan–Oct 2026
+    deger: 1,13 trn ₺
+    deger_en: TRY 1.13 trn
+    aciklama: Ocak–Kasım 2026
+    aciklama_en: Jan–Nov 2026
 kaynak: Türkiye Sigorta Birliği (TSB)
 kaynak_en: Insurance Association of Türkiye (TSB)

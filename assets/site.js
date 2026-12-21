@@ -81,6 +81,21 @@
     });
   }
 
+  /* monthly scorecard: the month under the pointer is read out above each chart */
+  doc.querySelectorAll(".karne-g").forEach(function (g) {
+    var oku = g.querySelector(".karne-oku"), svg = g.querySelector("svg"), secili = null;
+    var yaz = function (el) {
+      oku.firstChild.textContent = el.dataset.ay; oku.lastChild.textContent = el.dataset.oku;
+      if (secili) secili.classList.remove("secili");
+      secili = el === oku ? null : el;
+      if (secili) secili.classList.add("secili");
+    };
+    var sec = function (ev) { if (ev.target.classList.contains("kh")) yaz(ev.target); };
+    svg.addEventListener("pointerover", sec);
+    svg.addEventListener("click", sec);
+    svg.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") yaz(oku); });
+  });
+
   /* article index filter */
   doc.querySelectorAll("[data-filtre]").forEach(function (kutu) {
     var liste = doc.getElementById(kutu.dataset.filtre);
@@ -158,7 +173,10 @@
     var ciz = function (c) {
       var g = JSON.parse(c.dataset.grafik);
       var renk = [cv("--signal"), cv("--ink"), cv("--t-sigorta"), cv("--t-servis-agi"), cv("--t-liderlik")];
-      var f = function (v) { return Number(v).toLocaleString(g.sayi || loc) + (g.birim || ""); };
+      var f = function (v) {
+        var n = Number(v), s = Math.abs(n).toLocaleString(g.sayi || loc), eksi = n < 0 ? "\u2212" : "";
+        return g.birim === "%" && root.lang === "tr" ? eksi + "%" + s : eksi + s + (g.birim || "");
+      };
       Chart.defaults.font.family = cv("--sans");
       return new Chart(c, {
         type: g.tip === "line" ? "line" : "bar",

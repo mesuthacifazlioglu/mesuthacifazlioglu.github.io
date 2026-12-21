@@ -68,6 +68,8 @@ every chart with no animation.
   the plain paper and the navy data band.
 - Numbers are the imagery. The site uses no stock photography. The only photographs are
   Mesut's portrait and his own cover images.
+- Covers never repeat the headline. Each shows the key figure, a small chart or a subject drawing on a navy, paper or
+  deep topic-hue ground (`araclar/kapak.py`). Two neighbouring posts should not share a ground.
 - Copy: Mesut's own words from the old site and his articles. The new interface text is
   plain and functional.
 

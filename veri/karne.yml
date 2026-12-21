@@ -1,0 +1,106 @@
+# Veriler sayfasındaki aylık karne (/veriler/ ve /en/data/). Son 12 ay gösterilir.
+# Her ay sonuna yeni bir kayıt eklenir; henüz açıklanmayan alan boş bırakılır, grafikte boş görünür.
+# prim_toplam: TSB, yılbaşından o ay sonuna kadar prim üretimi (milyar TL); prim_artis: bir önceki yıla göre % değişim
+# tufe_aylik / tufe_yillik: TÜİK TÜFE, %
+# arac / arac_gecen_yil: ODMD, o ayki otomobil + hafif ticari satışı ve geçen yılın aynı ayı (adet)
+# hibrit / elektrikli: ODMD, yılbaşından o ay sonuna kadar otomobil satışındaki pay (%)
+aylar:
+  - ay: "2026-01"
+    prim_toplam: 144.3
+    prim_artis: 25.4
+    tufe_aylik: 4.84
+    tufe_yillik: 30.65
+    arac: 75362
+    arac_gecen_yil: 68654
+    hibrit: 30.7
+    elektrikli: 18.5
+  - ay: "2026-02"
+    prim_toplam: 266.9
+    prim_artis: 30.7
+    tufe_aylik: 2.96
+    tufe_yillik: 31.53
+    arac: 88039
+    arac_gecen_yil: 90730
+    hibrit: 32.4
+    elektrikli: 17.8
+  - ay: "2026-03"
+    prim_toplam: 396.4
+    prim_artis: 30.4
+    tufe_aylik: 1.94
+    tufe_yillik: 30.87
+    arac: 101997
+    arac_gecen_yil: 116900
+    hibrit: 33.0
+    elektrikli: 18.2
+  - ay: "2026-04"
+    prim_toplam: 512.1
+    prim_artis: 30.4
+    tufe_aylik: 4.18
+    tufe_yillik: 32.37
+    arac: 104298
+    arac_gecen_yil: 105352
+    hibrit: 32.5
+    elektrikli: 18.9
+  - ay: "2026-05"
+    prim_toplam: 621.6
+    prim_artis: 28.4
+    tufe_aylik: 1.71
+    tufe_yillik: 32.61
+    arac: 83442
+    arac_gecen_yil: 107730
+    hibrit: 33.4
+    elektrikli: 18.6
+  - ay: "2026-06"
+    prim_toplam: 743.8
+    prim_artis: 29.0
+    tufe_aylik: 0.99
+    tufe_yillik: 32.11
+    arac: 105041
+    arac_gecen_yil: 118611
+    hibrit: 33.1
+    elektrikli: 18.5
+  - ay: "2026-07"
+    prim_toplam: 859.2
+    prim_artis: 28.4
+    tufe_aylik: 1.78
+    tufe_yillik: 31.75
+    arac: 80786
+    arac_gecen_yil: 107718
+    hibrit: 33.0
+    elektrikli: 18.7
+  - ay: "2026-08"
+    prim_toplam: 971.8
+    prim_artis: 28.1
+    tufe_aylik: 1.84
+    tufe_yillik: 31.51
+    arac: 81031
+    arac_gecen_yil: 101650
+    hibrit: 33.1
+    elektrikli: 18.8
+  - ay: "2026-09"
+    prim_toplam: 1097
+    prim_artis: 28.0
+    tufe_aylik: 1.84
+    tufe_yillik: 29.73
+    arac: 83469
+    arac_gecen_yil: 110302
+    hibrit: 32.6
+    elektrikli: 19.2
+  - ay: "2026-10"
+    prim_toplam: 1221.5
+    prim_artis: 27.8
+    tufe_aylik: 2.58
+    tufe_yillik: 29.77
+    arac: 80334
+    arac_gecen_yil: 116149
+    hibrit: 33.1
+    elektrikli: 19.6
+  - ay: "2026-11"
+    prim_toplam: 1354.9
+    prim_artis: 27.9
+    tufe_aylik: 1.11
+    tufe_yillik: 30.08
+    arac: 94019
+    arac_gecen_yil: 132984
+    hibrit: 33.5
+    elektrikli: 19.9

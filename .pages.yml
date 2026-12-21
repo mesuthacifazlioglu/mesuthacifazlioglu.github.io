@@ -194,6 +194,44 @@ content:
             label: Dönem İngilizce (ör. Nov 2026)
             type: string
 
+  - name: karne
+    label: Aylık karne (Veriler sayfası)
+    type: file
+    path: veri/karne.yml
+    fields:
+      - name: aylar
+        label: Aylar (yeni ayı sona ekle; açıklanmayan alanı boş bırak)
+        type: object
+        list: true
+        fields:
+          - name: ay
+            label: Ay (yıl-ay, ör. 2026-12)
+            type: string
+          - name: prim_toplam
+            label: Prim üretimi, yılbaşından bu yana (milyar TL, TSB)
+            type: number
+          - name: prim_artis
+            label: Prim artışı, yıllık % (TSB)
+            type: number
+          - name: tufe_aylik
+            label: Aylık enflasyon % (TÜİK)
+            type: number
+          - name: tufe_yillik
+            label: Yıllık enflasyon % (TÜİK)
+            type: number
+          - name: arac
+            label: Araç satışı, o ay (adet, ODMD)
+            type: number
+          - name: arac_gecen_yil
+            label: Araç satışı, geçen yılın aynı ayı (adet, ODMD)
+            type: number
+          - name: hibrit
+            label: Hibrit payı, yılbaşından bu yana % (ODMD)
+            type: number
+          - name: elektrikli
+            label: Elektrikli payı, yılbaşından bu yana % (ODMD)
+            type: number
+
   - name: otomotiv
     label: Otomotiv kartları (ODMD)
     type: file
