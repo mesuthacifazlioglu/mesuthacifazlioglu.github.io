@@ -1,6 +1,6 @@
 """Haftalık bülten: haftanın yeni yazılarını tek e-postada abonelere gönderir (Buttondown API).
 
-feed.xml'deki yazıları veri/bulten-gonderilenler.txt ile karşılaştırır; listede olmayan ve son
+Canlı sitenin feed.xml'indeki yazıları veri/bulten-gonderilenler.txt ile karşılaştırır; listede olmayan ve son
 `en_fazla_gun` gün içinde yayımlanmış yazıları tek özette toplar. Yeni yazı yoksa e-posta atılmaz.
 .github/workflows/bulten.yml her pazartesi çalıştırır.
 
@@ -21,9 +21,13 @@ LISTE = os.path.join(ROOT, "veri", "bulten-gonderilenler.txt")
 SITE = "https://mesuthacifazlioglu.com"
 
 
+def oku(url):
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return r.read()
+
+
 def yazilar():
-    agac = ET.parse(os.path.join(ROOT, "feed.xml"))
-    for it in agac.getroot().iter("item"):
+    for it in ET.fromstring(oku(f"{SITE}/feed.xml")).iter("item"):
         yield {
             "baslik": it.findtext("title", "").strip(),
             "url": it.findtext("link", "").strip(),
@@ -34,10 +38,7 @@ def yazilar():
 
 
 def kapak(url):
-    yol = os.path.join(ROOT, url.replace(SITE, "").strip("/"), "index.html")
-    if not os.path.exists(yol):
-        return ""
-    m = re.search(r'property="og:image" content="([^"]+)"', open(yol, encoding="utf-8").read())
+    m = re.search(r'property="og:image" content="([^"]+)"', oku(url).decode())
     return m.group(1) if m else ""
 
 

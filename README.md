@@ -37,7 +37,7 @@ Ziyaretçi sayıları Cloudflare Web Analytics ile tutulur: Cloudflare paneli �
 ## Tasarım
 
 Görsel kimlik, renkler, yazı tipleri ve kaydırma kurgusu `tasarim/DESIGN.md` dosyasında anlatılır.
-Stiller `assets/style.css`, davranışlar `assets/site.js`, sayfa şablonları `build.py` içindedir.
+Stiller `assets/style.css`, sayfa şablonları `src/` içindedir.
 
 - Yazı listesi: `/yazilar/` ve `/en/posts/`. Konu sayfaları: `/yazilar/konu/<konu>/` ve `/en/posts/topic/<topic>/`.
 - Yazının kaynakları en sona tek satır olarak eklenir: `*Kaynaklar: [ad](bağlantı), [ad](bağlantı).*` Bu satır ayrı bir kaynak kutusu olarak görünür.
@@ -51,10 +51,27 @@ Stiller `assets/style.css`, davranışlar `assets/site.js`, sayfa şablonları `
 
 ## Teknik
 
+Site Next.js 16, React 19.2 ve TypeScript ile yazılmıştır; derlemede düz HTML dosyalarına dönüşür ve GitHub Pages'te
+yayımlanır. Sunucu yoktur. İçerik `icerik/`, `veri/` ve `resimler/` klasörlerinden okunur.
+
+```
+npm ci
+npm run dev      # geliştirme, http://localhost:3000
+npm test         # birim testleri
+npm run build    # tip denetimi ve derleme; sonuç out/ klasöründe
+npm start        # out/ klasörünü yerelde gösterir
+```
+
+- `src/app/`: adresler, RSS, site haritası, 404; `src/sayfalar/`: sayfalar, iki dil için ortak
+- `src/bilesenler/`: parçalar; `src/lib/`: içerik okuma, hesap, biçim; `src/lib/metinler.ts`: arayüz metinleri
+- `src/lib/icerikPolitikasi.ts`: tarayıcı güvenlik politikası. Siteye yeni bir dış betik, çerçeve veya bağlantı eklenirse buraya da eklenmelidir.
+- `araclar/varliklar.mjs`: `assets/` ve `resimler/` dosyalarını yayına hazırlar, resimlerin küçük boylarını üretir
+- `.github/workflows/yayinla.yml`: `main` dalına her gönderimde derleyip GitHub Pages'e yayımlar
+- `build.py`: önceki Python üretici. Artık yayımlamaz; otomatik yazı ve çeviri görevleri içeriği denetlemek için,
+  `araclar/og.py` de metinler için kullanır. Depodaki üretilmiş HTML dosyaları (`index.html`, `yazilar/`, `en/` ...)
+  ondan kalmadır, güncellenmez ve yayımlanmaz.
 - `icerik/*.md`: yazılar (YAML ön bilgi + Markdown gövde)
 - `veri/rakamlar.yml`: ana sayfadaki rakam kartları
-- `build.py`: yazı sayfalarını, otomatik kapak görsellerini, özgeçmiş sayfalarını, site haritasını ve RSS'i üretir (`pip install markdown pyyaml pillow`)
-- `.github/workflows/yayinla.yml`: her gönderimde derleyip GitHub Pages'e yayımlar
 - `.pages.yml`: Pages CMS panel yapılandırması
 
 ## E-posta bülteni (haftalık özet)
