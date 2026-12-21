@@ -1,7 +1,7 @@
 kartlar:
   - baslik: Toplam prim üretimi
     baslik_en: Total GWP growth
-    deger: "+27,83%"
+    deger: "+%27,83"
     deger_en: "+27.83%"
     aciklama: Ocak–Ekim 2026, yıllık
     aciklama_en: Jan–Oct 2026, YoY
@@ -13,7 +13,7 @@ kartlar:
     aciklama_en: Jan–Oct 2026
   - baslik: Hayat dışı branşlar
     baslik_en: Non-life GWP growth
-    deger: "+25,18%"
+    deger: "+%25,18"
     deger_en: "+25.18%"
     aciklama: Ocak–Ekim 2026, yıllık
     aciklama_en: Jan–Oct 2026, YoY

@@ -24,3 +24,5 @@ Bu, servis ağını ve parça tedarik süreçlerini doğrudan regülasyonun merc
 
 Sizce bu yönetmelikle en büyük dönüşümü kim yaşayacak?
 Sigorta şirketleri mi, eksperler mi, yedek parça tedarikçileri mi, yoksa servisler mi?
+
+*Kaynak: [Yönetmelik metni, Resmî Gazete, 11 Aralık 2026](https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-10.htm).*

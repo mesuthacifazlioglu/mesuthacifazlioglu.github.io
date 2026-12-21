@@ -17,3 +17,5 @@ Three findings from the "Customer Experience Management 2026" study by MDYD (Cus
 I see the consequence clearly in the field. In service processes, a low complaint rate is not a success indicator on its own. The real question is: is the customer who never complains coming back for a second time? Silence is not always satisfaction. Sometimes it is the sound of walking away. That is why the complaint KPI should be read together with behavioral data such as repeat business, renewals and claim file duration.
 
 In your view, which data best shows whether a customer who never complains is actually satisfied?
+
+*Source: [MDYD, Customer Experience Management 2026 study (in Turkish)](https://www.mdyd.org.tr/haber/her-i%CC%87ki-%C5%9Firketten-biri-m%C3%BC%C5%9Fteri-deneyimi-y%C3%B6netimi-b%C3%BCt%C3%A7esini-art%C4%B1rd%C4%B1).*

@@ -20,3 +20,5 @@ Türkiye'deki elektrikli araç pazarında ilginç bir tablo var:
 Kısacası alıcı bugün karar veriyor ama aracın nihai maliyeti birkaç ay sonraki düzenlemelere bağlı. **Talebin bu kadar yoğun olduğu bir pazarda öngörülebilirlik, en az fiyat kadar değerli.**
 
 Siz bu belirsizlikte sipariş verir miydiniz, yoksa netleşmesini mi beklerdiniz?
+
+*Kaynaklar: [Elektrikli araç ithalat tebliği 2024/22 (Lexpera)](https://www.lexpera.com.tr/resmi-gazete/metin/bazi-elektrikli-araclarin-ithaline-iliskin-teblig-ithalat-2024-22), [BDDK kredi kararı (Anadolu Ajansı)](https://www.aa.com.tr/tr/ekonomi/bddk-turkiyede-uretilen-elektrik-motorlu-tasitlara-kullandirilacak-kredilere-iliskin-duzenleme-yapti/3507153), [Togg teslimatları (Memurlar.net)](https://www.memurlar.net/haber/1182914/bakan-kacir-dan-togg-byd-ve-made-in-eu-aciklamasi.html), [Temmuz 2025 ÖTV düzenlemesi (Hukuki Haber)](https://www.hukukihaber.net/otomotivde-otv-oranlari-yeniden-belirlendi).*

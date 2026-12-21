@@ -443,7 +443,8 @@ M = {
     "tr": {
         "atla": "İçeriğe geç", "menu": "Menü", "m_analiz": "Analizler", "m_konu": "Konular", "m_veri": "Veriler",
         "analizler": "Analizler", "tum_analizler": "Tüm analizler", "dizin": "Tüm yazılar", "hepsi": "Hepsi",
-        "bos": "Bu konuda henüz yazı yok.", "son_analiz": "Son analiz:",
+        "bos": "Bu konuda henüz yazı yok.", "son_yazilar": "Son yazılar", "veri_yol": "/veriler/", "veri_tumu": "Tüm sektör verileri",
+        "veri_ozet": "Aylık resmi bültenler ve canlı piyasa verisi. Ayrıntı, hesaplama ve kaynaklar veriler sayfasında.",
         "endeks": "Bu ayın rakamları", "endeks_alt": "Kaynaklar ve hesaplama", "veriler": "Sektör verileri",
         "veri_acik": "Sigorta ve otomotiv derneklerinin aylık bültenleri, TÜİK enflasyonu ve canlı piyasa verisi. Her rakamın kaynağı ve dönemi yanında.",
         "canli": "Canlı: sayfa açıldığında alınır", "aylik": "Aylık: resmi bültenden, elle güncellenir",
@@ -465,7 +466,8 @@ M = {
     "en": {
         "atla": "Skip to content", "menu": "Menu", "m_analiz": "Analyses", "m_konu": "Topics", "m_veri": "Data",
         "analizler": "Analyses", "tum_analizler": "All analyses", "dizin": "All posts", "hepsi": "All",
-        "bos": "No posts on this topic yet.", "son_analiz": "Latest analysis:",
+        "bos": "No posts on this topic yet.", "son_yazilar": "Recent posts", "veri_yol": "/en/data/", "veri_tumu": "All sector data",
+        "veri_ozet": "Monthly official releases and live market data. Details, method and sources are on the data page.",
         "endeks": "This month's figures", "endeks_alt": "Sources and method", "veriler": "Sector data",
         "veri_acik": "Monthly releases from Turkey's insurance and automotive associations, TurkStat inflation and live market data. Every figure carries its source and period.",
         "canli": "Live: fetched when the page opens", "aylik": "Monthly: from the official release, updated by hand",
@@ -564,7 +566,7 @@ def ust(dil, yol, karsi_yol, aktif=""):
     def a(href, ad, k):
         return f'<a href="{href}"{" aria-current=\"page\"" if aktif == k else ""}>{ad}</a>'
     menu = (a(liste, m["m_analiz"], "analiz") + a(f'{t["ana"]}#konular', m["m_konu"], "konu")
-            + a(f'{t["ana"]}#veri', m["m_veri"], "veri") + a(t["hk"], t["menu_hakkimda"], "hk") + a(t["cv"], t["menu_cv"], "cv"))
+            + a(m["veri_yol"], m["m_veri"], "veri") + a(t["hk"], t["menu_hakkimda"], "hk") + a(t["cv"], t["menu_cv"], "cv"))
     return f"""<header class="mast">
   <div class="wrap mast-in">
     <a href="{t['ana']}" class="wordmark">{YAZAR}</a>
@@ -639,7 +641,7 @@ def alt(dil, yol="/", karsi_yol=None):
     <div class="alt-grid">
       <div class="alt-marka"><a class="wordmark" href="{t['ana']}">{YAZAR}</a><p>{m['alt_acik']}</p></div>
       <div class="alt-kol"><h2>{m['alt_site']}</h2><ul>
-        <li><a href="{liste}">{m['m_analiz']}</a></li><li><a href="{t['ana']}#veri">{m['m_veri']}</a></li>
+        <li><a href="{liste}">{m['m_analiz']}</a></li><li><a href="{m['veri_yol']}">{m['m_veri']}</a></li>
         <li><a href="{t['hk']}">{t['menu_hakkimda']}</a></li><li><a href="{t['cv']}">{t['menu_cv']}</a></li></ul></div>
       <div class="alt-kol" style="grid-column:span 3"><h2>{m['konular']}</h2><ul>{konu_linkleri}</ul></div>
       <div class="alt-kol"><h2>{m['alt_takip']}</h2><ul>
@@ -967,6 +969,14 @@ def al(d, k, dil):
     return str(v if v not in (None, "") else d.get(k, "") or "")
 
 
+def veri_al(d, k, dil):
+    """al() ile aynı; ayrıca yüzde ve eksi yazımını tek biçime getirir: tr '+27,83%' -> '+%27,83', '-29' -> '\u221229'."""
+    s = al(d, k, dil)
+    if dil == "tr":
+        s = re.sub(r"(?<![\d%.,])(\d[\d.,]*)\s?%", r"%\1", s)
+    return re.sub(r"(?<![\w%])-(?=%?\d)", "\u2212", s)
+
+
 def sayi_en(s):
     """'+27.83%' -> 27.83, 'TRY 1.22 trn' -> 1.22, '977,818' -> 977818 (İngilizce biçimli alanlardan)."""
     m_ = re.search(r"([-+\u2212]?)\s*(\d[\d,]*(?:\.\d+)?)", str(s or ""))
@@ -1035,7 +1045,7 @@ def hero_endeks(d, dil):
     satirlar = []
     if d.get("sig_buyume"):
         k = d["sig_buyume"]
-        satirlar.append((al(k, "baslik", dil), al(k, "deger", dil), f'{al(k, "aciklama", dil)}, TSB'))
+        satirlar.append((veri_al(k, "baslik", dil), veri_al(k, "deger", dil), f'{veri_al(k, "aciklama", dil)}, TSB'))
     if d.get("enf", {}).get("yillik"):
         enf = d["enf"]
         v = str(enf["yillik"])
@@ -1044,28 +1054,29 @@ def hero_endeks(d, dil):
                          f'{enf.get("donem" if tr else "donem_en") or enf.get("donem", "")}, {"TÜİK" if tr else "TurkStat"}'))
     if d.get("oto_ay"):
         k = d["oto_ay"]
-        satirlar.append(((("Otomobil ve hafif ticari, " if tr else "Car and LCV, ") + (al(k, "baslik", dil).lower() if tr else al(k, "baslik", dil))),
-                         al(k, "deger", dil), f'{al(k, "aciklama", dil)}, ODMD'))
+        satirlar.append(((("Otomobil ve hafif ticari, " if tr else "Car and LCV, ") + (veri_al(k, "baslik", dil).lower() if tr else veri_al(k, "baslik", dil))),
+                         veri_al(k, "deger", dil), f'{veri_al(k, "aciklama", dil)}, ODMD'))
     if not satirlar:
         return ""
     html_ = "".join(
         f'<div class="satir"><dt>{e(a)}</dt><dd class="num{" eksi" if v.strip().startswith(("-", "\u2212")) else ""}">{e(v)}</dd><dd class="not">{e(n)}</dd></div>'
         for a, v, n in satirlar)
     return (f'<aside class="endeks" aria-labelledby="endeks-h"><h2 id="endeks-h">{m["endeks"]}</h2><dl>{html_}</dl>'
-            f'<p class="endeks-alt"><a href="#veri">{m["endeks_alt"]}</a></p></aside>')
+            f'<p class="endeks-alt"><a href="{m["veri_yol"]}">{m["endeks_alt"]}</a></p></aside>')
 
 
-def deflator_html(d, dil):
+def deflator_html(d, dil, kisa=False):
+    """Reel büyüme hikâyesi. kisa=True ana sayfadaki kaydırmasız özet: yalnızca sonuç ve grafik."""
     if "reel" not in d:
         return ""
     tr, m = dil == "tr", M[dil]
     n, c, r = d["nominal"], d["tufe"], d["reel"]
     k = d["sig_buyume"]
-    donem_sig = al(k, "aciklama", dil)
+    donem_sig = veri_al(k, "aciklama", dil)
     enf = d["enf"]
     donem_enf = enf.get("donem" if tr else "donem_en") or enf.get("donem", "")
-    tutar = al(d["sig_tutar"], "deger", dil) if d.get("sig_tutar") else ""
-    alt_, ust_ = min(0.0, r, n, c) - 6, max(n, c, 0) * 1.4 + 2
+    tutar = veri_al(d["sig_tutar"], "deger", dil) if d.get("sig_tutar") else ""
+    alt_, ust_ = min(0.0, r, n, c) - 6, max(n, c, 0) * 1.55 + 2
     olc = lambda v: (v - alt_) / (ust_ - alt_) * 100  # noqa: E731
     sifir = olc(0)
 
@@ -1075,29 +1086,32 @@ def deflator_html(d, dil):
         return (f'<div class="cubuk {sinif}{neg}"><div class="cubuk-ad">{ad}<small>{kucuk}</small></div>'
                 f'<div class="iz" style="--sifir:{sifir:.2f}%;--sol:{sol:.2f}%;--gen:{gen:.2f}%"><span class="dolgu"></span>'
                 f'<span class="deger num">{bicim(v, dil, 2 if sinif != "c-reel" else 1, isaret=sinif != "c-enf")}</span></div></div>')
+    geride = r < 0  # metin veriye göre değişir; prim verisi poliçe adedi hakkında bir şey söylemez
     if tr:
         adim = [
-            ("Sigorta sektörü büyüyor gibi görünüyor.",
+            ("Sigorta sektörü büyüyor gibi görünüyor." if geride else "Sigorta primleri büyüyor.",
              f"Türkiye'de sigorta prim üretimi {e(donem_sig.split(',')[0])} döneminde <strong>{e(tutar)}</strong> oldu. Bir yıl öncesine göre artış <strong>{bicim(n, dil, 2)}</strong>."),
-            ("Ama fiyatlar da aynı hızda arttı.",
-             f"Aynı dönemde yıllık enflasyon <strong>{bicim(c, dil, 2, isaret=False)}</strong> ({e(donem_enf)}, TÜİK). Prim büyümesinin neredeyse tamamı fiyat artışından geliyor."),
-            ("Enflasyondan arındırınca büyüme kayboluyor.",
-             f"Reel değişim yaklaşık <strong>{bicim(r, dil, 1)}</strong>. Sektör daha çok poliçe satmıyor; aynı işi daha yüksek fiyatla yapıyor. Fark artık hasar ve tedarik tarafında yaratılacak."),
+            ("Ama enflasyon daha yüksek." if geride else "Bunun bir kısmı enflasyon.",
+             f"Yıllık enflasyon <strong>{bicim(c, dil, 2, isaret=False)}</strong> ({e(donem_enf)}, TÜİK). "
+             + ("Prim büyümesi enflasyonun gerisinde kaldı." if geride else "Prim büyümesi enflasyonun üzerinde.")),
+            ("Enflasyondan arındırınca büyüme kayboluyor." if geride else "Enflasyondan arındırınca kalan büyüme.",
+             f"Reel değişim yaklaşık <strong>{bicim(r, dil, 1)}</strong>. Bence fark artık hasar ve tedarik tarafında yaratılacak."),
         ]
         formul = (f"Hesap: (1 + {bicim(n, dil, 2, False, False)} / 100) ÷ (1 + {bicim(c, dil, 2, False, False)} / 100) − 1. "
-                  f"Kaba bir yaklaşımdır: prim büyümesi {e(donem_sig.split(',')[0])} kümülatif, enflasyon {e(donem_enf)} yıllık; dönemler birebir örtüşmez.")
+                  f"Kaba bir yaklaşımdır: prim büyümesi {e(donem_sig.split(',')[0])} kümülatif, enflasyon {e(donem_enf)} yıllık; dönemler birebir örtüşmez. Prim verisi poliçe adedini göstermez.")
         adlar = [("Nominal prim büyümesi", f"TSB, {donem_sig.split(',')[0]}"), ("Yıllık enflasyon", f"TÜİK, {donem_enf}"), ("Reel büyüme", "Hesaplanan, yaklaşık")]
     else:
         adim = [
-            ("The insurance sector looks like it is growing.",
+            ("The insurance sector looks like it is growing." if geride else "Insurance premiums are growing.",
              f"Gross written premiums in Turkey reached <strong>{e(tutar)}</strong> in {e(donem_sig.split(',')[0])}. That is <strong>{bicim(n, dil, 2)}</strong> on a year earlier."),
-            ("But prices rose just as fast.",
-             f"Annual inflation over the same period was <strong>{bicim(c, dil, 2, isaret=False)}</strong> ({e(donem_enf)}, TurkStat). Almost all of the premium growth is price."),
-            ("Adjust for inflation and the growth disappears.",
-             f"Real change is roughly <strong>{bicim(r, dil, 1)}</strong>. The sector is not selling more cover; it is charging more for the same business. The difference now has to be made in claims and procurement."),
+            ("But inflation is higher." if geride else "Part of that is inflation.",
+             f"Annual inflation was <strong>{bicim(c, dil, 2, isaret=False)}</strong> ({e(donem_enf)}, TurkStat). "
+             + ("Premium growth lagged behind inflation." if geride else "Premium growth outpaced inflation.")),
+            ("Adjust for inflation and the growth disappears." if geride else "What is left after inflation.",
+             f"Real change is roughly <strong>{bicim(r, dil, 1)}</strong>. In my view, the difference now has to be made in claims and procurement."),
         ]
         formul = (f"Method: (1 + {bicim(n, dil, 2, False, False)} / 100) ÷ (1 + {bicim(c, dil, 2, False, False)} / 100) − 1. "
-                  f"A rough approximation: premium growth is cumulative for {e(donem_sig.split(',')[0])}, inflation is the {e(donem_enf)} annual rate, so the periods do not match exactly.")
+                  f"A rough approximation: premium growth is cumulative for {e(donem_sig.split(',')[0])}, inflation is the {e(donem_enf)} annual rate, so the periods do not match exactly. Premium data does not show the number of policies.")
         adlar = [("Nominal premium growth", f"TSB, {donem_sig.split(',')[0]}"), ("Annual inflation", f"TurkStat, {donem_enf}"), ("Real growth", "Derived, approximate")]
     adim_html = "".join(
         f'<div class="adim" data-adim="{i}"><h3>{h}</h3><p>{p}</p>{f"<p class=formul>{formul}</p>" if i == 2 else ""}</div>'
@@ -1106,14 +1120,20 @@ def deflator_html(d, dil):
                 + cubuk("c-reel", adlar[2][0], adlar[2][1], r))
     dugmeler = "".join(f'<button type="button" data-adim="{i}" aria-pressed="{"true" if i == 0 else "false"}" hidden>{a}</button>'
                        for i, a in enumerate(m["adim"]))
-    kaynak = al(d["sig"], "kaynak", dil)
-    return f"""<div class="hikaye">
+    if kisa:
+        h, p = adim[2]
+        adim_html = (f'<div class="ozet-metin"><h3>{h}</h3><p>{adim[0][1]} {adim[1][1]}</p><p>{p}</p>'
+                     f'<p><a class="baglanti" href="{m["veri_yol"]}">{m["veri_tumu"]}</a></p></div>')
+        dugmeler = ""
+    dugme_html = f'<div class="adim-dugmeler" role="group" aria-label="{"Adımlar" if tr else "Steps"}">{dugmeler}</div>' if dugmeler else ""
+    kaynak = veri_al(d["sig"], "kaynak", dil)
+    return f"""<div class="hikaye{' kisa' if kisa else ''}">
       <div class="adimlar">{adim_html}</div>
       <figure class="grafik-sahne" aria-label="{'Nominal ve reel prim büyümesi' if tr else 'Nominal and real premium growth'}">
         <div class="grafik-yapis">
           <div class="cubuklar">{cubuklar}</div>
           <figcaption class="grafik-alt">{e(kaynak)}; {'TÜİK' if tr else 'TurkStat'}. {'Reel büyüme bu sitede hesaplanmıştır.' if tr else 'Real growth is calculated on this site.'}</figcaption>
-          <div class="adim-dugmeler" role="group" aria-label="{'Adımlar' if tr else 'Steps'}">{dugmeler}</div>
+          {dugme_html}
         </div>
       </figure>
     </div>"""
@@ -1134,31 +1154,31 @@ def paneller_html(d, dil):
         for kk in ("oto_elektrik", "oto_ytd", "oto_ay"):
             if d.get(kk):
                 k = d[kk]
-                v = al(k, "deger", dil)
+                v = veri_al(k, "deger", dil)
                 eksi = " eksi" if v.strip().startswith(("-", "\u2212")) else ""
-                olcu += f'<div><b class="num{eksi}">{e(v)}</b><span>{e(al(k, "baslik", dil))}, {e(al(k, "aciklama", dil))}</span></div>'
+                olcu += f'<div><b class="num{eksi}">{e(v)}</b><span>{e(veri_al(k, "baslik", dil))}, {e(veri_al(k, "aciklama", dil))}</span></div>'
         baslik = "Pazar küçülüyor, karışım değişiyor." if tr else "The market shrinks, the mix changes."
         acik = ("Satılan araç sayısı düşerken her iki yeni otomobilden biri hibrit ya da elektrikli. Her kare, satılan 100 otomobilden birini gösterir."
                 if tr else "Unit sales are falling while one in two new cars is hybrid or electric. Each square is one in every 100 cars sold.")
         paneller += (f'<div class="panel"><h3>{baslik}</h3><p>{acik}</p><div class="panel-ic">{waffle}<div class="olcu">{olcu}</div></div>'
-                     f'<p class="panel-kaynak">{e(al(d["oto"], "kaynak", dil))}. <a href="https://www.odmd.org.tr/" target="_blank" rel="noopener">odmd.org.tr</a></p></div>')
+                     f'<p class="panel-kaynak">{e(veri_al(d["oto"], "kaynak", dil))}. <a href="https://www.odmd.org.tr/" target="_blank" rel="noopener">odmd.org.tr</a></p></div>')
     if d.get("nonlife_pay") is not None:
         p = d["nonlife_pay"]
         tn, tt = d["sig_tutar_nonlife"], d["sig_tutar"]
         bn, bt = d.get("sig_buyume_nonlife"), d.get("sig_buyume")
         baslik = "Primin büyük kısmı hayat dışı branşlardan." if tr else "Most premium comes from non-life lines."
-        acik = (f"Toplam {e(al(tt, 'deger', dil))} prim üretiminin {e(al(tn, 'deger', dil))} kadarı hayat dışı branşlardan. Hayat dışı payı yaklaşık {bicim(p, dil, 0, isaret=False)}."
-                if tr else f"Of {e(al(tt, 'deger', dil))} in total premiums, {e(al(tn, 'deger', dil))} comes from non-life lines, a share of about {bicim(p, dil, 0, isaret=False)}.")
+        acik = (f"Toplam {e(veri_al(tt, 'deger', dil))} prim üretiminin {e(veri_al(tn, 'deger', dil))} kadarı hayat dışı branşlardan. Hayat dışı payı yaklaşık {bicim(p, dil, 0, isaret=False)}."
+                if tr else f"Of {e(veri_al(tt, 'deger', dil))} in total premiums, {e(veri_al(tn, 'deger', dil))} comes from non-life lines, a share of about {bicim(p, dil, 0, isaret=False)}.")
         buy = ""
         if bn and bt:
             buy = (f'<div class="olcu" style="margin-top:28px;grid-template-columns:1fr 1fr">'
-                   f'<div><b class="num">{e(al(bt, "deger", dil))}</b><span>{e(al(bt, "baslik", dil))}</span></div>'
-                   f'<div><b class="num">{e(al(bn, "deger", dil))}</b><span>{e(al(bn, "baslik", dil))}</span></div></div>')
+                   f'<div><b class="num">{e(veri_al(bt, "deger", dil))}</b><span>{e(veri_al(bt, "baslik", dil))}</span></div>'
+                   f'<div><b class="num">{e(veri_al(bn, "deger", dil))}</b><span>{e(veri_al(bn, "baslik", dil))}</span></div></div>')
         paneller += (f'<div class="panel"><h3>{baslik}</h3><p>{acik}</p>'
                      f'<div class="yigin izle"><div class="yigin-cubuk" role="img" aria-label="{bicim(p, dil, 0, isaret=False)}"><span class="a" style="width:{p:.1f}%"></span></div>'
-                     f'<div class="yigin-etiket"><span><b class="num">{e(al(tn, "deger", dil))}</b>{"Hayat dışı" if tr else "Non-life"}</span>'
+                     f'<div class="yigin-etiket"><span><b class="num">{e(veri_al(tn, "deger", dil))}</b>{"Hayat dışı" if tr else "Non-life"}</span>'
                      f'<span style="text-align:right"><b class="num">{bicim(100 - p, dil, 0, isaret=False)}</b>{"Hayat (kalan)" if tr else "Life (remainder)"}</span></div></div>'
-                     f'{buy}<p class="panel-kaynak">{e(al(d["sig"], "kaynak", dil))}, {e(al(tt, "aciklama", dil))}. '
+                     f'{buy}<p class="panel-kaynak">{e(veri_al(d["sig"], "kaynak", dil))}, {e(veri_al(tt, "aciklama", dil))}. '
                      f'{"Pay hesaplanmıştır." if tr else "Share is calculated."} <a href="https://www.tsb.org.tr/" target="_blank" rel="noopener">tsb.org.tr</a></p></div>')
     return f'<div class="paneller">{paneller}</div>' if paneller else ""
 
@@ -1220,6 +1240,32 @@ def kaynaklar_html(dil):
     return f'<div class="kaynaklar"><span>{M[dil]["kaynaklar"]}:</span>{linkler}</div>'
 
 
+# ---------------------------------------------------------------- Veriler sayfası
+
+def veriler_sayfasi(dil):
+    m, yol = M[dil], M[dil]["veri_yol"]
+    karsi = M["en" if dil == "tr" else "tr"]["veri_yol"]
+    d = veri_topla(dil)
+    govde = f"""<main id="icerik">
+  <header class="sayfa-bas"><div class="wrap">
+    <h1>{m['veriler']}</h1>
+    <p>{m['veri_acik']}</p>
+  </div></header>
+  <section class="sec gece" aria-label="{m['veriler']}">
+    <div class="wrap">
+      <div class="veri-not"><span class="rozet">{m['canli']}</span><span class="rozet aylik">{m['aylik']}</span></div>
+      {deflator_html(d, dil)}
+      {paneller_html(d, dil)}
+      {piyasa_html(dil)}
+      {kaynaklar_html(dil)}
+    </div>
+  </section>
+</main>
+"""
+    return (bas(f"{m['veriler']} | {YAZAR}", m["veri_acik"], SITE + yol, f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=6", dil, SITE + karsi)
+            + ust(dil, yol, karsi, "veri") + govde + alt(dil, yol, karsi) + sayfa_sonu())
+
+
 # ---------------------------------------------------------------- Ana sayfa
 
 def ana_sayfa(yazilar, dil):
@@ -1238,14 +1284,15 @@ def ana_sayfa(yazilar, dil):
     if yazilar and yazilar[0].get("kapak"):
         ek += f'<link rel="preload" as="image" href="{e(yazilar[0]["kapak"])}">\n'
 
-    son = (f'<p class="hero-son">{m["son_analiz"]} <a href="{yazilar[0]["url"]}">{e(yazilar[0]["baslik"])}</a></p>' if yazilar else "")
     hero = f"""<section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero-grid">
-      <div class="hero-ana">
-        <p class="hero-kim"><strong>{YAZAR}</strong>. {e(t['rol'])}</p>
-        <h1 id="hero-h"{' class="uzun"' if len(t['h1']) > 90 else ''}>{e(t['h1'])}</h1>
-        <p class="hero-lead">{e(t['lead'])}</p>
-        {son}
+    <div class="wrap">
+      <div class="hero-grid">
+        <img class="hero-foto" src="/assets/mesut.jpg" alt="{YAZAR}" width="480" height="480">
+        <p class="hero-kim"><strong>{YAZAR}</strong><span>{e(t['rol'])}</span></p>
+        <div class="hero-ana">
+          <h1 id="hero-h"{' class="uzun"' if len(t['h1']) > 90 else ''}>{e(t['h1'])}</h1>
+          <p class="hero-lead">{e(t['lead'])}</p>
+        </div>
       </div>
       {hero_endeks(d, dil)}
     </div>
@@ -1253,12 +1300,9 @@ def ana_sayfa(yazilar, dil):
 
     veri = f"""<section class="sec gece" id="veri" aria-labelledby="veri-h">
     <div class="wrap">
-      <div class="sec-bas"><h2 id="veri-h">{m['veriler']}</h2><p>{m['veri_acik']}</p></div>
-      <div class="veri-not"><span class="rozet">{m['canli']}</span><span class="rozet aylik">{m['aylik']}</span></div>
-      {deflator_html(d, dil)}
-      {paneller_html(d, dil)}
+      <div class="sec-bas"><h2 id="veri-h">{m['veriler']}</h2><p>{m['veri_ozet']}</p></div>
+      {deflator_html(d, dil, kisa=True)}
       {piyasa_html(dil)}
-      {kaynaklar_html(dil)}
     </div>
   </section>"""
 
@@ -1267,7 +1311,7 @@ def ana_sayfa(yazilar, dil):
         bas_y, yan = yazilar[0], yazilar[1:3]
         manset = (f'<div class="manset">{yazi_karti(bas_y, dil, "bas-yazi", yukle="eager", oncelik=False)}'
                   f'<div class="yan-yazilar">{"".join(yazi_karti(x, dil) for x in yan)}</div></div>'
-                  + (dizin_html(yazilar[3:], dil, kimlik="ana-dizin", baslik=m["dizin"]) if len(yazilar) > 3 else ""))
+                  + (dizin_html(yazilar[3:8], dil, kimlik="ana-dizin", baslik=m["son_yazilar"], filtre=False) if len(yazilar) > 3 else ""))
     analizler = f"""<section class="sec" id="yazilar" aria-labelledby="yazilar-h">
     <div class="wrap">
       <div class="sec-bas"><h2 id="yazilar-h">{m['analizler']}</h2><span class="sag"><a class="baglanti" href="{liste}">{m['tum_analizler']} ({len(yazilar)})</a></span></div>
@@ -1281,7 +1325,7 @@ def ana_sayfa(yazilar, dil):
         son_y = (f'{m["son"]}<b>{e(ky[0]["baslik"])}</b>' if ky else m["bos"])
         konular += (f'<a class="konu k-{k["id"]}" href="{konu_url(k, dil)}">{motif(k["id"])}<h3>{e(konu_ad(k, dil))}</h3>'
                     f'<p>{e(k["acik_" + dil])}</p><div class="konu-alt">{m["yazi_sayisi"].format(n=len(ky))}. {son_y}</div></a>')
-    konu_bolum = f"""<section class="sec" id="konular" aria-labelledby="konular-h" style="padding-top:0">
+    konu_bolum = f"""<section class="sec" id="konular" aria-labelledby="konular-h">
     <div class="wrap">
       <div class="sec-bas"><h2 id="konular-h">{m['konular']}</h2><p>{m['konu_acik']}</p></div>
       <div class="konular">{konular}</div>
@@ -1292,10 +1336,8 @@ def ana_sayfa(yazilar, dil):
     pdf = "/assets/Mesut-Hacifazlioglu-Ozgecmis.pdf" if dil == "tr" else "/assets/Mesut-Hacifazlioglu-CV.pdf"
     hakkinda = f"""<section class="sec hakkinda" id="hakkimda" aria-labelledby="hk-h">
     <div class="wrap hk-grid">
-      <figure class="hk-foto acil"><img src="/assets/mesut.jpg" alt="{YAZAR}" width="400" height="500" loading="lazy"><figcaption>{YAZAR}</figcaption></figure>
+      <div class="hk-bas"><h2 id="hk-h">{m['hakkinda']}</h2><p class="hk-rol">{e(t['rol'])}</p></div>
       <div class="hk-metin">
-        <h2 id="hk-h">{YAZAR}</h2>
-        <p class="hk-rol">{e(t['rol'])}</p>
         <div class="hk-kolon"><p>{e(t['hakkinda1'])}</p><p>{e(t['hakkinda2'])}</p></div>
         <ul class="uzmanlik">{uzm}</ul>
         <div class="hk-linkler"><a class="baglanti" href="{LINKEDIN}" target="_blank" rel="noopener">{m['linkedin']}</a>
@@ -1305,7 +1347,7 @@ def ana_sayfa(yazilar, dil):
     </div>
   </section>"""
 
-    govde = f'<main id="icerik">\n  {hero}\n  {veri}\n  {analizler}\n  {konu_bolum}\n  {hakkinda}\n</main>\n'
+    govde = f'<main id="icerik">\n  {hero}\n  {analizler}\n  {veri}\n  {konu_bolum}\n  {hakkinda}\n</main>\n'
     sayfa = (bas(t["site_baslik"], t["site_aciklama"], SITE + t["ana"], f"{SITE}/assets/{'og-en' if dil == 'en' else 'og'}.png?v=6", dil, SITE + karsi, ek=ek)
              + ust(dil, t["ana"], karsi) + govde + alt(dil, t["ana"], karsi) + sayfa_sonu())
     hedef = os.path.join(ROOT, t["ana"].strip("/"), "index.html") if dil == "en" else os.path.join(ROOT, "index.html")
@@ -1326,7 +1368,7 @@ def site_haritasi(tr, en, en_esle):
         return f"  <url><loc>{u}</loc><lastmod>{t}</lastmod>{alt}</url>\n"
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
-    for a, b in (("/", "/en/"), ("/ozgecmis/", "/en/cv/"), ("/hakkimda/", "/en/about/")):
+    for a, b in (("/", "/en/"), ("/ozgecmis/", "/en/cv/"), ("/hakkimda/", "/en/about/"), ("/veriler/", "/en/data/")):
         xml += url_xml(SITE + a, son, SITE + a, SITE + b) + url_xml(SITE + b, son, SITE + a, SITE + b)
     xml += url_xml(SITE + "/yazilar/", son, SITE + "/yazilar/", SITE + "/en/posts/") + url_xml(SITE + "/en/posts/", son, SITE + "/yazilar/", SITE + "/en/posts/")
     for k in KONULAR:
@@ -1437,6 +1479,11 @@ def main():
             d = os.path.join(ROOT, L[dil]["hk"].strip("/"))
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(hakkimda_sayfasi(hk, dil, liste))
+
+    for dil in ("tr", "en"):
+        d = os.path.join(ROOT, M[dil]["veri_yol"].strip("/"))
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(veriler_sayfasi(dil))
 
     site_haritasi(tr, en, en_esle)
     rss(tr, "tr")

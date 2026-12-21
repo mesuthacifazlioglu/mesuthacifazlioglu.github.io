@@ -52,4 +52,4 @@ As unit sales fall, the vehicle mix is transforming rapidly. If one in every two
 
 In your view, which area is least prepared for the shift to electrified vehicles in service networks: people, equipment or parts supply?
 
-*Sources: [ODMD January–November 2026 data](https://www.odmd.org.tr/), [EPDK Charging Services Market Report, October 2026](https://www.epdk.gov.tr/).*
+*Sources: [ODMD January–November 2026 data](https://www.odmd.org.tr/folders/2837/categorial1docs/6210/ODMD%20Bas%C4%B1n%20Bulteni%202%20Aral%C4%B1k%202026.pdf), [EPDK Charging Services Market Report, October 2026](https://www.epdk.gov.tr/).*

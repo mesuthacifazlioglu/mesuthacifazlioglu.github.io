@@ -29,3 +29,5 @@ Geleceğin liderleri yalnızca bugünün hedeflerini gerçekleştirenler değil;
 Çünkü strateji, yalnızca bugünün koşullarında başarılı olmak değil, yarının koşulları değiştiğinde de ayakta kalabilecek bir organizasyon kurabilmektir.
 
 Peki şirketler bugünün rekabetine mi hazırlanıyor, yoksa yarının dünyasına mı?
+
+*Kaynak: [G20 Miami Zirvesi, AB Konseyi (İngilizce)](https://www.consilium.europa.eu/en/meetings/international-summit/2026/12/14-15/).*
