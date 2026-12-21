@@ -585,12 +585,12 @@ def ust(dil, yol, karsi_yol, aktif=""):
 
 BULTEN_METIN = {
     "tr": {"baslik": "Yeni yazılardan haberdar ol",
-           "aciklama": "Yeni bir analiz yayımladığımda e-posta ile haber vereyim. Spam yok, istediğin zaman tek tıkla ayrılabilirsin.",
+           "aciklama": "Haftanın yeni yazıları pazartesi sabahı tek e-postada. Yeni yazı yoksa e-posta da yok; istediğin zaman tek tıkla ayrılabilirsin.",
            "yer": "E-posta adresin", "dugme": "Abone ol", "gonderiliyor": "Gönderiliyor…",
            "tamam": "Teşekkürler! Aboneliğini onaylaman için bir e-posta gönderdim; gelen kutunu (ve spam klasörünü) kontrol et.",
            "hata": "Bir sorun oldu, lütfen tekrar dene."},
     "en": {"baslik": "Get new posts by email",
-           "aciklama": "I'll email you when I publish a new analysis. No spam, unsubscribe in one click any time.",
+           "aciklama": "One email on Monday morning with the week's new posts, in Turkish for now. No new posts, no email. Unsubscribe in one click any time.",
            "yer": "Your email address", "dugme": "Subscribe", "gonderiliyor": "Sending…",
            "tamam": "Thanks! I've sent you an email to confirm your subscription; please check your inbox (and spam folder).",
            "hata": "Something went wrong, please try again."},
