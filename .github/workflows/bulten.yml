@@ -1,0 +1,54 @@
+name: Haftalik bulten
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # her pazartesi 09.00 (Turkiye saati)
+  workflow_dispatch:
+    inputs:
+      gonder:
+        description: "Abonelere gercekten gonder (isaretlenmezse yalnizca onizleme yazar)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bulten
+  cancel-in-progress: false
+
+jobs:
+  bulten:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paketleri kur
+        run: pip install pyyaml
+
+      - name: Haftanin yazilarini tek e-postada gonder
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          KURU: ${{ github.event_name == 'workflow_dispatch' && !inputs.gonder && '1' || '0' }}
+        run: python araclar/bulten_gonder.py
+
+      - name: Gonderilenler listesini kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri/bulten-gonderilenler.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Bulten gonderim listesi [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep 5
+            done
+            echo "Liste kaydedilemedi; ayni yazilar bir sonraki bultende yeniden gidebilir."
+            exit 1
+          fi

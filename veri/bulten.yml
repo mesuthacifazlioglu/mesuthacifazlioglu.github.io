@@ -3,5 +3,5 @@
 # aktif: false yaparsan abonelik kutusu sitede gizlenir
 buttondown_kullanici: mesuthacifazlioglu
 aktif: true
-# Yeni yazı e-postaları yalnızca bu kadar gün içinde yayımlanmış yazılar için gönderilir
-en_fazla_gun: 7
+# Haftalık bülten (pazartesi 09.00) yalnızca bu kadar gün içinde yayımlanmış, daha önce gönderilmemiş yazıları toplar
+en_fazla_gun: 14

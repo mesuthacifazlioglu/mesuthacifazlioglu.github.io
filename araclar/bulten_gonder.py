@@ -1,11 +1,13 @@
-"""Yeni yazılar için abonelere e-posta gönderir (Buttondown API).
+"""Haftalık bülten: haftanın yeni yazılarını tek e-postada abonelere gönderir (Buttondown API).
 
-feed.xml'deki yazıları veri/bulten-gonderilenler.txt ile karşılaştırır; listede olmayan
-ve son `en_fazla_gun` gün içinde yayımlanmış her yazı için bir e-posta gönderir.
+feed.xml'deki yazıları veri/bulten-gonderilenler.txt ile karşılaştırır; listede olmayan ve son
+`en_fazla_gun` gün içinde yayımlanmış yazıları tek özette toplar. Yeni yazı yoksa e-posta atılmaz.
+.github/workflows/bulten.yml her pazartesi çalıştırır.
 
 - BUTTONDOWN_API_KEY ortam değişkeni (GitHub Secret) yoksa hiçbir şey yapmaz.
 - Liste dosyası hiç yoksa (ilk çalışma) mevcut yazıları "gönderildi" sayar, e-posta atmaz.
-- KURU=1 ile çalıştırılırsa yalnızca ne göndereceğini yazar.
+- KURU=1 yalnızca ne göndereceğini yazar; e-posta atmaz, listeyi değiştirmez.
+- ORNEK=1 da KURU gibidir, ama gönderilmiş yazıları da katar; bültenin görünüşünü denemek içindir.
 """
 import json, os, re, sys, urllib.request
 import xml.etree.ElementTree as ET
@@ -39,23 +41,30 @@ def kapak(url):
     return m.group(1) if m else ""
 
 
-def govde(y):
-    resim = kapak(y["url"])
+def konu(yeni):
+    ilk = yeni[0]["baslik"].rstrip(".")
+    return ilk if len(yeni) == 1 else f"Haftanın yazıları: {ilk}"
+
+
+def govde(yeni):
+    """En yeni yazı kapağıyla öne çıkar, diğerleri başlık ve özetle sıralanır."""
+    ilk, digerleri = yeni[0], yeni[1:]
+    resim = kapak(ilk["url"])
     parcalar = []
     if resim:
-        parcalar.append(f"[![{y['baslik']}]({resim})]({y['url']})")
-    if y["kategori"]:
-        parcalar.append(f"**{y['kategori']}**")
-    parcalar.append(y["ozet"])
-    parcalar.append(f"[**Yazının tamamını oku →**]({y['url']})")
-    parcalar.append("---")
-    parcalar.append(f"Bu e-postayı [{SITE.replace('https://', '')}]({SITE}) adresindeki "
-                    "yeni yazı bildirimlerine abone olduğun için aldın.")
+        parcalar.append(f"[![]({resim})]({ilk['url']})")
+    parcalar += [f"## [{ilk['baslik']}]({ilk['url']})", ilk["ozet"], f"[**Yazının tamamını oku**]({ilk['url']})"]
+    if digerleri:
+        parcalar += ["---", "**Bu hafta ayrıca**"]
+        for y in digerleri:
+            parcalar += [f"### [{y['baslik']}]({y['url']})", y["ozet"]]
+    parcalar += ["---", f"Güncel sektör rakamları: [aylık karne]({SITE}/veriler/)",
+                 f"Bu e-postayı [{SITE.replace('https://', '')}]({SITE}) haftalık bültenine abone olduğun için aldın."]
     return "\n\n".join(parcalar)
 
 
-def gonder(anahtar, y):
-    veri = json.dumps({"subject": y["baslik"], "body": govde(y), "status": "about_to_send"}).encode()
+def gonder(anahtar, yeni):
+    veri = json.dumps({"subject": konu(yeni), "body": govde(yeni), "status": "about_to_send"}).encode()
     istek = urllib.request.Request(
         "https://api.buttondown.com/v1/emails", data=veri, method="POST",
         headers={"Authorization": f"Token {anahtar}", "Content-Type": "application/json",
@@ -83,37 +92,32 @@ def main():
         print(f"İlk çalışma: {len(hepsi)} mevcut yazı gönderildi sayıldı, e-posta atılmadı.")
         return
     anahtar = os.environ.get("BUTTONDOWN_API_KEY", "").strip()
-    kuru = os.environ.get("KURU") == "1"
+    ornek = os.environ.get("ORNEK") == "1"
+    kuru = ornek or os.environ.get("KURU") == "1"
     if not anahtar and not kuru:
         print("BUTTONDOWN_API_KEY tanımlı değil; e-posta gönderilmedi.")
         return
     gonderilen = {s.strip() for s in open(LISTE, encoding="utf-8") if s.strip()}
-    sinir = datetime.now(timezone.utc) - timedelta(days=int(ayar.get("en_fazla_gun", 7)))
     simdi = datetime.now(timezone.utc)
-    yeni = [y for y in hepsi if y["url"] not in gonderilen and sinir <= y["tarih"] <= simdi + timedelta(hours=15)]
-    eski = [y for y in hepsi if y["url"] not in gonderilen and y not in yeni and y["tarih"] < sinir]
-    if anahtar:
-        try:
-            baglanti_kontrol(anahtar)
-        except Exception as hata:
-            print(f"HATA: Buttondown API anahtarı çalışmıyor: {hata}", file=sys.stderr)
-            sys.exit(1)
-    if not yeni:
-        print("Gönderilecek yeni yazı yok.")
-    for y in reversed(yeni):  # eskiden yeniye
-        if kuru:
-            print(f"[KURU] Gönderilecek: {y['baslik']}\n{govde(y)}\n")
-            continue
-        try:
-            print(f"Gönderildi ({gonder(anahtar, y)}): {y['baslik']}")
-        except Exception as hata:  # bir yazı hata verirse diğerlerini engellemesin
-            print(f"HATA, gönderilemedi: {y['baslik']}: {hata}", file=sys.stderr)
-            continue
-        gonderilen.add(y["url"])
-    for y in eski:  # çok eski yazılar e-postasız işaretlenir
-        gonderilen.add(y["url"])
-    if not kuru:
-        open(LISTE, "w", encoding="utf-8").write("\n".join(sorted(gonderilen)) + "\n")
+    sinir = simdi - timedelta(days=int(ayar.get("en_fazla_gun", 14)))
+    bekleyen = [y for y in hepsi if ornek or y["url"] not in gonderilen]
+    yeni = sorted((y for y in bekleyen if sinir <= y["tarih"] <= simdi + timedelta(hours=15)),
+                  key=lambda y: y["tarih"], reverse=True)
+    if kuru:
+        print(f"[KURU] Konu: {konu(yeni)}\n\n{govde(yeni)}" if yeni else "Gönderilecek yeni yazı yok.")
+        return
+    try:
+        baglanti_kontrol(anahtar)
+        if yeni:
+            print(f"Gönderildi ({gonder(anahtar, yeni)}): {konu(yeni)}")
+        else:
+            print("Gönderilecek yeni yazı yok.")
+    except Exception as hata:  # liste değişmez; yazılar bir sonraki bültende yeniden denenir
+        print(f"HATA, bülten gönderilemedi: {hata}", file=sys.stderr)
+        sys.exit(1)
+    gonderilen |= {y["url"] for y in yeni}
+    gonderilen |= {y["url"] for y in bekleyen if y["tarih"] < sinir}  # çok eski yazılar e-postasız işaretlenir
+    open(LISTE, "w", encoding="utf-8").write("\n".join(sorted(gonderilen)) + "\n")
 
 
 if __name__ == "__main__":
