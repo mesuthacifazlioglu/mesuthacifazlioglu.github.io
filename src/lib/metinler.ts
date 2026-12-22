@@ -42,8 +42,10 @@ export const SITE_METNI = {
       "Sigorta Operasyonları"
     ],
     "cv_gor": "Özgeçmişimi gör",
-    "site_baslik": "Mesut Hacıfazlıoğlu | Tedarik, Otomotiv, Sigorta, Liderlik",
-    "site_aciklama": "Tedarik yönetimi, otomotiv, sigorta ve liderlik üzerine veriye dayalı analizler ve notlar.",
+    "site_baslik": "Mesut Hacıfazlıoğlu | Sigorta, Otomotiv ve Tedarik Analizleri",
+    "site_aciklama": "Türkiye sigorta ve otomotiv pazarı verileri, hasar ve servis ağı yönetimi, tedarik ve liderlik üzerine sahadan, kaynaklı ve bağımsız analizler.",
+    "cv_aciklama": "Mesut Hacıfazlıoğlu'nun özgeçmişi: Allianz Türkiye'de tedarikçi ve servis ağı yönetimi, sigortada 9 yılı aşkın deneyim, eğitim, yetkinlikler ve PDF.",
+    "hk_aciklama": "Mesut Hacıfazlıoğlu, Allianz Türkiye'de Vendor Management Senior Business Manager. Servis ağı, tedarikçi performansı ve sözleşme modelleri üzerine çalışıyor.",
     "rss_aciklama": "Tedarik yönetimi, otomotiv, sigorta ve liderlik üzerine analizler",
     "sayi": "tr-TR"
   },
@@ -87,8 +89,10 @@ export const SITE_METNI = {
       "Insurance Operations"
     ],
     "cv_gor": "View my CV",
-    "site_baslik": "Mesut Hacıfazlıoğlu | Vendor Management, Automotive, Insurance, Leadership",
-    "site_aciklama": "Data-driven analyses and notes on vendor management, automotive, insurance and leadership.",
+    "site_baslik": "Mesut Hacıfazlıoğlu | Insurance & Automotive Analysis, Türkiye",
+    "site_aciklama": "Independent, sourced analysis of Türkiye's insurance and automotive markets, claims and repair networks, vendor management and leadership.",
+    "cv_aciklama": "CV of Mesut Hacıfazlıoğlu: vendor and repair network management at Allianz Türkiye, 9+ years in insurance, education, skills and a PDF download.",
+    "hk_aciklama": "Mesut Hacıfazlıoğlu is Vendor Management Senior Business Manager at Allianz Türkiye, working on repair networks, vendor performance and contract models.",
     "rss_aciklama": "Analyses on vendor management, automotive, insurance and leadership",
     "sayi": "en-US"
   }
@@ -148,7 +152,10 @@ export const METIN = {
       "Enflasyon",
       "Reel"
     ],
-    "liste_acik": "Sigorta, otomotiv, tedarik ve liderlik üzerine bütün yazılar, en yenisi üstte."
+    "guncellendi": "Güncellendi:",
+    "liste_acik": "Sigorta, otomotiv, tedarik ve liderlik üzerine bütün yazılar, en yenisi üstte.",
+    "liste_baslik": "Sigorta, otomotiv ve tedarik analizleri",
+    "liste_seo": "Kasko ve trafik sigortası, hasar yönetimi, araç satışları, servis ağları, tedarikçi yönetimi ve liderlik üzerine kaynaklı analizler. En yenisi üstte."
   },
   "en": {
     "atla": "Skip to content",
@@ -203,7 +210,10 @@ export const METIN = {
       "Inflation",
       "Real"
     ],
-    "liste_acik": "Every post on insurance, automotive, procurement and leadership, newest first."
+    "guncellendi": "Updated:",
+    "liste_acik": "Every post on insurance, automotive, procurement and leadership, newest first.",
+    "liste_baslik": "Insurance, automotive and vendor analyses",
+    "liste_seo": "Sourced analyses of motor insurance, claims management, car sales, repair networks, vendor management and leadership in Türkiye, newest first."
   }
 } as const;
 

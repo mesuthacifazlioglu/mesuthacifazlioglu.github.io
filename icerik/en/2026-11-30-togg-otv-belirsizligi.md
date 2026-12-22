@@ -4,6 +4,8 @@ kategori: Otomotiv
 ozet: "In Türkiye's EV market, imports are restricted, long-term financing benefits effectively apply to one brand, and demand exceeds supply. With deliveries falling around the new year, the final cost remains uncertain."
 linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7532953109967491072/
 kapak: /resimler/togg-otv-belirsizligi-kapak-en.jpg
+seo_baslik: "Togg and Türkiye's EV tax: which rate applies on delivery?"
+seo_ozet: "Türkiye's lowest 25% special consumption tax band for EVs depends on a TRY 1,650,000 pre-tax price cap. Why a Togg ordered today has no certain final price."
 ---
 
 **If you order a Togg today, you do not know which tax rate you will pay when it is delivered.**

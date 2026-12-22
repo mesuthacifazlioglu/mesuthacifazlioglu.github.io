@@ -6,6 +6,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75341365544248565
 rakam: "69%"
 rakam_aciklama: of companies see labour cost as their biggest threat
 kapak: /resimler/isgucu-maliyeti-tedarikci-masasi-kapak-en.jpg
+seo_baslik: "How rising labour costs reach your supplier prices"
+seo_ozet: "69% of companies see labour costs as their biggest threat. How to handle supplier price revision requests with contracts tied to an index and to performance."
 ---
 
 69% of companies see labour costs as their biggest threat. **So how many of your suppliers think the same?**

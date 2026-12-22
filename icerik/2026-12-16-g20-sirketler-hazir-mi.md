@@ -4,6 +4,8 @@ kategori: Ekonomi
 ozet: "Miami'deki G20'de öne çıkan büyüme, yapay zekâ ve enerji güvenliği başlıkları şirketlerin de gündemi. Bugünün rekabetine mi, yarının dünyasına mı hazırlanıyoruz?"
 linkedin:
 kapak: /resimler/g20-sirketler-hazir-mi-kapak.jpg
+seo_baslik: "G20 Miami Zirvesi 2026: Şirketler için üç başlık"
+seo_ozet: "14-15 Aralık 2026'daki G20 Miami Zirvesi'nde büyüme, yapay zekâ ve enerji güvenliği öne çıktı. Bu üç başlık şirketlerin stratejisini nasıl etkiliyor?"
 ---
 
 G20'de ülkeler geleceği konuştu. Şirketler ne kadar hazır?

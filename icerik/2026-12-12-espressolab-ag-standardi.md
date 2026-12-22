@@ -5,6 +5,8 @@ ozet: "Espressolab'in %70 hissesi BAE merkezli MAIR Group'a devredildi. 400'ü a
 linkedin:
 kapak: /resimler/espressolab-ag-standardi-kapak.jpg
 konular: [servis-agi]
+seo_baslik: "Espressolab'in %70'i MAIR Group'a satıldı: Franchise ağı dersi"
+seo_ozet: "Espressolab'in %70 hissesi yaklaşık 102,6 milyon dolara BAE merkezli MAIR Group'a geçti. Mağazaların %93'ü franchise. Ağ büyürken standart nasıl korunur?"
 ---
 
 Bir kahve zinciri her 100 şubesinden 93'ünü kendisi işletmiyor. Ve tam da bu yüzden 100 milyon doları aşan bir değer buldu.

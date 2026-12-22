@@ -7,6 +7,8 @@ sira: 2
 rakam: "-%29,3"
 rakam_aciklama: Kasımda otomobil pazarı, yıllık
 kapak: /resimler/kiyas-noktasi-hikayeyi-degistirir-kapak.jpg
+seo_baslik: "Kasım 2026 araç satışları: %29,3 düşüş ne anlama geliyor?"
+seo_ozet: "Araç pazarı kasımda yıllık %29,3 daraldı ama 10 yıllık kasım ortalamasının %1 üzerinde. Tedarikçi karnesinde tek kıyas noktası neden yanıltır?"
 ---
 
 Aynı hafta, iki veri, tek ders: **Neyle kıyasladığınız, hikâyeyi değiştiriyor.**

@@ -15,6 +15,19 @@ Ana sayfadaki rakam kartları panelde **Rakam kartları** bölümünden güncell
 - Resimler `resimler/` klasörüne yüklenir; büyük resimler otomatik küçültülür.
 - Videolar için YouTube linkini yazıda tek başına bir satıra yapıştır, oynatıcı olarak görünür.
 
+## Arama motorları ve yapay zekâ (SEO)
+
+Her yazının ön bilgisine iki isteğe bağlı alan eklenir. Boş bırakılırsa `baslik` ve `ozet` kullanılır. Yazı ekleyen ve çeviren
+her kişi veya görev bu alanları iki dilde de doldurur; değer her zaman çift tırnak içinde yazılır:
+
+- `seo_baslik`: Google sonucunda görünen başlık, en çok 60 karakter. İnsanların arayacağı kelimeleri içerir
+  (ör. "Eksper atama süresi kaç gün?"). Yazının sayfadaki ve LinkedIn'deki başlığı `baslik` olarak kalır.
+- `seo_ozet`: sonucun altındaki açıklama, en çok 155 karakter. Yazıdaki asıl cevabı ve rakamı verir; yazıda olmayan bilgi eklenmez.
+- `guncelleme: 2026-12-22`: yazının içeriği yayından sonra değiştiyse. Sayfada, site haritasında ve arama verisinde görünür.
+
+Yapısal veri (schema.org) `src/lib/yapisalVeri.ts` dosyasındadır. Yayından sonra `araclar/indexnow.mjs` yeni sayfaları Bing'e bildirir;
+Actions'tan "Siteyi derle ve yayinla" elle çalıştırılıp kutu işaretlenirse bütün sayfalar bildirilir.
+
 ## İngilizce sürüm
 
 - İngilizce site: `/en/` (yazılar `/en/posts/<slug>/`, özgeçmiş `/en/cv/`).

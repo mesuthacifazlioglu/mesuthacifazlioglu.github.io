@@ -9,9 +9,10 @@ import { Dizin, YaziKarti } from "../bilesenler/YaziKarti.tsx";
 import { yazilar } from "../lib/icerik.ts";
 import { KONULAR, konuYazilari, konuYolu } from "../lib/konular.ts";
 import { METIN, SITE_METNI, type Dil } from "../lib/metinler.ts";
-import { LINKEDIN, PORTRE, SITE, YAZAR } from "../lib/site.ts";
+import { LINKEDIN, PORTRE, YAZAR } from "../lib/site.ts";
 import { ustveri } from "../lib/ustveri.ts";
 import { sektorVerisi } from "../lib/veri.ts";
+import { graf } from "../lib/yapisalVeri.ts";
 
 const PDF: Record<Dil, string> = {
   tr: "/assets/Mesut-Hacifazlioglu-Ozgecmis.pdf",
@@ -25,34 +26,6 @@ export function anaSayfaUstveri(dil: Dil) {
   return ustveri({ ...yollar(dil), baslik: t.site_baslik, aciklama: t.site_aciklama });
 }
 
-function jsonLd(dil: Dil) {
-  const t = SITE_METNI[dil];
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${SITE}/#website`,
-        url: SITE + t.ana,
-        name: YAZAR,
-        description: t.site_aciklama,
-        inLanguage: t.sayi,
-        publisher: { "@id": `${SITE}/#person` },
-      },
-      {
-        "@type": "Person",
-        "@id": `${SITE}/#person`,
-        name: YAZAR,
-        url: `${SITE}/`,
-        image: `${SITE}/assets/mesut.jpg`,
-        jobTitle: t.rol,
-        sameAs: [LINKEDIN],
-        knowsAbout: t.chips,
-      },
-    ],
-  };
-}
-
 export function AnaSayfa({ dil }: { dil: Dil }) {
   const t = SITE_METNI[dil];
   const m = METIN[dil];
@@ -60,7 +33,7 @@ export function AnaSayfa({ dil }: { dil: Dil }) {
   const [manset, ...digerleri] = liste;
   const veri = sektorVerisi(dil);
   return (
-    <Sayfa {...yollar(dil)} jsonLd={[jsonLd(dil)]}>
+    <Sayfa {...yollar(dil)} jsonLd={[graf(dil)]}>
       <section className="hero" aria-labelledby="hero-h">
         <div className="wrap">
           <div className="hero-grid">

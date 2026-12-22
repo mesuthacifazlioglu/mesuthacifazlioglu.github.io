@@ -9,6 +9,9 @@ rakam: 1 iş günü
 rakam_aciklama: Belgeler tamamlanınca eksper atama talebi için süre
 kapak: /resimler/eksper-atama-sureleri-sla-kapak.jpg
 konular: [servis-agi]
+seo_baslik: "Eksper atama süresi kaç gün? SEDDK'nın yeni süreleri (2026)"
+seo_ozet: "Eksper atama talebi 1 iş günü, araç incelemesi 1-2 iş günü, trafik sigortasında değer kaybı tespiti 10 gün. 1 Aralık 2026 genelgesi kime ne getiriyor?"
+guncelleme: 2026-12-22
 ---
 Bir hasar dosyasında müşterinin en çok sorduğu soru **"Ne zaman?"** sorusudur. Eksper ne zaman gelecek, araç ne zaman incelenecek, değer kaybı ne zaman belli olacak? 1 Aralık 2026 itibarıyla **eksper atama sürelerinin** cevabı artık şirketlerin ya da eksperlerin iç planlamasına bırakılmış değil. SEDDK, Sigorta Eksperleri Atama Yönetmeliğinin uygulanmasına ilişkin genelgede yaptığı değişiklikle **eksper atama, ekspertiz ve değer kaybı tespiti için net süreler** tanımladı. Tedarikçi ağı yöneten biri olarak baktığımda gördüğüm şey şu: **regülatör, hasar sürecine bir SLA (hizmet seviyesi taahhüdü) yazdı.**
 
@@ -51,3 +54,21 @@ Bir zincirin tek halkası hızlandığında darboğaz ortadan kalkmaz, **bir son
 İkinci çıkarım şu: Süreye odaklanan her sistemin kaliteyi koruyan bir karşı göstergeye ihtiyacı var. İtiraz oranı, rapor revizyonu, tekrar onarım gibi. **Hızlı ama yanlış bir rapor, sonunda süreci daha da uzatır.** Hız ve doğruluk birlikte ölçülmediğinde, iyi niyetle konan süre hedefleri istenmeyen davranışları teşvik edebilir.
 
 Genel tablo bence olumlu: belirsizliği azaltan, ölçülebilir ve kapasiteyi gözeten bir düzenleme. Asıl sınav önümüzdeki aylarda, süreler sahada nasıl işleyecek ve darboğaz nereye kayacak.
+
+## Sık sorulan sorular
+
+### Eksper kaç gün içinde atanır?
+
+Gerekli belgeler tamamlandıktan sonra sigorta şirketi 1 iş günü içinde eksper atama talebinde bulunmak zorunda. Bulunmazsa sigortalı, sigorta ettiren ya da sözleşmeden menfaat sağlayan kişi atamayı kendisi talep edebilir.
+
+### Eksper aracı ne zaman inceler?
+
+Eksper ile araç aynı ildeyse atamayı izleyen ilk iş günü, farklı illerdeyse 2 iş günü içinde. Rapor bu sürede hazırlanamıyorsa ön rapor verilir.
+
+### Değer kaybı tespiti kaç günde yapılır?
+
+Trafik sigortasında ekspertiz tarihinden itibaren 10 gün içinde tamamlanır. Tespiti süresinde bitirmeyen eksper 5 iş günü boyunca yeni iş alamaz.
+
+### Araç servise götürülmezse ne olur?
+
+Ön rapor düzenlenir. Araç, ön rapordan itibaren 10 gün içinde servise gelmezse dosya gerekçesiyle kapanır; araç gelince süreç yeniden başlar.

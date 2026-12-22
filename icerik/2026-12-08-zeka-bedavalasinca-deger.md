@@ -4,6 +4,8 @@ kategori: Teknoloji
 ozet: "Yapay zekâ bilmeyi ve hesaplamayı ucuzlatıyor, kaporta ustasını ucuzlatmıyor. Hasar yönetiminde değer dört alanda toplanacak: veri, güven, kapasite, deneyim."
 linkedin:
 kapak: /resimler/zeka-bedavalasinca-deger-kapak.jpg
+seo_baslik: "Yapay zekâ sigortada hasar yönetimini nasıl değiştirecek?"
+seo_ozet: "Yapay zekâ analizi ucuzlatıyor, kaporta ustasını ucuzlatmıyor. Hasar yönetiminde değerin toplanacağı dört alan: veri, güven, fiziksel kapasite ve deneyim."
 ---
 
 Yapay zekâ bugün bir analizi saniyeler içinde yapıyor, bir raporu dakikalar içinde yazıyor, bir hasar fotoğrafını anında yorumluyor. Yani "bilmek" ve "hesaplamak" hızla ucuzluyor. Ben ise her gün sahada çok net bir şey görüyorum: Zekâ ucuzluyor, ama kaporta ustası ucuzlamıyor.

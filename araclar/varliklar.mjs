@@ -17,6 +17,7 @@ await cp("assets", "public/assets", {
   filter: (kaynak) => !(path.dirname(kaynak) === "assets" && DERLEMEYE_GIREN.has(path.basename(kaynak))),
 });
 await cp("favicon.ico", "public/favicon.ico");
+await cp("indexnow.txt", "public/indexnow.txt"); // IndexNow anahtarı kökte durmalı; alt klasördeki anahtar yalnızca o klasörü kapsar
 
 async function boylariUret(kaynak) {
   const hedef = path.join("public/gorsel", kaynak);

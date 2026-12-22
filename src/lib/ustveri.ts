@@ -11,7 +11,17 @@ interface SayfaBilgisi {
   karsiYol?: string;
   gorsel?: string;
   tur?: "website" | "article" | "profile";
-  yayin?: { tarih: string; bolum: string };
+  yayin?: { tarih: string; guncelleme: string; bolum: string };
+  /** Paylaşım kartında arama başlığı ve açıklaması yerine kullanılacak metin. */
+  paylasim?: { baslik: string; aciklama: string };
+}
+
+const EN_FAZLA_BASLIK = 65;
+
+/** Google uzun başlıkları keser; ad yalnızca sığıyorsa eklenir (site adı sonuçta ayrıca görünür). */
+export function sayfaBasligi(baslik: string): string {
+  const adli = `${baslik} | ${YAZAR}`;
+  return adli.length <= EN_FAZLA_BASLIK ? adli : baslik;
 }
 
 export function paylasimGorseli(dil: Dil): string {
@@ -22,15 +32,17 @@ export function mutlak(yol: string): string {
   return yol.startsWith("http") ? yol : SITE + yol;
 }
 
-export function ustveri({ dil, baslik, aciklama, yol, karsiYol, gorsel, tur = "website", yayin }: SayfaBilgisi): Metadata {
+export function ustveri({ dil, baslik, aciklama, yol, karsiYol, gorsel, tur = "website", yayin, paylasim }: SayfaBilgisi): Metadata {
   const url = SITE + yol;
   const [tr, en] = dil === "tr" ? [yol, karsiYol] : [karsiYol, yol];
-  const resim = { url: mutlak(gorsel ?? paylasimGorseli(dil)), width: 1200, height: yayin ? 675 : 627 };
+  const [genislik, yukseklik] = !yayin ? [1200, 627] : gorsel?.startsWith("/resimler/") ? [1600, 900] : [1200, 675];
+  const resim = { url: mutlak(gorsel ?? paylasimGorseli(dil)), width: genislik, height: yukseklik };
+  const kart = paylasim ?? { baslik, aciklama };
   const ortak = {
     siteName: YAZAR,
     locale: dil === "tr" ? "tr_TR" : "en_US",
-    title: baslik,
-    description: aciklama,
+    title: kart.baslik,
+    description: kart.aciklama,
     url,
     images: [resim],
   };
@@ -45,9 +57,9 @@ export function ustveri({ dil, baslik, aciklama, yol, karsiYol, gorsel, tur = "w
       types: { "application/rss+xml": [{ url: SITE_METNI[dil].feed, title: YAZAR }] },
     },
     openGraph: yayin
-      ? { ...ortak, type: "article", publishedTime: yayin.tarih, modifiedTime: yayin.tarih, section: yayin.bolum, authors: [SITE] }
+      ? { ...ortak, type: "article", publishedTime: yayin.tarih, modifiedTime: yayin.guncelleme, section: yayin.bolum, authors: [SITE] }
       : { ...ortak, type: tur === "profile" ? "profile" : "website" },
-    twitter: { card: "summary_large_image", title: baslik, description: aciklama, images: [resim.url] },
+    twitter: { card: "summary_large_image", title: kart.baslik, description: kart.aciklama, images: [resim.url] },
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     icons: {
       icon: [

@@ -6,6 +6,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75345270141003284
 rakam: "$1 trillion"
 rakam_aciklama: Value of the holding built over sixty years
 kapak: /resimler/warren-buffett-halef-planlamasi-kapak-en.jpg
+seo_baslik: "Warren Buffett's succession planning: a lesson for leaders"
+seo_ozet: "Buffett named his successor in 2021 and handed over as CEO at the start of 2026. What companies can learn from Berkshire Hathaway's surprise-free transition."
 ---
 
 He bought his first stock at 11. He passed away at 96, leaving behind a company built to keep running without him.

@@ -7,6 +7,8 @@ sira: 2
 rakam: "-29.3%"
 rakam_aciklama: Car market in November, year on year
 kapak: /resimler/kiyas-noktasi-hikayeyi-degistirir-kapak-en.jpg
+seo_baslik: "Türkiye car sales, November 2026: what a 29.3% fall means"
+seo_ozet: "The market fell 29.3% year on year but was 1% above its 10-year November average. Why a supplier scorecard should never rely on a single benchmark."
 ---
 
 Same week, two data points, one lesson: **what you compare against changes the story.**

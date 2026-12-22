@@ -9,11 +9,16 @@ export interface Yazi {
   dosya: string;
   dil: Dil;
   tarih: string;
+  /** Yayından sonra içerik değiştiyse son güncelleme günü; yoksa yayın tarihi. */
+  guncelleme: string;
   slug: string;
   url: string;
   baslik: string;
   kategori: string;
   ozet: string;
+  /** Arama sonucunda görünen başlık ve açıklama; boşsa baslik ve ozet kullanılır. */
+  seoBaslik: string;
+  seoOzet: string;
   linkedin: string;
   kapak: string;
   rakam: string;
@@ -56,17 +61,23 @@ export function yaziCoz(ad: string, ham: string, dil: Dil): Yazi {
   kategori = Object.entries(KATEGORI_EN).find(([, en]) => en === kategori)?.[0] ?? kategori;
 
   const konular = Array.isArray(meta.konular) ? meta.konular.map(String) : alan("konular").split(",");
+  const guncelleme = meta.guncelleme instanceof Date ? meta.guncelleme.toISOString().slice(0, 10) : alan("guncelleme");
+  if (guncelleme && !/^\d{4}-\d{2}-\d{2}$/.test(guncelleme)) throw new Error(`'guncelleme' YYYY-AA-GG olmalı: ${ad}`);
+
   const slug = slugla(ad.slice(11)) || slugla(baslik);
   const kelime = duzMetin(m[2]).split(" ").filter(Boolean).length;
   return {
     dosya: ad,
     dil,
     tarih: ad.slice(0, 10),
+    guncelleme: guncelleme || ad.slice(0, 10),
     slug,
     url: `${dil === "tr" ? "/yazilar/" : "/en/posts/"}${slug}/`,
     baslik,
     kategori,
     ozet: zorunlu("ozet"),
+    seoBaslik: alan("seo_baslik"),
+    seoOzet: alan("seo_ozet"),
     linkedin: alan("linkedin"),
     kapak: alan("kapak"),
     rakam: alan("rakam"),

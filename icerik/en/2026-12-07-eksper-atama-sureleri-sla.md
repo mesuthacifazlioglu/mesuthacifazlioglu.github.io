@@ -9,6 +9,9 @@ rakam: "1 business day"
 rakam_aciklama: to request a loss adjuster once all documents are complete
 kapak: /resimler/eksper-atama-sureleri-sla-kapak-en.jpg
 konular: [servis-agi]
+seo_baslik: "Loss adjuster appointment deadlines in Türkiye (2026 rules)"
+seo_ozet: "Appointment request in 1 business day, inspection in 1-2, diminished value in 10 days: what SEDDK's circular of 1 December 2026 changes for each party."
+guncelleme: 2026-12-22
 ---
 In any claim file, the question customers ask most is **"When?"** When will the loss adjuster come, when will the vehicle be inspected, when will the diminished value be known? As of 1 December 2026, the answer on **loss adjuster appointment times** is no longer left to the internal planning of insurers or adjusters. SEDDK (Insurance and Private Pension Regulation and Supervision Agency) amended its circular on the implementation of the Regulation on the Appointment of Insurance Loss Adjusters and defined **clear deadlines for adjuster appointment, inspection and diminished value assessment**. Looking at it as someone who manages a vendor network, what I see is this: **the regulator has written an SLA (service level agreement) for the claims process.**
 
@@ -51,3 +54,21 @@ When one link in a chain speeds up, the bottleneck does not disappear; **it move
 The second takeaway is this: every system that focuses on time needs a counter-metric that protects quality, such as dispute rate, report revisions or repeat repairs. **A fast but wrong report ultimately makes the process even longer.** When speed and accuracy are not measured together, time targets set with good intentions can encourage unwanted behavior.
 
 Overall, I think the picture is positive: a regulation that reduces uncertainty, is measurable and takes capacity into account. The real test comes in the months ahead: how the deadlines will work in the field, and where the bottleneck will shift.
+
+## Frequently asked questions
+
+### How quickly must a loss adjuster be appointed in Türkiye?
+
+Once the required documents are complete, the insurer must request an appointment within 1 business day. If it does not, the insured, the policyholder or the beneficiary of the contract can request it themselves.
+
+### When does the loss adjuster inspect the vehicle?
+
+On the first business day after the appointment if the adjuster and the vehicle are in the same province, and within 2 business days if they are in different provinces. If the report cannot be prepared in that time, a preliminary report is issued.
+
+### How long does a diminished value assessment take?
+
+In motor third-party liability insurance, it must be completed within 10 days of the inspection date. An adjuster who misses the deadline cannot take on new files for 5 business days.
+
+### What happens if the vehicle is not taken to a repairer?
+
+A preliminary report is issued. If the vehicle does not arrive at the repairer within 10 days of that report, the file is closed with a stated reason. The process starts again once the vehicle arrives.
