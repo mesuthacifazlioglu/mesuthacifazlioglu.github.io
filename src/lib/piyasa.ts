@@ -4,13 +4,21 @@ export const PIYASA_KODLARI = ["USD", "EUR", "GRA", "XU100"] as const;
 export type PiyasaKodu = (typeof PIYASA_KODLARI)[number];
 export type PiyasaVerisi = Partial<Record<PiyasaKodu, { satis: number; degisim: number }>>;
 
-/** Dış kaynaktan gelen yanıttan yalnızca beklenen, geçerli sayıları alır. */
-export function piyasaAyikla(ham: unknown): PiyasaVerisi {
+/**
+ * Yanıttan yalnızca beklenen, geçerli sayıları alır. Kaynak bazen JSON'u ortasından kesilmiş gönderir;
+ * bu yüzden metnin tamamı değil, her kalemin kendi nesnesi ayrı ayrı çözülür.
+ */
+export function piyasaAyikla(metin: string): PiyasaVerisi {
   const sonuc: PiyasaVerisi = {};
-  if (typeof ham !== "object" || ham === null) return sonuc;
   for (const kod of PIYASA_KODLARI) {
-    const x = (ham as Record<string, { Selling?: unknown; Change?: unknown } | undefined>)[kod];
-    if (x?.Selling === undefined || x.Selling === null || x.Selling === "") continue;
+    const nesne = metin.match(new RegExp(`"${kod}"\\s*:\\s*(\\{[^{}]*\\})`))?.[1];
+    if (!nesne) continue;
+    let x: { Selling?: unknown; Change?: unknown };
+    try {
+      x = JSON.parse(nesne);
+    } catch {
+      continue;
+    }
     const satis = Number(x.Selling);
     const degisim = Number(x.Change ?? 0);
     if (Number.isFinite(satis) && satis > 0) sonuc[kod] = { satis, degisim: Number.isFinite(degisim) ? degisim : 0 };
@@ -18,9 +26,22 @@ export function piyasaAyikla(ham: unknown): PiyasaVerisi {
   return sonuc;
 }
 
-/** Derlemede ve ziyaretçinin tarayıcısında kullanılır. */
-export async function piyasaGetir(cache: RequestCache): Promise<PiyasaVerisi> {
+async function birKezGetir(cache: RequestCache): Promise<PiyasaVerisi> {
   const yanit = await fetch(KAYNAK, { cache, signal: AbortSignal.timeout(8000) });
   if (!yanit.ok) throw new Error(`Piyasa kaynağı ${yanit.status} döndü`);
-  return piyasaAyikla(await yanit.json());
+  const veri = piyasaAyikla(await yanit.text());
+  if (Object.keys(veri).length === 0) throw new Error("Piyasa kaynağından okunabilir değer gelmedi");
+  return veri;
+}
+
+/** Derlemede ve ziyaretçinin tarayıcısında kullanılır. Kaynak ara sıra yanıt vermediği için üç kez denenir. */
+export async function piyasaGetir(cache: RequestCache, beklemeMs = 2000): Promise<PiyasaVerisi> {
+  for (let deneme = 1; ; deneme++) {
+    try {
+      return await birKezGetir(cache);
+    } catch (hata) {
+      if (deneme === 3) throw hata;
+      await new Promise((tamam) => setTimeout(tamam, beklemeMs));
+    }
+  }
 }

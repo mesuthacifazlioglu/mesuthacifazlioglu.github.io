@@ -31,7 +31,6 @@ export function CanliPiyasa({ dil, ilk, metin, children }: Props) {
       try {
         const yeni = await piyasaGetir("no-store");
         if (kapandi) return;
-        if (Object.keys(yeni).length === 0) throw new Error("Okunabilir değer gelmedi");
         setVeri((eski) => ({ ...eski, ...yeni }));
         const saat = new Date().toLocaleTimeString(dil === "tr" ? "tr-TR" : "en-US", { hour: "2-digit", minute: "2-digit" });
         setDurum(metin.canli.replace("{saat}", saat));
