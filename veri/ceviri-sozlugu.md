@@ -57,5 +57,12 @@ Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılı
 | Resmî Gazete | Official Gazette |
 | müşteri deneyimi | customer experience |
 | MDYD (Müşteri Deneyimi Yönetimi Derneği) | MDYD (Customer Experience Management Association) |
+| TÜİK | TÜİK (Turkish Statistical Institute) |
+| sürücü takip sistemi / telematik | driver tracking system (telematics) |
+| ikame araç | replacement vehicle |
+| zorunlu kapsam / zorunlu trafik sigortası kapsamı | compulsory coverage |
+| araç parkı (yoldaki araçlar) | vehicle parc |
+| yaş ortalaması (araç) | average age (of vehicles) |
+| yapay zekâ | AI |
 
 Not: İlk geçtiği yerde kısaltma açık yazılır, ör. "gross written premiums (GWP)".
