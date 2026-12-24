@@ -3,7 +3,7 @@ baslik: Roughly one in five new cars is electric.
 kategori: Otomotiv
 ozet: "Turkish Statistical Institute (TÜİK) data show that 19.3% of new cars are electric, but only 2.8% of cars on the road are. Service networks will run two vehicle parcs side by side for years."
 linkedin:
-kapak: /resimler/yeni-arac-elektrikli-park-eski-kapak.jpg
+kapak: /resimler/yeni-arac-elektrikli-park-eski-kapak-en.jpg
 ---
 
 Roughly one in five new cars is electric. On the road, the ratio is 1 in 36.

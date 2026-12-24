@@ -3,7 +3,7 @@ baslik: AI is now on the same list as football.
 kategori: Teknoloji
 ozet: "Gemini placed second in Google Türkiye's 2026 search rankings. Employees are learning on their own, while companies are falling behind in writing their rules."
 linkedin:
-kapak: /resimler/yapay-zeka-futbolla-ayni-listede-kapak.jpg
+kapak: /resimler/yapay-zeka-futbolla-ayni-listede-kapak-en.jpg
 sira: 1
 ---
 

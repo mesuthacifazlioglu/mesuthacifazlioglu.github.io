@@ -3,7 +3,7 @@ baslik: MTPL cover is rising 37.5%.
 kategori: Sigorta
 ozet: "MTPL cover rises 37.5%, but the maximum premium increase allowed for January is only 1%. The gap will close in operations, not in price, which is why the repair network matters so much."
 linkedin:
-kapak: /resimler/trafik-teminat-artiyor-kapak.jpg
+kapak: /resimler/trafik-teminat-artiyor-kapak-en.jpg
 sira: 2
 ---
 
