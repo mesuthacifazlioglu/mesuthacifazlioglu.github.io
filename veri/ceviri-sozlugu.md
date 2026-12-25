@@ -54,6 +54,8 @@ Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılı
 | franchise işletmeci | franchise operator |
 | tedarikçi karnesi | supplier scorecard |
 | pert araç tazminatı | total-loss vehicle compensation |
+| pert (ağır hasarlı araç) | total loss |
+| galeri (araç satıcısı) | dealership |
 | Resmî Gazete | Official Gazette |
 | müşteri deneyimi | customer experience |
 | MDYD (Müşteri Deneyimi Yönetimi Derneği) | MDYD (Customer Experience Management Association) |
