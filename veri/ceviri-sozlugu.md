@@ -66,5 +66,10 @@ Sözlükte olmayan bir sigorta terimi çıkarsa sektördeki yerleşik karşılı
 | araç parkı (yoldaki araçlar) | vehicle parc |
 | yaş ortalaması (araç) | average age (of vehicles) |
 | yapay zekâ | AI |
+| sağlık sigortası | health insurance |
+| tamamlayıcı sağlık sigortası | supplementary health insurance |
+| reel (enflasyondan arındırılmış) büyüme / küçülme | growth / contraction in real terms |
+| batarya onarım merkezi | battery repair centre |
+| şasi (araç) | chassis |
 
 Not: İlk geçtiği yerde kısaltma açık yazılır, ör. "gross written premiums (GWP)".
